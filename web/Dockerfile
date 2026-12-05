@@ -10,17 +10,17 @@ RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
-# The newest nginx-unprivileged digest lags Alpine's security fixes (zlib,
-# curl, brotli, expat, libxslt, musl), and the scan gate fails on them. Drop
-# this once a digest that passes the scan on its own ships. The buildx cache
-# keeps an unchanged upgrade layer, so the newest fix is required by version.
-USER root
-RUN apk upgrade --no-cache && apk add --no-cache 'libssl3>=3.5.10-r0' 'libxml2>=2.13.9-r5' 'busybox>=1.37.0-r32'
-USER 101
-
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=0755 web/40-adventure-config.sh /docker-entrypoint.d/40-adventure-config.sh
 COPY --from=build /app/dist /usr/share/nginx/html/adventure
+
+# Base digests lag Alpine's security fixes, and the scan gate fails on them.
+# CI passes a new APK_REFRESH on every run, so the buildx cache never serves an
+# older upgrade. Last, so the layers above stay cached.
+USER root
+ARG APK_REFRESH
+RUN apk upgrade --no-cache
+USER 101
 
 EXPOSE 8080
 

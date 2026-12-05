@@ -87,6 +87,7 @@ jobs:
           context: proxy
           load: true
           tags: khe-ai-adventure-proxy:ci
+          build-args: APK_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
           cache-from: type=gha,scope=proxy
           cache-to: type=gha,mode=max,scope=proxy
 
@@ -97,6 +98,7 @@ jobs:
           file: web/Dockerfile
           load: true
           tags: khe-ai-adventure-web:ci
+          build-args: APK_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
 
