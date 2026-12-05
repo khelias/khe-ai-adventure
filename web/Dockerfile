@@ -1,5 +1,5 @@
 # Build context is the repo root: docker build -f web/Dockerfile .
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build
 
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
@@ -15,7 +15,7 @@ FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c68
 # this once a digest that passes the scan on its own ships. The buildx cache
 # keeps an unchanged upgrade layer, so the newest fix is required by version.
 USER root
-RUN apk upgrade --no-cache && apk add --no-cache 'libssl3>=3.5.9-r1' 'libcrypto3>=3.5.9-r1' 'libxml2>=2.13.9-r5'
+RUN apk upgrade --no-cache && apk add --no-cache 'libssl3>=3.5.10-r0' 'libxml2>=2.13.9-r5' 'busybox>=1.37.0-r32'
 USER 101
 
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
