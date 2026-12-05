@@ -12,17 +12,17 @@ RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* \
       /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
       /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
-# The newest node:26-alpine digest lags Alpine's security fixes (zlib, busybox,
-# OpenSSL), and the scan gate fails on them. Drop this once a digest that
-# passes the scan on its own ships. The buildx cache keeps an unchanged upgrade
-# layer, so the newest fix is required by version.
-RUN apk upgrade --no-cache && apk add --no-cache 'zlib>=1.4-r0' 'busybox>=1.37.0-r32' 'libssl3>=3.5.10-r0'
-
 WORKDIR /app
 ENV NODE_ENV=production
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json server.js generation.js limits.js gemini-response.js et-style-guide.js ./
+
+# Base digests lag Alpine's security fixes, and the scan gate fails on them.
+# CI passes a new APK_REFRESH on every run, so the buildx cache never serves an
+# older upgrade. Last, so the layers above stay cached.
+ARG APK_REFRESH
+RUN apk upgrade --no-cache
 
 USER node
 EXPOSE 3000

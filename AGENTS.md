@@ -133,7 +133,8 @@ CI runs lint, build, test:unit, ui:smoke, schema:hashes and `node --check`
 on `proxy/server.js`, `proxy/limits.js` and `proxy/gemini-response.js`. CI's
 `Images` job also builds both images and scans them with Grype
 (`.grype.yaml`: HIGH or CRITICAL with a fix fails; an ignore rule's reason
-starts with `until YYYY-MM-DD:` and fails CI once past).
+starts with `until YYYY-MM-DD:` and fails CI once past). The job passes a
+per-run `APK_REFRESH` build arg (see the Dockerfiles).
 Local image check: `docker build -f web/Dockerfile .` and `docker build ./proxy`.
 
 Prompt or model changes also get a playtest; judge them by transcripts and
