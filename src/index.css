@@ -1463,7 +1463,8 @@ button {
 /* ── Parameter Impact ── */
 .param-impact-overlay {
   position: fixed;
-  top: 5.6rem;
+  /* Below @khelias/ui's header, which is 4.25rem high and 5rem from 1024px. */
+  top: calc(6.2rem + env(safe-area-inset-top));
   left: 0;
   right: 0;
   display: flex;
@@ -1473,6 +1474,12 @@ button {
   z-index: 100;
   pointer-events: none;
   padding-inline: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .param-impact-overlay {
+    top: calc(6.95rem + env(safe-area-inset-top));
+  }
 }
 
 .param-impact-card {
