@@ -70,7 +70,8 @@
     }
   ],
   "lockFileMaintenance": {
-    "enabled": true,
+    "description": "Off because Renovate cannot rebuild this lockfile: tailwindcss 4.3.5's wasm package declares bundledDependencies, npm fetches its tarball to read them, and Mend's hosted runner refuses remote fetches (EALLOWREMOTE). Single-package updates still work. Back on once `npm install --package-lock-only --allow-remote=none` without a lockfile passes.",
+    "enabled": false,
     "automerge": false
   }
 }
