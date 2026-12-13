@@ -215,14 +215,14 @@ button {
    own amber. */
 .site-header {
   --fam-paper: #0c0e0f; --fam-surface: #15181a; --fam-ink: #f1f2ee;
-  --fam-muted: #8b928f; --fam-rule: #252a2d; --fam-rule-strong: #3d4448;
-  --fam-sunken: #1d2124;
+  --fam-muted: #8b928f; --fam-rule-strong: #3d4448;
+  --fam-sunken: #1d2124; --fam-chip: #202528;
 
   --khe-header-font: var(--sans);
   --khe-header-title-weight: 500;
   --khe-header-bg: var(--fam-paper);
   --khe-header-blur: 0px;
-  --khe-header-border: var(--fam-rule);
+  --khe-header-border: transparent;
   --khe-header-text: var(--fam-ink);
   --khe-header-text-muted: var(--fam-muted);
   --khe-header-focus: var(--accent);
@@ -231,8 +231,8 @@ button {
   --khe-header-suffix: var(--accent);
 
   --khe-header-switcher-radius: 999px;
-  --khe-header-switcher-border: var(--fam-rule-strong);
-  --khe-header-switcher-bg: var(--fam-surface);
+  --khe-header-switcher-border: transparent;
+  --khe-header-switcher-bg: var(--fam-chip);
   --khe-header-button-radius: 999px;
   --khe-header-button-pressed-text: var(--fam-paper);
   --khe-header-button-pressed-bg: var(--fam-ink);

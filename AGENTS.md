@@ -62,8 +62,8 @@ product docs; infrastructure is in `khe-homelab`.
   ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)):
   AI Seiklus is a game inside the Games room, its header is the family chrome
   with the rooms menu (Mängud current, the game's name after the slash, the
-  mark to the khe.ee front page), opened directly or installed it shows the
-  product view, the game's name and the language only, with a KHE.ee link in
+  red block mark to the khe.ee front page), opened directly or installed it
+  shows the product view, the game's name and the language only, with a KHE.ee link in
   the footer (ADR-035 point 11),
   and its accent is the family's `adventure`
   (`--accent` the dark value, `--accent-deep` the light one). Everything
@@ -80,7 +80,8 @@ product docs; infrastructure is in `khe-homelab`.
   dash rules.
   The game is dark by design, a content theme committed to one setting, so
   its header takes the family's dark values (khe-sites `DESIGN.md`) whatever
-  the system prefers, with the `.ee` in the app's amber, and `<html>`
+  the system prefers, with the `.ee` in the app's amber (the block stays Home
+  red, the buttons are filled chips without outline), and `<html>`
   carries `data-theme="dark"` so the package's dots follow. As a room
   committed to one theme it shows no theme toggle (estate ADR-035 point 2, ADR-014 point 7).
 - The analytics consent banner is khe-sites', loaded unstamped from the
