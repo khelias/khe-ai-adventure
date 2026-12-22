@@ -1,5 +1,5 @@
 {
-  "version": "0.11.0",
+  "version": "0.14.0",
   "files": {
     "src/components/GameOverScreen.tsx": {
       "dash": 1,
@@ -9,13 +9,13 @@
       "dash": 1
     },
     "src/index.css": {
-      "blur": 3,
-      "caps": 35,
-      "gradient": 31,
+      "blur": 2,
+      "caps": 33,
+      "gradient": 29,
       "palette": 9,
       "radius": 1,
-      "shadow": 31,
-      "tracking": 48
+      "shadow": 28,
+      "tracking": 47
     }
   }
 }

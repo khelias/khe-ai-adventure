@@ -43,10 +43,6 @@
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.72; }
 }
-@keyframes beam-pulse {
-  0%, 100% { opacity: 0.75; }
-  50%       { opacity: 0.45; }
-}
 @keyframes scene-in {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -55,10 +51,6 @@
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-4px); }
   75% { transform: translateX(4px); }
-}
-@keyframes slide-down {
-  from { opacity: 0; transform: translateY(-20px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes impact-enter {
   0% { opacity: 0; transform: translateY(-16px) scale(0.94); filter: blur(4px); }
@@ -307,7 +299,7 @@ button {
 }
 
 /* ════════════════════════════════════════════
-   SETUP SCREEN — "The Circle"
+   SETUP SCREEN
    ════════════════════════════════════════════ */
 
 .setup-wrap {
@@ -318,13 +310,6 @@ button {
   padding: 2rem 0 4.75rem;
   width: 100%;
   gap: 0;
-}
-
-.setup-steps {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 .fade-in {
@@ -376,131 +361,6 @@ button {
   line-height: 1.2;
   color: var(--text);
 }
-
-/* ── The Circle ── */
-.circle-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 1.5rem;
-  touch-action: pan-y;
-}
-.circle-wrap--compact {
-  flex: 0 0 8.75rem;
-  margin-bottom: 0;
-}
-.circle-wrap--compact .circle-beam {
-  height: 22px;
-}
-.circle-wrap--compact .circle-beam.active {
-  height: 34px;
-}
-.circle-wrap--compact .circle {
-  width: 78px;
-  height: 78px;
-}
-.circle-wrap--compact .circle__icon svg {
-  width: 32px;
-  height: 32px;
-}
-.circle-wrap--compact .circle-genre-name {
-  margin-top: 0.85rem;
-}
-
-.circle-beam {
-  width: 1px;
-  height: 36px;
-  background: linear-gradient(to bottom, transparent, var(--accent));
-  opacity: 0.2;
-  margin-bottom: 0;
-  transition: opacity 0.6s ease, height 0.6s ease;
-}
-.circle-beam.active {
-  opacity: 0.75;
-  height: 52px;
-  filter: blur(0.5px);
-  animation: beam-pulse 3s ease-in-out infinite;
-}
-
-.circle {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  position: relative;
-  background:
-    radial-gradient(circle at 50% 30%, rgba(229,173,94,0.1), transparent 60%),
-    #0f0d1a;
-  box-shadow:
-    inset 0 0 0 1px rgba(229,173,94,0.12),
-    0 0 50px -20px rgba(229,173,94,0.4),
-    0 30px 60px -30px rgba(0,0,0,0.9);
-  display: grid;
-  place-items: center;
-  transition: box-shadow 0.5s ease;
-}
-.circle.active {
-  box-shadow:
-    inset 0 0 0 1px rgba(229,173,94,0.22),
-    0 0 80px -15px rgba(229,173,94,0.55),
-    0 30px 60px -30px rgba(0,0,0,0.9);
-}
-
-.circle__icon {
-  color: var(--accent);
-  opacity: 0;
-  transform: scale(0.72);
-  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.circle__icon.visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.circle-genre-name {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-top: 1.125rem;
-  min-height: 1.5rem;
-  text-align: center;
-  transition: color 0.3s ease;
-  letter-spacing: 0.01em;
-}
-.circle-genre-name.active { color: var(--text-dim); }
-
-.genre-dots {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
-  margin-top: 0.75rem;
-}
-.genre-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1px solid var(--text-faint);
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
-  transition: all 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-  /* touch target */
-  position: relative;
-}
-.genre-dot::before {
-  content: '';
-  position: absolute;
-  inset: -6px;
-}
-.genre-dot.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
-}
-@media (hover: hover) and (pointer: fine) {
-  .genre-dot:hover:not(.active) { border-color: var(--text-muted); }
-}
-.genre-dot:active:not(.active) { border-color: var(--text-muted); }
 
 .setup-showcase {
   width: 100%;
@@ -804,11 +664,6 @@ button {
   max-width: 360px;
   margin-top: 2rem;
 }
-.setup-mini-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 1rem;
-}
 .setup-section--inline {
   max-width: none;
   margin-top: 0;
@@ -840,20 +695,8 @@ button {
   margin: -0.5rem 0 1.1rem 0;
   max-width: 32ch;
 }
-.setup-section--group {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.setup-section--group .ctx-field { margin-top: 0.25rem; }
 
-/* "Tell us about tonight" — warmer heading than the uppercase setup-label. */
-.setup-section--tell {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 2.5rem;
-}
+/* The setup-label in the accent colour, heavier and tighter. */
 .setup-tell-header {
   font: 650 0.78rem/1.25 var(--sans);
   letter-spacing: 0.12em;
@@ -861,10 +704,6 @@ button {
   color: var(--accent);
   margin: 0 0 0.45rem;
 }
-.setup-section--tell .setup-hint {
-  margin: -0.75rem 0 0.5rem 0;
-}
-.setup-section--tell .ctx-field { margin-top: 0.25rem; }
 
 /* Segmented control — pill-group for single-select options */
 .seg-group {
@@ -980,38 +819,6 @@ button {
   margin-top: 1.6rem;
 }
 
-.setup-advanced-toggle {
-  margin-top: 1.25rem;
-  max-width: 520px;
-  width: 100%;
-  text-align: center;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0.5rem 0;
-  transition: color 0.15s;
-}
-@media (hover: hover) and (pointer: fine) {
-  .setup-advanced-toggle:hover { color: var(--text-dim); }
-}
-.setup-advanced-toggle:active { color: var(--text-dim); }
-
-/* Advanced context section */
-.ctx-section {
-  width: 100%;
-  max-width: 520px;
-  border-top: 1px solid var(--line);
-  padding-top: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-.ctx-field {}
 .ctx-label {
   display: block;
   font-size: 0.625rem;
@@ -1058,14 +865,6 @@ button {
   font-size: 1.08rem;
   background: rgba(0,0,0,0.26);
   border-color: var(--line-strong);
-}
-.context-secondary-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem;
-}
-.context-secondary-grid__wide {
-  grid-column: 1 / -1;
 }
 .ctx-field--mood {
   grid-column: 1 / -1;
@@ -1287,11 +1086,6 @@ button {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.ctx-provider {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
 }
 
 /* ════════════════════════════════════════════
@@ -2333,12 +2127,6 @@ button {
   text-transform: uppercase;
   color: var(--text-muted);
 }
-.secret-pass-to {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: 1.0625rem;
-  color: var(--text-dim);
-  font-style: italic;
-}
 .secret-progress {
   font-size: 0.75rem;
   color: var(--text-faint);
@@ -2731,24 +2519,6 @@ button {
   color: var(--text-dim);
 }
 
-.input-base {
-  background: var(--bg-elevated);
-  border: 1px solid var(--line-strong);
-  color: var(--text);
-  font: 400 0.9375rem/1 var(--sans);
-  border-radius: 3px;
-  min-height: 2.75rem;
-  padding: 0.625rem 0.875rem;
-  width: 100%;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.input-base:focus {
-  border-color: var(--line-accent);
-  box-shadow: 0 0 0 3px rgba(212,146,58,0.12);
-}
-.input-base::placeholder { color: var(--text-faint); }
-
 .input-page {
   background: transparent;
   border: none;
@@ -3078,15 +2848,6 @@ button {
   .genre-choice-grid {
     grid-template-columns: 1fr;
   }
-  .setup-mini-grid {
-    grid-template-columns: 1fr;
-  }
-  .context-secondary-grid {
-    grid-template-columns: 1fr;
-  }
-  .context-secondary-grid__wide {
-    grid-column: auto;
-  }
   .setup-nav-row {
     grid-template-columns: 1fr;
   }
@@ -3250,7 +3011,6 @@ button {
    animationend still fires where the code waits for it. */
 @media (prefers-reduced-motion: reduce) {
   body::before,
-  .circle-beam.active,
   .setup-showcase__stage::before,
   .setup-stage-orbit span:nth-child(n),
   .param-impact-card::before,
@@ -3274,10 +3034,6 @@ button {
     to   { opacity: 1; }
   }
   @keyframes impact-enter {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-  @keyframes slide-down {
     from { opacity: 0; }
     to   { opacity: 1; }
   }
