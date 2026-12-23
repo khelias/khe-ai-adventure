@@ -11,6 +11,10 @@ const HEARTBEAT = 25_000
 const IDLE = 2 * 60 * 60 * 1000
 // A room nobody has sat down in and nobody is looking at.
 const UNUSED = 5 * 60 * 1000
+// When places run out: how long a game may be out of everyone's sight before a new one may take
+// its place, with players and without.
+const PAUSED = 30 * 60 * 1000
+const LEFT = 10_000
 // A phone that locks for a moment is not away yet.
 const AWAY_AFTER = 20_000
 const MAX_DEVICES = 12
@@ -23,7 +27,7 @@ const JUDGING = 30_000
 
 // `ask` is the browser's own name for its request, so asking again gives the same seat.
 interface Device { id: string; key: Buffer; ask: string; streams: Set<Response>; seen: number }
-interface Room { game: Game; devices: Map<string, Device>; touched: number; thinking: boolean; screening: number }
+interface Room { game: Game; devices: Map<string, Device>; touched: number; thinking: boolean; screening: number; owner: string }
 
 function within<T>(ms: number, answer: Promise<T>): Promise<T> {
   let timer: NodeJS.Timeout
@@ -35,11 +39,13 @@ export interface RoomsOptions {
   judge: Judge
   judging?: number
   maxRooms?: number
+  // Rooms one address may hold at the same time.
+  maxHeld?: number
   dice?: Dice
   log?: (line: string) => void
 }
 
-export function createRooms({ judge, judging = JUDGING, maxRooms = 200, dice = { random: Math.random, now: Date.now }, log = console.log }: RoomsOptions) {
+export function createRooms({ judge, judging = JUDGING, maxRooms = 200, maxHeld = 10, dice = { random: Math.random, now: Date.now }, log = console.log }: RoomsOptions) {
   const rooms = new Map<string, Room>()
   const fallback = writtenJudge(dice.random)
 
@@ -118,6 +124,16 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, dice = {
   const unused = (room: Room) =>
     room.game.players.length === 0 && [...room.devices.values()].every((d) => d.streams.size === 0)
 
+  // Frees a place for a new game: an empty room first, then the game left alone for longest.
+  function makePlace(among: Room[]): boolean {
+    const empty = (room: Room) => room.game.players.length === 0
+    const [first] = among
+      .filter((room) => [...room.devices.values()].every((d) => d.streams.size === 0) && dice.now() - room.touched > (empty(room) ? LEFT : PAUSED))
+      .sort((a, b) => Number(empty(b)) - Number(empty(a)) || a.touched - b.touched)
+    if (first) end(first)
+    return Boolean(first)
+  }
+
   const clock = setInterval(() => {
     for (const room of rooms.values()) {
       for (const device of room.devices.values()) {
@@ -139,16 +155,24 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, dice = {
   }, HEARTBEAT)
 
   return {
-    create(mode: Mode, language: Language, kids: boolean, ask: string) {
+    // The seat this very request has already been given.
+    given(ask: string) {
       for (const room of rooms.values()) {
-        const [first] = room.devices.values()
-        if (first?.ask === ask) return seat(room, first)
+        const device = askedBefore(room, ask)
+        if (device) return seat(room, device)
       }
-      if (rooms.size >= maxRooms) return null
+      return null
+    },
+
+    // `owner` is the address it is opened from.
+    create(mode: Mode, language: Language, kids: boolean, ask: string, owner: string) {
+      const own = [...rooms.values()].filter((room) => room.owner === owner)
+      if (own.length >= maxHeld && !makePlace(own)) return null
+      if (rooms.size >= maxRooms && !makePlace([...rooms.values()])) return null
       let code: string
       do code = Array.from({ length: CODE_LENGTH }, () => LETTERS[randomInt(LETTERS.length)]).join('')
       while (rooms.has(code))
-      const room: Room = { game: newGame(code, mode, language, kids), devices: new Map(), touched: dice.now(), thinking: false, screening: 0 }
+      const room: Room = { game: newGame(code, mode, language, kids), devices: new Map(), touched: dice.now(), thinking: false, screening: 0, owner }
       rooms.set(code, room)
       const device = addDevice(room, ask)
       room.game.host = device.id
@@ -159,8 +183,6 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, dice = {
     join(code: string, ask: string) {
       const room = rooms.get(code)
       if (!room) return 'gone' as const
-      const before = askedBefore(room, ask)
-      if (before) return seat(room, before)
       if (room.game.mode === 'table') return 'full' as const
       if (room.devices.size >= MAX_DEVICES) {
         // One that has no player and has long been gone gives its place up, but only when it is needed.

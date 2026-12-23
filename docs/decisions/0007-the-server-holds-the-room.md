@@ -46,6 +46,6 @@ the same as a locked iPhone; that is checked on a real one before release.
 ## Consequences
 
 - One server process. A second one would need shared rooms.
-- The live nginx limit of 30 requests a minute for an address is too low for a family at one
-  table and changes before release.
+- A family at one table is one address, so nginx lets an address send five requests a second
+  and 40 at once (khe-homelab `services/apps/games/nginx.conf`).
 - A deploy in the middle of an evening ends the game.

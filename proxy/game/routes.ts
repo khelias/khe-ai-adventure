@@ -1,4 +1,5 @@
 import { json, Router, type Request } from 'express'
+import type { Addresses } from './addresses.ts'
 import type { Rooms } from './rooms.ts'
 import { LANGUAGES, type Action } from './types.ts'
 
@@ -40,7 +41,7 @@ const askOf = (body: unknown) => {
 const keyOf = (req: Request) => /^Bearer (.+)$/.exec(req.get('authorization') ?? '')?.[1]
 const codeOf = (req: Request) => String(req.params.code).toUpperCase()
 
-export function roomRoutes(rooms: Rooms) {
+export function roomRoutes(rooms: Rooms, addresses: Addresses) {
   const router = Router()
   router.use(json({ limit: '4kb' }))
 
@@ -49,16 +50,26 @@ export function roomRoutes(rooms: Rooms) {
     const ask = askOf(req.body)
     const lang = LANGUAGES.find((l) => l === language)
     if ((mode !== 'phones' && mode !== 'table') || !lang || typeof kids !== 'boolean' || !ask) return void res.status(400).json({ error: 'bad' })
-    const made = rooms.create(mode, lang, kids, ask)
-    if (made) res.status(201).json(made)
-    else res.status(409).json({ error: 'busy' })
+    const before = rooms.given(ask)
+    if (before) return void res.status(201).json(before)
+    if (addresses.spent('rooms', req)) return void res.status(409).json({ error: 'busy' })
+    const made = rooms.create(mode, lang, kids, ask, addresses.name(req))
+    if (!made) return void res.status(409).json({ error: 'busy' })
+    addresses.count('rooms', req)
+    res.status(201).json(made)
   })
 
   router.post('/:code/join', (req, res) => {
     const ask = askOf(req.body)
     if (!ask) return void res.status(400).json({ error: 'bad' })
+    const before = rooms.given(ask)
+    if (before) return void res.status(201).json(before)
+    if (addresses.spent('misses', req)) return void res.status(409).json({ error: 'guesses' })
     const joined = rooms.join(codeOf(req), ask)
-    if (joined === 'gone') res.status(404).json({ error: 'gone' })
+    if (joined === 'gone') {
+      addresses.count('misses', req)
+      res.status(404).json({ error: 'gone' })
+    }
     else if (joined === 'full') res.status(409).json({ error: 'full' })
     else res.status(201).json(joined)
   })
@@ -66,6 +77,8 @@ export function roomRoutes(rooms: Rooms) {
   // An event stream read with fetch, not EventSource: the key stays out of the address and the
   // logs, and a 429 or a 503 can be tried again (docs/decisions/0007).
   router.get('/:code/stream', (req, res) => {
+    // The page tries a 503 again, so a place that comes free is taken.
+    if (!addresses.stream(req, res)) return void res.status(503).json({ error: 'busy' })
     res.set({ 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' })
     if (!rooms.connect(codeOf(req), keyOf(req), res)) res.status(404).type('json').json({ error: 'gone' })
   })

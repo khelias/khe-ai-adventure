@@ -60,9 +60,14 @@ and where everything stands (`src/table/layers.json`); `src/table/Table.tsx` put
 - Requests come from the game's own page (origin check), are at most 4 KB, and only the known
   actions with the right fields are read.
 - A name or a text is one line without control characters, shown as text and never as HTML.
-- The number of rooms, devices in a room and streams of a device is bounded.
+- The number of rooms, devices in a room and streams of a device is bounded. One address, an
+  IPv6 /64 counting as one, holds at most 10 rooms and 80 streams at once, and opens 40 rooms
+  and tries 60 wrong codes an hour (`addresses.ts`). Past the room limits a new game takes
+  the place of an empty room, or of a game no phone has looked at for half an hour.
 
-What does not hold: the origin can be forged by a script, and the limits are counters in memory.
+What does not hold: the origin can be forged by a script, the limits are counters in memory, and
+somebody with many addresses can still guess a code in hours.
+Texts are not screened yet: whoever has a room's code reads what the others in it write.
 
 ## Deployment
 

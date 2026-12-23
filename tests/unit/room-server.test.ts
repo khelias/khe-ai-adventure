@@ -3,6 +3,7 @@ import { EventEmitter } from 'node:events'
 import type { AddressInfo } from 'node:net'
 import { after, before, test } from 'node:test'
 import type { Judge } from '../../proxy/game/judge.ts'
+import { createRooms } from '../../proxy/game/rooms.ts'
 import { createServer } from '../../proxy/game/server.ts'
 import type { Action, Phase, RoomView } from '../../proxy/game/types.ts'
 
@@ -23,7 +24,7 @@ const judge: Judge = {
   twist: (game) => fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ by: [...game.round!.twists][0]![0], text: 'valitud' }),
   verdict: () => hang ? new Promise(() => {}) : fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ saved: true, text: 'pääsesid', laugh: 2 }),
 }
-const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 20, judging: 50, dice: { random: Math.random, now: () => Date.now() + ahead } })
+const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 20, maxHeld: 1000, judging: 50, perAddress: { rooms: 1000, misses: 1000, streams: 1000 }, dice: { random: Math.random, now: () => Date.now() + ahead } })
 let base = ''
 let close: () => void
 before(async () => {
@@ -339,4 +340,68 @@ void test('asking again gives the same seat, and a room nobody uses goes', async
   await beat()
   assert.equal((await post(`/rooms/${first.code}/join`, { ask: ask() })).status, 404)
   assert.equal((await post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: ask() })).status, 201)
+})
+
+void test('one address opens so many games and tries so many wrong codes, and another is not held back', async () => {
+  let late = 0
+  const small = createServer(judge, { perAddress: { rooms: 2, misses: 2, streams: 1 }, dice: { random: Math.random, now: () => Date.now() + late } })
+  const server = small.app.listen(0, '127.0.0.1')
+  await new Promise((done) => server.once('listening', done))
+  const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}/rooms`
+  const from = async (address: string, path: string, body: object) => {
+    const res = await fetch(at + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ORIGIN, 'CF-Connecting-IP': address }, body: JSON.stringify({ ask: ask(), ...body }),
+    })
+    return { status: res.status, ...((await res.json()) as { code?: string; key?: string; error?: string }) }
+  }
+  const open = (address: string) => from(address, '', { mode: 'phones', language: 'et', kids: true })
+  const { code } = await open('192.0.2.1')
+  const again = { mode: 'phones', language: 'et', kids: true, ask: ask() }
+  const { code: second, key } = await from('192.0.2.1', '', again)
+  assert.equal((await from('192.0.2.1', '', again)).code, second, 'the same request again is no new game')
+  assert.equal((await open('192.0.2.1')).error, 'busy')
+  assert.equal((await open('192.0.2.2')).status, 201)
+
+  for (const wrong of ['/ZZZZ/join', '/YYYY/join']) assert.equal((await from('192.0.2.3', wrong, {})).error, 'gone')
+  assert.equal((await from('192.0.2.3', `/${code}/join`, {})).error, 'guesses', 'a right guess after too many wrong ones tells nothing')
+  assert.equal((await from('192.0.2.1', `/${code}/join`, {})).status, 201)
+  const watch = (address: string, stop: AbortController) => fetch(`${at}/${second}/stream`, { headers: { Origin: ORIGIN, Authorization: `Bearer ${key}`, 'CF-Connecting-IP': address }, signal: stop.signal })
+  const line = new AbortController()
+  assert.equal((await watch('2001:db8:1:1::1', line)).status, 200)
+  assert.equal((await watch('2001:db8:1:1::2', new AbortController())).status, 503, 'another address of the same home')
+  line.abort()
+  await new Promise((done) => setTimeout(done, 100))
+  const next = new AbortController()
+  assert.equal((await watch('2001:db8:1:1::2', next)).status, 200)
+  next.abort()
+  late = 61 * 60_000
+  assert.equal((await open('192.0.2.1')).status, 201)
+  small.rooms.stop()
+  server.closeAllConnections()
+  server.close()
+})
+
+void test('one address holds so many games at once, and a new one never ends a game that is only on a break', async () => {
+  let now = 0
+  const full = createRooms({ judge, maxRooms: 3, maxHeld: 2, dice: { random: Math.random, now: () => now } })
+  const open = (owner: string) => full.create('phones', 'et', true, ask(), owner)
+  const alive = (seat: { code: string } | null) => full.join(seat!.code, ask()) !== 'gone'
+  const played = open('a')!
+  await full.act(played.code, played.key, { type: 'join', name: 'Mart' })
+  now = 5000
+  const empty = open('a')
+  assert.equal(open('a'), null, 'both of its own are fresh')
+  now = 20_000
+  const next = open('a')
+  assert.ok(next && !alive(empty) && alive(played), 'the empty one goes, not the older one with a player')
+
+  const others = open('b')!
+  await full.act(others.code, others.key, { type: 'join', name: 'Liis' })
+  await full.act(next.code, next.key, { type: 'join', name: 'Jaan' })
+  now = 29 * 60_000
+  assert.equal(open('c'), null, 'a game on a break stays')
+  now = 31 * 60_000
+  assert.ok(open('c') && !alive(played))
+  assert.equal(full.size(), 3)
+  full.stop()
 })

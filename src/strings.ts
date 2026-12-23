@@ -8,7 +8,7 @@ interface Strings {
   onePhone: string
   joinWithCode: string
   thisIsTv: string
-  aiNote: string
+  judgeNote: string
   carryOn: (code: string) => string
   code: string
   yourName: string
@@ -93,7 +93,7 @@ interface Strings {
   leaveGame: string
   leaveSure: string
   stay: string
-  refusals: Partial<Record<Refusal | 'gone' | 'offline' | 'busy' | 'noCode', string>>
+  refusals: Partial<Record<Refusal | 'gone' | 'offline' | 'busy' | 'guesses' | 'noCode', string>>
   homeAria: string
   languageLabel: string
   footer: { label: string; privacy: string; hosting: string }
@@ -107,7 +107,7 @@ const et: Strings = {
   onePhone: 'Üks telefon käib ringi',
   joinWithCode: 'Mul on kood',
   thisIsTv: 'See ekraan on telekas',
-  aiNote: 'Mängida saab kolme kuni kuue inimesega. Kohtuniku jutu kirjutab tehisintellekt ja teie vastused saadetakse talle.',
+  judgeNote: 'Mängida saab kolme kuni kuue inimesega. Kohtunik alles õpib oma ametit ja otsustab praegu huupi.',
   carryOn: (code) => `Tagasi mängu ${code}`,
   code: 'Mängu kood',
   yourName: 'Sinu nimi',
@@ -200,6 +200,7 @@ const et: Strings = {
   refusals: {
     full: 'Selles mängus rohkem kohti ei ole.',
     busy: 'Praegu käib liiga palju mänge. Proovi natukese aja pärast uuesti.',
+    guesses: 'Liiga palju valesid koode. Proovi tunni aja pärast uuesti.',
     started: 'See mäng juba käib.',
     empty: 'Kirjuta enne midagi.',
     long: 'See on liiga pikk.',
@@ -223,7 +224,7 @@ const en: Strings = {
   onePhone: 'One phone, passed round',
   joinWithCode: 'I have a code',
   thisIsTv: 'This screen is the TV',
-  aiNote: 'For three to six people. An AI writes what the judge says, and your answers are sent to it.',
+  judgeNote: 'For three to six people. The judge is still learning the job and decides at random for now.',
   carryOn: (code) => `Back to game ${code}`,
   code: 'Game code',
   yourName: 'Your name',
@@ -316,6 +317,7 @@ const en: Strings = {
   refusals: {
     full: 'This game has no more places.',
     busy: 'Too many games are on right now. Try again in a little while.',
+    guesses: 'Too many wrong codes. Try again in an hour.',
     started: 'This game has already started.',
     empty: 'Write something first.',
     long: 'That is too long.',

@@ -97,7 +97,7 @@ export function Home({ language, strings, online, onEnter }: {
           <button type="button" className="link" onClick={() => setJoining(true)}>{strings.joinWithCode}</button>
           <button type="button" className="link" disabled={busy} onClick={() => begin('phones', true)}>{strings.thisIsTv}</button>
         </div>
-        <p className="note">{strings.aiNote}</p>
+        <p className="note">{strings.judgeNote}</p>
       </div>
     </div>
   )

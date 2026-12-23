@@ -1,0 +1,55 @@
+import type { Request, Response } from 'express'
+import { clientUsageKey } from '../limits.js'
+
+const HOUR = 60 * 60_000
+
+// What one address may do. A family is one address, and so is a school.
+export interface AddressLimits {
+  // Rooms opened in an hour.
+  rooms: number
+  // Codes that led nowhere in an hour, so nobody finds a stranger's game by trying them all.
+  misses: number
+  // Streams open at the same time. nginx allows more connections than this, so that a phone at
+  // the limit can still send.
+  streams: number
+}
+
+export function createAddresses(limits: AddressLimits = { rooms: 40, misses: 60, streams: 80 }, now: () => number = Date.now) {
+  const seen = new Map<string, { until: number; rooms: number; misses: number }>()
+  const streams = new Map<string, number>()
+  let swept = now()
+
+  function hourOf(req: Request) {
+    const at = now()
+    if (at - swept > 60_000) {
+      swept = at
+      for (const [key, one] of seen) if (one.until <= at) seen.delete(key)
+    }
+    const key = clientUsageKey(req)
+    let one = seen.get(key)
+    if (!one || one.until <= at) seen.set(key, one = { until: at + HOUR, rooms: 0, misses: 0 })
+    return one
+  }
+
+  return {
+    // An IPv6 home is one address here, whichever of its own it uses.
+    name: (req: Request) => clientUsageKey(req),
+    spent: (what: 'rooms' | 'misses', req: Request) => hourOf(req)[what] >= limits[what],
+    count(what: 'rooms' | 'misses', req: Request) { hourOf(req)[what]++ },
+    // Counts the stream until it closes; false when there are too many.
+    stream(req: Request, res: Response): boolean {
+      const key = clientUsageKey(req)
+      const open = streams.get(key) ?? 0
+      if (open >= limits.streams) return false
+      streams.set(key, open + 1)
+      res.on('close', () => {
+        const left = (streams.get(key) ?? 1) - 1
+        if (left > 0) streams.set(key, left)
+        else streams.delete(key)
+      })
+      return true
+    },
+  }
+}
+
+export type Addresses = ReturnType<typeof createAddresses>

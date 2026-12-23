@@ -1,4 +1,5 @@
 import express, { type NextFunction, type Request, type Response } from 'express'
+import { createAddresses, type AddressLimits } from './addresses.ts'
 import { writtenJudge, type Judge } from './judge.ts'
 import { createRooms, type RoomsOptions } from './rooms.ts'
 import { roomRoutes } from './routes.ts'
@@ -15,12 +16,13 @@ function fromTheGame(req: Request, res: Response, next: NextFunction) {
   else res.status(403).json({ error: 'forbidden' })
 }
 
-export function createServer(judge: Judge, options: Omit<RoomsOptions, 'judge'> = {}) {
+export function createServer(judge: Judge, { perAddress, ...options }: Omit<RoomsOptions, 'judge'> & { perAddress?: AddressLimits } = {}) {
   const rooms = createRooms({ judge, ...options })
+  const addresses = createAddresses(perAddress, options.dice?.now)
   const app = express()
   app.disable('x-powered-by')
-  app.get('/healthz', (_req, res) => void res.json({ ok: true, rooms: rooms.size() }))
-  app.use('/rooms', fromTheGame, roomRoutes(rooms))
+  app.get('/healthz', (_req, res) => void res.json({ ok: true }))
+  app.use('/rooms', fromTheGame, roomRoutes(rooms, addresses))
   app.use((err: { status?: number; message?: string }, _req: Request, res: Response, next: NextFunction) => {
     if (res.headersSent) return next(err)
     const status = err.status && err.status < 500 ? err.status : 500

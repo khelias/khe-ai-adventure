@@ -7,17 +7,20 @@ const SILENCE = 40_000
 // and only giving up on it opens a new one.
 const FIRST = 5000
 const ANSWER = 15_000
+// Cloudflare shuts an address out for 10 s when a whole table answers at once; these reach past it.
+const TRIES = 7
 
 export interface Seat { code: string; key: string }
 export type Link = 'connecting' | 'open' | 'lost' | 'gone'
-export type Outcome = Refusal | 'gone' | 'offline' | 'busy' | null
+export type Outcome = Refusal | 'gone' | 'offline' | 'busy' | 'guesses' | null
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 // Grows to 8 s, with a spread, so six phones do not come back in the same instant.
 const pause = (attempt: number) => Math.min(8000, 500 * 2 ** attempt) * (0.6 + Math.random() * 0.8)
 
 async function post(path: string, body: unknown, key?: string): Promise<Response | null> {
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < TRIES; attempt++) {
+    if (attempt > 0) await wait(pause(attempt - 1))
     try {
       const res = await fetch(API + path, {
         method: 'POST',
@@ -31,16 +34,15 @@ async function post(path: string, body: unknown, key?: string): Promise<Response
     } catch {
       // No network; try again like above.
     }
-    await wait(pause(attempt))
   }
   return null
 }
 
-async function seatFrom(res: Response | null): Promise<Seat | 'gone' | 'full' | 'busy' | 'offline'> {
+async function seatFrom(res: Response | null): Promise<Seat | 'gone' | 'full' | 'busy' | 'guesses' | 'offline'> {
   if (!res) return 'offline'
   if (res.ok) return (await res.json()) as Seat
   const { error } = (await res.json().catch(() => ({}))) as { error?: string }
-  return error === 'gone' || error === 'full' || error === 'busy' ? error : 'offline'
+  return error === 'gone' || error === 'full' || error === 'busy' || error === 'guesses' ? error : 'offline'
 }
 
 const newAsk = () => crypto.randomUUID().replaceAll('-', '')
