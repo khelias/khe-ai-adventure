@@ -337,6 +337,18 @@ test('a wrong code and a lost room are told in words', async ({ browser }) => {
   await expect(page.getByRole('button', { name: 'Igaühel oma telefon' })).toBeVisible()
 })
 
+test('the name of the game stays whole on a phone held sideways', async ({ browser }) => {
+  for (const viewport of [{ width: 667, height: 375 }, { width: 844, height: 390 }]) {
+    const page = await open(browser, viewport)
+    const lines = await page.getByRole('heading', { name: 'Päästeplaan' }).evaluate((title) => {
+      const text = document.createRange()
+      text.selectNodeContents(title)
+      return text.getClientRects().length
+    })
+    expect(lines).toBe(1)
+  }
+})
+
 test('the statistics question is asked on the start screen only and covers nothing there', async ({ browser }) => {
   const page = await open(browser, { width: 375, height: 667 })
   // As khe-sites' script puts it there, which `open` stubs.

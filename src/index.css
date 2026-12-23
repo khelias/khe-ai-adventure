@@ -245,7 +245,8 @@ button.felt:active { transform: scale(0.98); }
   .screen--verdict .table__place { transform: none; }
   .screen--verdict .words--judge { position: relative; left: auto; top: auto; width: auto; max-width: none; transform: none; margin-left: 24%; text-align: left; font-size: var(--text); }
   .home__pawns { display: none; }
-  .words--home { width: 41svh; }
+  /* The judge's width, who is drawn from the screen's height, at least the 640px of .app--home .screen. */
+  .words--home { width: calc(0.41 * max(640px, 100svh)); }
 }
 
 /* Read from across the room; a phone that only looks on keeps its own size. */
