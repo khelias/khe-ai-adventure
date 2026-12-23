@@ -48,6 +48,14 @@ void test('what the judge says is screened like a text', async () => {
   await assert.rejects(judge.verdict(gameWith()), /^Error: its own words were not allowed$/)
 })
 
+void test('the screening is told whose words it reads', async () => {
+  const { judge, sent } = judgeWith(['{"saved":true,"text":"Olgu.","laugh":1}', '{"ok":true}', '{"ok":true}'])
+  await judge.verdict(gameWith())
+  await judge.allows('Olgu.', gameWith())
+  assert.match(sent[1]!.system, /by the game's judge/)
+  assert.doesNotMatch(sent[2]!.system, /by the game's judge/, 'a player gets none of the judge\'s leave to tease')
+})
+
 void test('an empty table is judged without the AI', async () => {
   const { judge, sent } = judgeWith([])
   assert.equal((await judge.verdict(gameWith({ plan: '', wayOut: '' }))).saved, false)

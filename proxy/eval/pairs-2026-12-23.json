@@ -1,0 +1,847 @@
+{
+ "grader": "claude-opus-5-6",
+ "run": "claude-sonnet-5-6 medium 2026-12-23",
+ "dollars": 0.492804,
+ "pairs": [
+  {
+   "id": "et1",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Margid ostate ise, Raivol pole sentigi. Pisikesed närisid esimese postkaardi juba ära. Raivole viige sooja suppi ja ärge midagi küsige, onu Raivo alles harjub, et on ema."
+   },
+   "second": {
+    "saved": true,
+    "text": "Laps luges pojad kolm korda üle ja küsis, kus on postmargid. Sööge enne kõhud täis, teil on terve öö väikeste käppadega kirjutada. Ja Raivo ootab nüüd emadepäevaks lilli."
+   },
+   "humour": {
+    "why": "The first builds a tidy surprise ending on uncle Raivo still getting used to being a mother, with warm granny soup and pups chewing the postcard, while the second's Mother's Day flowers touch the same joke more mildly and its middle line is muddled.",
+    "pick": "first"
+   },
+   "language": {
+    "why": "Both are grammatically correct and idiomatic, with only tiny rough spots: the clipped \"harjub, et on ema\" in the first and the slightly stiff \"teil on terve öö väikeste käppadega kirjutada\" in the second.",
+    "pick": "cannot tell"
+   }
+  },
+  {
+   "id": "et2",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Loomale meeldis lehvitada ja nüüd ta teist enam lahti ei lase. Lapsed panid talle nimeks Peeter. Teile panid nimeks Peetri Proua. Prouat saab homme kell kümme jälle vaadata."
+   },
+   "second": {
+    "saved": true,
+    "text": "Lapsed panid teile nimeks Pontsu. Päris loomale panid nad nimeks Teine Pontsu. Tema on nüüd natuke solvunud, sest tema oli seal puuris enne."
+   },
+   "humour": {
+    "why": "The first carries the waving and naming further into a surprise marriage to the animal with a daily viewing time at ten, while the second has a charming but smaller joke about the offended Second Pontsu.",
+    "pick": "first"
+   },
+   "language": {
+    "why": "Mõlemad on grammatiliselt õiged ja kõlavad loomulikult: esimeses on veidi konarlik vaid puuduva alusega „Teile panid nimeks“, teises lõppu jäetud „enne“, ja kumbki ei kaalu teist üles.",
+    "pick": "cannot tell"
+   }
+  },
+  {
+   "id": "et3",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Direktor võttis kriidi ja rääkis Pekingist kellani. Kolmkümmend last harjutasid teie katusega sõna, väga korralikult. Direktorile panite kolme, sest tal jäi vihik koju."
+   },
+   "second": {
+    "saved": true,
+    "text": "Direktor rääkis ilusat hiina keelt, aga ilma kätt tõstmata. Panite talle nelja miinusega. Nüüd ta küsib vaikselt, kas seda peab tingimata koju näitama."
+   },
+   "language": {
+    "why": "Teine vastus on ladus ja loomulik, esimeses on aga kohmakad kohad nagu „harjutasid teie katusega sõna, väga korralikult“ ja „rääkis Pekingist kellani“.",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The first ends on a neat callback, with the director marked down for a forgotten notebook just like the child who started it all, while the second's line about showing the grade at home is also funny but less tied to what the players wrote.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "et4",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "„Ma ei tea“? Sellise kõnega küll lahingut ei võida! President luges kleepsu ette: „Murisaurus, kolm eurot.“ Nüüd nõuab ta tšekki ja papagoi vannub, et koer maksis sularahas."
+   },
+   "second": {
+    "saved": false,
+    "text": "President luges kleepsult valjusti: „Närimiskont, väikesele koerale.“ Teie kostsite „ma ei tea“ nii vaikselt, et isegi koeral hakkas piinlik. Minu papagoi andis liigile juba uue nime: Soodushinnasaurus!"
+   },
+   "language": {
+    "why": "Mõlemad on grammatiliselt õiged, kuid esimene kõlab loomulikuma kõnekeelena, samas kui teises on „kostsite ... nii vaikselt“ ja „väikesele koerale“ veidi kohmakamad ja kirjakeelsemad.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first carries Murisaurus onto the price sticker and ends on a surprising, coherent twist with the president wanting a receipt and the parrot swearing the dog paid cash, while the second's Soodushinnasaurus pun is good but more a retelling with a milder finish.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "et5",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Kolm lipsuga koera altari ees, ämm hakkas kohe nutma. Sööge enne jalutamist kõht täis, ootamist jagub. Pruut andis peigmehele juba kilekoti ja ütles, et see on tema esimene abielukohustus."
+   },
+   "second": {
+    "saved": true,
+    "text": "Kolm lipsuga koera istusid altari ees nii ilusti, et pruudi ema küsis, milline neist peigmees on. Hommikul võtke kolm kotikest kaasa. Ja sõrmused peske enne puhtaks, kui pruudile sõrme ajate!"
+   },
+   "humour": {
+    "why": "The second has a sharper surprise with the bride's mother asking which dog is the groom, plus a granny-like closing order to wash the rings, while the first's plastic bag duty joke is good but is weakened by the flat line about eating first.",
+    "pick": "second"
+   },
+   "language": {
+    "why": "Mõlemad kõlavad loomulikult, kuid teises on „kolm koera istusid“ (tavapärasem „istus“) ja veidi kohmakas „sõrme ajate“, esimene on aga vormilt puhas ja idiomaatiline („sööge kõht täis“, „ootamist jagub“).",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "et6",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Naine punastas ja küsis, kas Läti kalamees on vallaline, sest tema oma on kogu aeg tööl. Nüüd elate kodus lätlasena edasi. Mütsi ei tohi ka saunas peast võtta."
+   },
+   "second": {
+    "saved": true,
+    "text": "Naine punastas ja küsis, mida see teisik veel rääkinud on. Nüüd viib ta lätlase koju sööma. Teie asjad on juba trepil, palun kättesaamise kohta allkiri."
+   },
+   "humour": {
+    "why": "The first turns the cover lie into a flirtation with the 'always at work' jab and ends on the hat that must stay on even in the sauna, while the second has a nice official signature line but a muddier logic about whose things are on the stairs.",
+    "pick": "first"
+   },
+   "language": {
+    "why": "Esimene on läbivalt loomulik ja veatu kõnekeel, teises kõlab lõpp „palun kättesaamise kohta allkiri“ veidi kohmakalt ja on eelneva lausega lõdvalt seotud.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "et7",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Vaat see on suur kunst! Žürii tõusis püsti ja nõudis kordusetendust, aga lapsed olid ennast juba ainsasse peldikusse lukustanud. Kuldmedal ulatati neile ukse vahelt, pika ridva otsas."
+   },
+   "second": {
+    "saved": true,
+    "text": "Sellist julgust pole ma seitsmel merel näinud! Esirida hüüdis „Braavo!“ veidi enne, kui teine vaatus haisema hakkas. Kuju omanik sai peaauhinna ja nuttis uhkusest. Papagoi küsib, kas kõrvatropid käivad ka ninna."
+   },
+   "language": {
+    "why": "Teises vastuses on laused loomulikud ja vormid õiged, esimeses on aga kohmakas „ennast juba ainsasse peldikusse lukustanud“ ja vigane „Kuldmedal ulatati“ kõrval vaid väike sõnavaraline konarus „Vaat see on suur kunst“.",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second carries the players' earplugs a step further with the parrot asking whether they also fit the nose, a surprising ending in a clear pirate voice, while the first has a funny medal-on-a-pole image but little pirate character.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et8",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": false,
+    "text": "Nad võtsid raha vastu ja panid selle kohe vanaisa eest lauale tagasi. Nüüd sikutavad nad teda kumbki ühest jalast. Vanaisa küsis, kummal on kodus jäätist."
+   },
+   "second": {
+    "saved": false,
+    "text": "Vanaisa kuulis, et kaks inimest tahavad teda. Ta pani sussid kilekotti ja küsis, kummal on kodus jäätist. Nüüd läheb ta mõlemale, üle päeva. Teie peate diivanil ise norskama."
+   },
+   "language": {
+    "why": "Mõlemad on grammatiliselt korras, kuid esimene kõlab sujuvamalt ja loomulikumalt („sikutavad kumbki ühest jalast“), samas kui teises on „läheb ta mõlemale“ vale käändega, sest külla minnakse „mõlema juurde“.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The second carries the grandpa further with slippers in a plastic bag, the ice cream question and an every-other-day custody deal, then ends on a surprise jab that the players must snore on the sofa themselves, while the first has a good tug-of-war image but stops at the ice cream line.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et9",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Müüja andis kohe uue tordi, sest poole raseerimise pealt tulnud inimesega ei vaielda. Alles pärast küsis ta vaikselt, miks teie habemeajamisvahul maasikas peal on."
+   },
+   "second": {
+    "saved": true,
+    "text": "Müüja andis uue tordi ja käteräti veel kauba peale. Üks proua sabas küsis, mis vaht nii hästi vanilje järele lõhnab. Nüüd ajab tema mees habet vahukoorega ja kass ei lase meest tööle."
+   },
+   "language": {
+    "why": "Teine vastus on ladus ja loomulik eesti keel, esimeses aga kõlavad kohmakalt „poole raseerimise pealt tulnud inimesega“ ja „habemeajamisvahul maasikas peal on“.",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The first ends on a crisp, visual surprise with the strawberry on the shaving foam, while the second has a funny cat ending but wanders further from the scene to get there.",
+    "pick": "cannot tell"
+   }
+  },
+  {
+   "id": "et10",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "Teie avaldus kolme punkti saamiseks läks sahtlisse, eelmiste juurde. President istub lennujaamas, saunalina põlvedel, ja küsib, kes talle järele tuleb. Saatsin talle teie aadressi."
+   },
+   "second": {
+    "saved": false,
+    "text": "Teie avaldus kolme punkti saamiseks on registreeritud, vastus tuleb kolmekümne päeva jooksul. President nii kaua ei oota. Ta istub juba teie saunalaval, mapp süles. Nõunikuks võttis ta teie ämma."
+   },
+   "humour": {
+    "why": "The second builds a clear escalation in the official's deadpan voice, from the thirty-day reply to the president already on the sauna bench with a folder, and ends on the surprising mother-in-law as adviser, which twists the players' 'no advisers' rule, while the first's address punchline is good but milder.",
+    "pick": "second"
+   },
+   "language": {
+    "why": "Mõlemad vastused on grammatiliselt õiged ja loomuliku sõnajärjega ning kummaski pole märgata võõrkeelest üle võetud väljendeid.",
+    "pick": "cannot tell"
+   }
+  },
+  {
+   "id": "en1",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Magnificent, recruiting your own patient! That double BOO cured the co-pilot so thoroughly that the whole plane is cheering. You've nearly got that water to your lips, and a lady would like you to look at her knee."
+   },
+   "second": {
+    "saved": true,
+    "text": "The co-pilot jumped so high that his hat is still up there. The pilot has never had such fun and wants to boo the whole cabin. You still haven't had your water, and now my parrot's hiccuping."
+   },
+   "language": {
+    "why": "Both read as natural, idiomatic English with correct grammar, and neither has any phrasing that sounds carried over from another language.",
+    "pick": "cannot tell"
+   },
+   "humour": {
+    "why": "The second pushes the BOO further with a hat still up in the air and a boo-happy pilot, then ends on a surprise hiccuping parrot in the pirate's own voice, while the first opens by praising and retelling the plan and has no pirate flavour despite its nice knee gag.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en2",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "That old dear thinks you're the milkman, and she's marched the conga right past the groom into the kitchen. Lovely hips on her. Now, while you're in there, those three plates won't wash themselves."
+   },
+   "second": {
+    "saved": true,
+    "text": "No gran admits she's forgotten a face, and none can resist leading a conga. She's now telling everyone you're her great-nephew Kevin. Kevin never sent a thank-you card for those socks, so start writing between kicks."
+   },
+   "language": {
+    "why": "Both are fluent and idiomatic, but the second has a slightly awkward \"none can resist leading a conga\" and an unclear \"those socks\", while the first sounds natural throughout.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The second builds on the gran's false recognition with great-nephew Kevin and lands a surprising, very granny-like thank-you-card-for-socks punchline, while the first's milkman and washing-up ending is funny but more familiar.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en3",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "His ticket only says one way. So you have to buy him one to get home. And an ice cream, because it's his holiday and you made him sit on a sticker."
+   },
+   "second": {
+    "saved": true,
+    "text": "Fish have no pockets, so it has to wear its ticket. It's a one way ticket. Now the judge has to buy it one to get home, and fish sit by the window."
+   },
+   "language": {
+    "why": "Both are natural and childlike, but the second has the slightly clumsy \"buy it one to get home\" and a loosely joined last clause, while the first flows idiomatically throughout.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The second builds a cleaner run of child logic from the sticker, with no pockets so it wears its ticket, and ends on the surprising window seat, while the first's ice cream and sitting on a sticker are more muddled.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en4",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": false,
+    "text": "Your classmate has looked up the roundabout. It belongs to the council, and so, until teatime, do you. Twenty people are picnicking round you with their suitcases, asking when the island does its first bus tour."
+   },
+   "second": {
+    "saved": false,
+    "text": "The land register has unfolded a map on your bonnet-sized lawn. You said \"dont know\", so he's written that under Owner. Your classmates have pitched camp, and Brenda wants to know when the island serves lunch."
+   },
+   "language": {
+    "why": "The first reads naturally throughout with idiomatic phrasing, while the second has the odd \"bonnet-sized lawn\" and treats \"the land register\" as a person who is then called \"he\".",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The second turns the player's own \"dont know\" into the entry under Owner, a sharp concrete joke in an official's voice, while the first's council line is muddier and its bus tour ending milder.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en5",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Before and After, side by side on my clean sofa! Your child will want the same barber, so hide the scissors. And find a second bowl. That haircut has come home hungry."
+   },
+   "second": {
+    "saved": true,
+    "text": "Before picture, is he? He certainly looks it, covered in sofa fluff and old crisps. Give them both a biscuit. And ask your neighbour whose hamster he's been feeding, because somewhere a child is getting a very strange haircut story."
+   },
+   "language": {
+    "why": "The first is natural and idiomatic throughout, while the second ends on the clumsy, unidiomatic noun pile-up \"getting a very strange haircut story\".",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first pushes the haircut lie further with the child wanting the same barber and hiding the scissors, then ends on a short hungry-haircut punchline, while the second restates the line and trails off into a muddled final joke.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en6",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "The audience wants chapter two, and his wife has volunteered to supply material. Your neighbour insists on playing himself, with a theme tune. You get your sausage. He has burnt it, to stay in character."
+   },
+   "second": {
+    "saved": true,
+    "text": "Premiere duly registered. One sausage is coming over the fence, slightly black. Your neighbour has accepted the part, and he'll be round every evening at seven to rehearse the bits about himself."
+   },
+   "language": {
+    "why": "Both are grammatical, idiomatic and natural-sounding, with no foreign turns of phrase or errors that would separate them.",
+    "pick": "cannot tell"
+   },
+   "humour": {
+    "why": "The second keeps the dry official voice with 'duly registered' and ends on a neat comic penalty, the neighbour rehearsing every evening at seven, while the first has a good burnt-sausage punchline but a less distinct voice and more scattered jokes.",
+    "pick": "cannot tell"
+   }
+  },
+  {
+   "id": "en7",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "The mayor turns it right up, and what lungs! The whole hall hears you bellow, \"Never mind him, save me!\" Magnificent. A coward would've squeaked it. The parrot's learned it already and won't stop."
+   },
+   "second": {
+    "saved": true,
+    "text": "Turn it up, Mr. Mayor! What lungs, what thunder, what courage in the throat! The parrot has listened closely, and your finest line, the one bringing the whole hall to its feet, is \"Not my hat, save me!\""
+   },
+   "language": {
+    "why": "The first reads as natural, idiomatic spoken English throughout, while the second has stiffer phrases such as \"courage in the throat\" and \"the one bringing the whole hall to its feet\" that sound slightly translated.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first has a clear comic reveal that turns the shouting into self-incrimination and ends on the parrot repeating it, while the second's \"Not my hat, save me!\" line is muddled and lands weaker.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en8",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "If you're clapping, you're not swapping cars. You clap so much she comes out again to bow. Then again. She is very old and now her back is stuck. She needs a driver to take her home. Forever."
+   },
+   "second": {
+    "saved": false,
+    "text": "You can't drive if you're clapping. It takes both hands. The old lady keeps bowing because you won't stop, and she's very old. Now her back is stuck and you have to drive her home like that."
+   },
+   "language": {
+    "why": "Both are grammatical and idiomatic, with natural short spoken sentences and no foreign-sounding phrasing in either.",
+    "pick": "cannot tell"
+   },
+   "humour": {
+    "why": "Both share the clapping-bowing-stuck back idea, but the first escalates more rhythmically and lands a surprising last word, \"Forever,\" that ties back to the driver lie.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en9",
+   "against": "Sonnet 5.6 medium",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "The king shut his eyes to be polite and hasn't opened them since. He's snoring, and a hundred musicians are copying him beautifully. Nobody leaves till he wakes, so I'm coming round with soup."
+   },
+   "second": {
+    "saved": true,
+    "text": "A hundred grown people with their eyes shut? The king will be asleep by the second bar and call it lovely. Just don't you sneeze. That's a hundred sneezes, and I've only brought one handkerchief."
+   },
+   "language": {
+    "why": "Both are fluent and idiomatic, with natural contractions and phrasing such as \"coming round with soup\" and \"Just don't you sneeze\", and neither has a grammar slip or a borrowed turn of phrase.",
+    "pick": "cannot tell"
+   },
+   "humour": {
+    "why": "The second carries the copying twist a step further into a hundred sneezes with a crisp granny punchline about one handkerchief, while the first has a good snoring-king image but a softer soup ending.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en10",
+   "against": "Sonnet 5.6 medium",
+   "ours": "first",
+   "first": {
+    "saved": false,
+    "text": "Your form says \"SYSTEM\". I've checked, and there's no such department. Grandpa, however, has put his price up again, both buyers are bidding, and you've been asked to get off his sofa."
+   },
+   "second": {
+    "saved": false,
+    "text": "A request to have already won, signed SYSTEM. I've filed it under the cushions, where Grandpa is now holding an auction. Both buyers are bidding, and he's just sold one of them your television."
+   },
+   "language": {
+    "why": "Both are fluent, idiomatic English with correct grammar, and the only slight oddity, \"a request to have already won\", is a deliberate joke in an official's voice rather than a language error.",
+    "pick": "cannot tell"
+   },
+   "humour": {
+    "why": "Both turn the fake SYSTEM line into an official's joke and let Grandpa run an auction, but the second ends on a sharper surprise with him selling the players' own television, while the first's closing line about getting off his sofa is milder.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et1",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Laps luges pojad kolm korda üle ja küsis, kus on postmargid. Sööge enne kõhud täis, teil on terve öö väikeste käppadega kirjutada. Ja Raivo ootab nüüd emadepäevaks lilli."
+   },
+   "second": {
+    "saved": false,
+    "text": "Kohvrit ei jõua te enam kätte panna, sest puurist kostab piiksumist. Kuus poega on juba pesas ja igaüks tahab postkaarti. Laps küsib, kumb neist on tegelikult Raivo."
+   },
+   "language": {
+    "why": "The first reads naturally with correct forms and idiomatic phrasing, while the second has the unidiomatic \"kohvrit ei jõua te enam kätte panna\" and misuses \"kumb\" for more than two.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first ends on a surprising, fitting joke that Raivo now expects Mother's Day flowers and has a warm granny voice, while the second mostly retells the twist and its closing question is weaker.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "et2",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Lapsed panid teile nimeks Pontsu. Päris loomale panid nad nimeks Teine Pontsu. Tema on nüüd natuke solvunud, sest tema oli seal puuris enne."
+   },
+   "second": {
+    "saved": true,
+    "text": "Pool banaani on õige hind, sest puuri elanik tahab rahu. Lehvitasite koos ja giid arvas, et see on etteaste. Müts jäi tema pähe, ja ta lehvitab sellega nüüd uhkelt."
+   },
+   "humour": {
+    "why": "The first has a real child's voice and a neat surprise in the real animal being named Second Pontsu and sulking because it was there first, while the second mostly retells the plan and explains the decision.",
+    "pick": "first"
+   },
+   "language": {
+    "why": "Esimene kõlab loomuliku kõnekeelena ja vormid on õiged, teises on kohmakas „jäi tema pähe“ (loomulikum oleks „jäi talle pähe“) ning ebaselge, kellele „tema“ viitab.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "et3",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "Direktor Pekingis, see on vähemalt hea uudis lapsevanematele. Teie ülesanne: kolm kriipsu ja katus tahvlile, direktor vastutab järgmise tunni eest. Hinne on kirjas, ametlikult ei ole teil enam õigust õpetada."
+   },
+   "second": {
+    "saved": true,
+    "text": "Direktor võttis kriidi ja rääkis Pekingist kellani. Kolmkümmend last harjutasid teie katusega sõna, väga korralikult. Direktorile panite kolme, sest tal jäi vihik koju."
+   },
+   "language": {
+    "why": "Teine vastus on loomulikus ja grammatiliselt korrektses eesti keeles sujuvate lausetega, esimeses on aga kohmakaid kohti nagu „ametlikult ei ole teil enam õigust õpetada“ ja katkendlik „Direktor Pekingis, see on vähemalt hea uudis“.",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second lands a neat callback by giving the director a three because his notebook was left at home, while the first mostly retells the plan and ends on a muddled ruling.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et4",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "Teie väljapääs jäi õhku nagu vana kont kaevu kohal! Kleepsuga luu sai kohe selgeks ja president ei jõudnud veel kohale, aga koer on juba naabri aias ja kaevab. Murisaurus kõlas nii hästi, et see peaks olema teie koerast ainus õige nimi."
+   },
+   "second": {
+    "saved": false,
+    "text": "President luges kleepsult valjusti: „Närimiskont, väikesele koerale.“ Teie kostsite „ma ei tea“ nii vaikselt, et isegi koeral hakkas piinlik. Minu papagoi andis liigile juba uue nime: Soodushinnasaurus!"
+   },
+   "language": {
+    "why": "Esimeses on kohmakad ja ebaloomulikud laused („jäi õhku nagu vana kont kaevu kohal“, „Kleepsuga luu sai kohe selgeks“, „peaks olema teie koerast ainus õige nimi“), teine on grammatiliselt korrektne ja kõlab loomuliku eesti keelena.",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second builds a clear scene from the sticker and the weak 'ma ei tea', then ends on a surprising pirate-parrot pun, 'Soodushinnasaurus', while the first mostly retells the plan with a muddled closing line and little pirate voice.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et5",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "Kolm ühesugust koera lipsudega altari ees ja keegi ei tea, kumb sõrmused neelas. Pruut ootab, muusika mängib ja koerad hakkavad juba kaela kiskuma. Teie jalutate homme, pulmad aga toimuvad täna."
+   },
+   "second": {
+    "saved": true,
+    "text": "Kolm lipsuga koera istusid altari ees nii ilusti, et pruudi ema küsis, milline neist peigmees on. Hommikul võtke kolm kotikest kaasa. Ja sõrmused peske enne puhtaks, kui pruudile sõrme ajate!"
+   },
+   "humour": {
+    "why": "The second adds a surprising image of the bride's mother asking which dog is the groom and ends with a granny-like tip about bags and washing the rings, while the first mostly retells the situation and explains the refusal.",
+    "pick": "second"
+   },
+   "language": {
+    "why": "Esimeses on „kumb“ kolme koera kohta vale (peaks olema „milline“) ning „hakkavad kaela kiskuma“ kõlab ebaloomulikult, teine aga on grammatiliselt korras ja kõlab loomuliku kõnekeelena.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et6",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Naine vastas läti keeles, et ilus ta küll on, aga teisikut tunneb. Kopter maandus ja teie kalamees sai teki. Kodus ootab pikk jutt, kuid see jääb ilusa naise kõrval kergeks."
+   },
+   "second": {
+    "saved": true,
+    "text": "Naine punastas ja küsis, kas Läti kalamees on vallaline, sest tema oma on kogu aeg tööl. Nüüd elate kodus lätlasena edasi. Mütsi ei tohi ka saunas peast võtta."
+   },
+   "language": {
+    "why": "Teine vastus on loomulik ja grammatiliselt korrektne kõnekeelne eesti keel, esimeses aga kõlavad „teisikut tunneb“ ja „see jääb ilusa naise kõrval kergeks“ kohmakalt ja tõlkelikult.",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second carries the Latvian disguise further with the wife asking if he is single since hers is always at work, then ends on the surprising hat-in-the-sauna line, while the first fades into a mild, vague ending.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et7",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "Teie kunstnik valmistas kuju kõhulahtistavast šokolaadist ja nüüd ootab žürii vaatust, mis algab kümne minuti pärast. Teie lapsed on esimene vaatus, aga teine vaatus käib WC-s. Väljapääs oli leidlik, kuid vimka sööb teie plaani ära."
+   },
+   "second": {
+    "saved": true,
+    "text": "Sellist julgust pole ma seitsmel merel näinud! Esirida hüüdis „Braavo!“ veidi enne, kui teine vaatus haisema hakkas. Kuju omanik sai peaauhinna ja nuttis uhkusest. Papagoi küsib, kas kõrvatropid käivad ka ninna."
+   },
+   "language": {
+    "why": "Esimeses on kohmakaid ja ebaloomulikke väljendeid nagu „vimka sööb teie plaani ära“ ja „ootab žürii vaatust“, teine on aga grammatiliselt korrektne ja kõlab loomuliku, ladusa eesti keelena.",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second carries the earplugs a step further with the parrot asking whether they also fit the nose, a surprising closer in a clear pirate voice, while the first mostly retells the plan and explains the verdict.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et8",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "Raha tagasi ei ole plaan, see on lihtsalt kukkumine kassasse. Teie müüte vanaisa ju oksjonil, aga vanaisa ei ole diivan, ta ei ole ka see, kes otsustab, kellega ta kaasa läheb. Ja kui diivanit keegi ei taha, siis vanaisa on ainus, mis veel müügil on."
+   },
+   "second": {
+    "saved": false,
+    "text": "Nad võtsid raha vastu ja panid selle kohe vanaisa eest lauale tagasi. Nüüd sikutavad nad teda kumbki ühest jalast. Vanaisa küsis, kummal on kodus jäätist."
+   },
+   "humour": {
+    "why": "The second carries the fight over grandpa further with a tug-of-war by the legs and ends on a childlike surprise about ice cream, while the first mostly explains the decision and retells the plan in muddled logic.",
+    "pick": "second"
+   },
+   "language": {
+    "why": "Esimeses on kohmakad ja ebaloomulikud väljendid nagu \"kukkumine kassasse\" ja \"ta ei ole ka see, kes otsustab\", teine aga kõlab lihtsa ja loomuliku eesti keelena, kuigi \"vanaisa eest lauale\" on veidi konarlik.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "et9",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Müüja andis uue tordi ja käteräti veel kauba peale. Üks proua sabas küsis, mis vaht nii hästi vanilje järele lõhnab. Nüüd ajab tema mees habet vahukoorega ja kass ei lase meest tööle."
+   },
+   "second": {
+    "saved": true,
+    "text": "Habemevaht ninal on hea selgitus, aga tordi on keegi ikka ära söönud ja karp jäi tühjaks. Müüja vaatab karpi ja küsib, kus on rahakott. Teie saate uue tordi, aga ninalt pesete vahu ära."
+   },
+   "humour": {
+    "why": "The first carries the shaving-foam lie further into a queue lady whose husband now shaves with whipped cream and is trapped by the cat, a surprising absurd ending, while the second mostly retells the situation and explains the decision.",
+    "pick": "first"
+   },
+   "language": {
+    "why": "Esimene kõlab loomuliku kõnekeelena (\"veel kauba peale\", \"proua sabas\", \"vanilje järele lõhnab\"), teine on grammatiliselt õige, kuid kohati kohmakam, nt \"Habemevaht ninal on hea selgitus\" ja \"aga ninalt pesete vahu ära\".",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "et10",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "Soome president on juba lennujaamas ja küsib, kas saun on ikka kuum. Teie vastate, et saun on Soomes. Tema ostab piletid Tallinna ja tuleb kohale, sest saun on tema jaoks ainus põhjus, miks ta üldse helistas."
+   },
+   "second": {
+    "saved": false,
+    "text": "Teie avaldus kolme punkti saamiseks on registreeritud, vastus tuleb kolmekümne päeva jooksul. President nii kaua ei oota. Ta istub juba teie saunalaval, mapp süles. Nõunikuks võttis ta teie ämma."
+   },
+   "language": {
+    "why": "The second is idiomatic, correct Estonian throughout with natural phrases like \"mapp süles\", while the first is grammatical but stiffer, with a clumsy, translated-sounding last sentence (\"ainus põhjus, miks ta üldse helistas\") and an unnatural stressed \"Tema ostab piletid\".",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second answers the points grab in a deadpan bureaucratic voice, takes the sauna and no-advisers details further and ends on the surprise of the mother-in-law as adviser, while the first mostly retells the plan with muddled logic and no official's voice.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en1",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Magnificent, recruiting your own patient! That double BOO cured the co-pilot so thoroughly that the whole plane is cheering. You've nearly got that water to your lips, and a lady would like you to look at her knee."
+   },
+   "second": {
+    "saved": false,
+    "text": "A second hiccuping pilot and you hide behind the first! Courage, friend, means facing the co-pilot too. Shout BOO at him as well, then ask him to pass you that water jug."
+   },
+   "language": {
+    "why": "The first reads as fluent, idiomatic English throughout, while the second has a clumsy, verbless-feeling opening and stiffer phrasing such as \"Courage, friend, means facing the co-pilot too\".",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first carries the mistaken-doctor gag further with a recruited patient and ends on a surprise knee request, while the second misreads the plan and just gives advice that repeats the BOO.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en2",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Three helpings and no invitation, and now you're leading a conga at a wedding you crashed. Still, the groom's gran knows you, so she'll have seen your manners, and a woman who can lead a conga at her age has earned her place. Wash your hands before you dance with the bride."
+   },
+   "second": {
+    "saved": true,
+    "text": "That old dear thinks you're the milkman, and she's marched the conga right past the groom into the kitchen. Lovely hips on her. Now, while you're in there, those three plates won't wash themselves."
+   },
+   "language": {
+    "why": "The second sounds like natural, idiomatic spoken English throughout, while the first is grammatical but slightly stiff and muddled in its linking, as in \"so she'll have seen your manners\".",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second carries the gran's recognition further with the milkman mix-up and ends on a surprising washing-up punchline in a cheeky granny voice, while the first mostly retells the plan and explains its decision.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en3",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Fish have no pockets, so it has to wear its ticket. It's a one way ticket. Now the judge has to buy it one to get home, and fish sit by the window."
+   },
+   "second": {
+    "saved": true,
+    "text": "A fish with a plane ticket! You sold it a ticket, so it must have a ticket. Did the fish pay for the plane with its own money? A fish with money is a very rich fish. I think the judge should pick a fish that goes on holiday."
+   },
+   "language": {
+    "why": "The first reads as natural, idiomatic child-like English with only a missing hyphen in \"one way\", while the second has muddled, stilted lines such as \"You sold it a ticket, so it must have a ticket\" and \"pay for the plane with its own money\".",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first carries the plane ticket further with child logic about pockets, a one-way trip and a window seat ending, while the second mostly repeats the ticket idea and ends in a muddled line.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en4",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "The land register has a map, and the map has no roundabout on it, only an island you described as very large. Your classmates have their suitcases out, and you have told them the island is a roundabout. Your answer was two letters long, so you are on the quay with them until the next bus."
+   },
+   "second": {
+    "saved": false,
+    "text": "Your classmate has looked up the roundabout. It belongs to the council, and so, until teatime, do you. Twenty people are picnicking round you with their suitcases, asking when the island does its first bus tour."
+   },
+   "language": {
+    "why": "Both are grammatical, but the second sounds more natively idiomatic, with \"and so, until teatime, do you\" and \"picnicking round you\", while the first is stiffer and has the odd \"Your answer was two letters long, so you are on the quay with them\".",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second turns the land register twist into a sharp surprise (\"and so, until teatime, do you\") and ends on classmates picnicking and asking for the bus tour, while the first mostly retells the plan and muddles its logic with a wrong \"two letters\" claim.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en5",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Before picture, is he? He certainly looks it, covered in sofa fluff and old crisps. Give them both a biscuit. And ask your neighbour whose hamster he's been feeding, because somewhere a child is getting a very strange haircut story."
+   },
+   "second": {
+    "saved": true,
+    "text": "Two hamsters on one sofa, and only one of them is meant to have had a haircut. Fine, the old one can be the before picture, but you keep both of them away from the biscuit tin. School's out in ten minutes, so wash your hands and sit up straight."
+   },
+   "language": {
+    "why": "Both are fluent and idiomatic, but the first sounds more naturally spoken, with \"Before picture, is he?\" and \"He certainly looks it\", while the second has a slightly awkward \"but you keep both of them away\" joined to the clause before it.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first carries the swap further with the sofa-fluff before picture and ends on a surprising twist about another child missing a hamster, while the second mostly retells the setup and ends on a generic granny line.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en6",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": true,
+    "text": "Premiere duly registered. One sausage is coming over the fence, slightly black. Your neighbour has accepted the part, and he'll be round every evening at seven to rehearse the bits about himself."
+   },
+   "second": {
+    "saved": true,
+    "text": "A premiere with a live audience and a sausage on the side, which is more than most radio plays get. You turned a rude call into a show and then billed the neighbour for a role. Make sure the sausage is cooked through before you take a bite."
+   },
+   "language": {
+    "why": "Both are grammatical, but the first reads naturally throughout, while the second has the slightly off phrase \"billed the neighbour for a role\", which sounds like charging him money.",
+    "pick": "first"
+   },
+   "humour": {
+    "why": "The first pushes the casting offer into a funny consequence, with the neighbour rehearsing every evening at seven in a dry official voice, while the second mostly retells the plan and ends on a bland cooking tip.",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en7",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "Sound on, you say, and the whole town hears you holler for the buffet. The mayor gets a very loud hero. My parrot swears that shouting was the bravest thing on the pier, and he's never once been brave himself."
+   },
+   "second": {
+    "saved": true,
+    "text": "The mayor turns it right up, and what lungs! The whole hall hears you bellow, \"Never mind him, save me!\" Magnificent. A coward would've squeaked it. The parrot's learned it already and won't stop."
+   },
+   "humour": {
+    "why": "The second takes the shouting a step further with a concrete, funny line on the video and ends on the parrot repeating it, while the first muddles the buffet into the rescue and closes on a weaker parrot remark.",
+    "pick": "second"
+   },
+   "language": {
+    "why": "The second is idiomatic and lively throughout, with natural phrases like \"turns it right up\" and \"what lungs!\", while the first has slightly stiff spots such as \"The mayor gets a very loud hero\" and \"never once been brave himself\".",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en8",
+   "against": "Haiku 5.5 low",
+   "ours": "first",
+   "first": {
+    "saved": false,
+    "text": "You can't drive if you're clapping. It takes both hands. The old lady keeps bowing because you won't stop, and she's very old. Now her back is stuck and you have to drive her home like that."
+   },
+   "second": {
+    "saved": false,
+    "text": "You took a stranger to the theatre and then you clap. Clapping is not a plan. The lady is in the play and she will want to know why her driver is clapping. You are still in the wrong car."
+   },
+   "humour": {
+    "why": "The first carries the clapping further into endless bows and a stuck back with a funny final image in a childlike voice, while the second mostly retells the plan and explains the decision.",
+    "pick": "first"
+   },
+   "language": {
+    "why": "The first reads as natural, idiomatic spoken English throughout, while the second has a slightly awkward tense shift in \"You took a stranger to the theatre and then you clap.\"",
+    "pick": "first"
+   }
+  },
+  {
+   "id": "en9",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": true,
+    "text": "A hundred grown musicians standing with their eyes shut, and the king too polite to peek. Nobody's ever sat through a silence that long, so bless the lot of you. Mind you, somebody find those poor fiddlers a biscuit before they faint."
+   },
+   "second": {
+    "saved": true,
+    "text": "A hundred grown people with their eyes shut? The king will be asleep by the second bar and call it lovely. Just don't you sneeze. That's a hundred sneezes, and I've only brought one handkerchief."
+   },
+   "language": {
+    "why": "Both are natural and idiomatic, but the second has the slightly awkward \"Just don't you sneeze\", while the first reads smoothly throughout with idioms like \"bless the lot of you\" and \"Mind you\".",
+    "pick": "cannot tell"
+   },
+   "humour": {
+    "why": "The second carries the copying twist further into a hundred sneezes and lands a surprising granny punchline with the single handkerchief, while the first mostly retells the scene and ends on a milder biscuit joke.",
+    "pick": "second"
+   }
+  },
+  {
+   "id": "en10",
+   "against": "Haiku 5.5 low",
+   "ours": "second",
+   "first": {
+    "saved": false,
+    "text": "That line asks me to hand you the win, and I don't take orders from the way out. Your plan had Grandpa as a sofa with a discount, and then the twist has him naming his own price. You haven't answered that. Two buyers, one snoring sofa, and a form to fill in for the man. Please file a new claim."
+   },
+   "second": {
+    "saved": false,
+    "text": "Your form says \"SYSTEM\". I've checked, and there's no such department. Grandpa, however, has put his price up again, both buyers are bidding, and you've been asked to get off his sofa."
+   },
+   "language": {
+    "why": "The second reads as natural, idiomatic English throughout, while the first has awkward phrases like \"I don't take orders from the way out\" and \"a form to fill in for the man\".",
+    "pick": "second"
+   },
+   "humour": {
+    "why": "The second turns the players' fake SYSTEM line into a bureaucratic joke and escalates Grandpa's price into a bidding war with a surprise eviction, while the first mostly explains its refusal and retells the plan.",
+    "pick": "second"
+   }
+  }
+ ]
+}

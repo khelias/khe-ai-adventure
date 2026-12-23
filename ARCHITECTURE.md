@@ -52,7 +52,7 @@ not start without the key.
 the predicament, the plan, the twist and the way out, never a player's name. A single twist is
 taken without asking, and a round where nobody wrote anything is judged without it. A twist it
 makes up itself and every verdict are screened like a player's text, since players may talk it
-into saying what they could not write. An answer that is cut short, refused or not in its
+into saying what they could not write; the screening is told whose words it reads. An answer that is cut short, refused or not in its
 shape counts as no answer.
 
 ## The picture
@@ -83,7 +83,8 @@ and where everything stands (`src/table/layers.json`); `src/table/Table.tsx` put
 
 What does not hold: the origin can be forged by a script, the limits are counters in memory, and
 somebody with many addresses can still guess a code in hours.
-The screening is a small model's judgement, so a nasty text can now and then get through.
+The screening is a small model's judgement, so a nasty text can now and then get through; how often is
+in [model strategy](docs/model-strategy.md#the-cases).
 
 ## Deployment
 

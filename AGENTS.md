@@ -84,8 +84,18 @@ product docs; infrastructure is in `khe-homelab`.
   the written judge, or the AI with `ANTHROPIC_API_KEY` in the environment, and the page, which
   passes `/adventure/api/` to it. `VITE_API_TARGET` points the page at another server, such as
   the live one
-- `node --env-file=<file with the key> proxy/eval/run.ts <model> <effort> <out.json>` - a model
-  judges the rounds, for about 20 cents; run it after a change to the prompts or the model
+- `npm run eval:check` - whether the accepted answers of the AI (`proxy/eval/accepted.json`) were
+  given to the prompts, model and cases in the code, and keep the bounds in `proxy/eval/check.ts`.
+  Free, and part of `test:unit`: **a changed prompt, model or effort fails it until a new run is
+  accepted**
+- `ADVENTURE_KEY=<file with ANTHROPIC_API_KEY> npm run eval -- claude-sonnet-5-6 medium` - asks the AI
+  every case five times through promptfoo, for about 2 dollars, in the background; the log in
+  `proxy/eval/runs/` ends with the results. `--only screen` (or `twist`, `verdict`) and `--quick`
+  try a part. It shares the live game's request limit
+- `npm run eval:accept <run.json>` - makes a run the accepted one if it keeps the bounds; with
+  `proxy/eval/accepted.json` it grades the same answers again after a change to the graders, for free
+- `ADVENTURE_KEY=<file> npm run eval:pairs -- <run.json> <out.json> accepted` - a bigger model
+  compares the language and humour of two sets of verdicts, for about 50 cents
 - `npm run build` - `tsc -b && vite build`
 - `npm run lint` - the server's types, ESLint with type-aware rules and the design check;
   installs `proxy/node_modules` first when it is missing or old, as `test:unit` does
@@ -117,7 +127,8 @@ proxy/
                routes.ts, server.ts (entry), judge.ts, claude.ts (the AI judge),
                prompts.ts (what it is told), spending.ts (its price limit a day),
                addresses.ts (what one address may do), predicaments.ts
-  eval/        rounds and answers the judge's model is chosen with (docs/model-strategy.md)
+  eval/        cases/ and the accepted answers to them, run.ts, grade.ts, check.ts, pairs.ts
+               (docs/model-strategy.md)
   limits.js    who a request comes from
 src/
   room/        the connection to the server and this device's place in a room
@@ -127,7 +138,7 @@ src/
   i18n/        which language the page is in
   sw.ts        the service worker
 web/           Dockerfile and nginx.conf of the web image, sw-kill-switch.js
-docs/          predicaments, model-strategy, decisions/ (ARCHITECTURE.md is at the root)
+docs/          predicaments, model-strategy, building-with-ai, decisions/ (ARCHITECTURE.md is at the root)
 scripts/       pin-homelab.sh (CI's homelab pin PR)
 tests/         ui-smoke.spec.ts, offline/ (the installed app, on a production build), unit/
 ```

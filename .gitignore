@@ -12,6 +12,9 @@ dist-ssr
 *.local
 
 
+# Eval runs; the accepted one is committed as proxy/eval/accepted.json
+proxy/eval/runs/
+
 # Playwright runtime artifacts
 test-results
 playwright-report

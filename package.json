@@ -14,7 +14,13 @@
     "pretest:unit": "npm run proxy:install",
     "test:unit": "TSX_TSCONFIG_PATH=tsconfig.app.json node --import tsx --test tests/unit/*.test.ts",
     "ui:smoke": "playwright test tests/ui-smoke.spec.ts && playwright test --config playwright.offline.config.ts",
-    "prerooms": "npm run proxy:install"
+    "prerooms": "npm run proxy:install",
+    "eval": "node --env-file=\"${ADVENTURE_KEY:?the file with ANTHROPIC_API_KEY}\" proxy/eval/run.ts",
+    "eval:pairs": "node --env-file=\"${ADVENTURE_KEY:?the file with ANTHROPIC_API_KEY}\" proxy/eval/pairs.ts",
+    "eval:check": "node proxy/eval/check.ts",
+    "eval:accept": "node proxy/eval/accept.ts",
+    "preeval": "npm run proxy:install",
+    "preeval:check": "npm run proxy:install"
   },
   "dependencies": {
     "@khelias/ui": "0.16.0",
