@@ -5,5 +5,5 @@
     "module": "nodenext",
     "moduleResolution": "nodenext"
   },
-  "include": ["proxy/game"]
+  "include": ["proxy/game", "proxy/eval"]
 }

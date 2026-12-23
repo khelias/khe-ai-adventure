@@ -93,7 +93,7 @@ interface Strings {
   leaveGame: string
   leaveSure: string
   stay: string
-  refusals: Partial<Record<Refusal | 'gone' | 'offline' | 'busy' | 'guesses' | 'noCode', string>>
+  refusals: Partial<Record<Refusal | 'gone' | 'offline' | 'busy' | 'guesses' | 'unchecked' | 'noCode', string>>
   homeAria: string
   languageLabel: string
   footer: { label: string; privacy: string; hosting: string }
@@ -107,7 +107,7 @@ const et: Strings = {
   onePhone: 'Üks telefon käib ringi',
   joinWithCode: 'Mul on kood',
   thisIsTv: 'See ekraan on telekas',
-  judgeNote: 'Mängida saab kolme kuni kuue inimesega. Kohtunik alles õpib oma ametit ja otsustab praegu huupi.',
+  judgeNote: 'Mängida saab kolme kuni kuue inimesega. Kohtuniku jutu kirjutab tehisintellekt. Talle saadetakse nimed ja kõik, mida te kirjutate.',
   carryOn: (code) => `Tagasi mängu ${code}`,
   code: 'Mängu kood',
   yourName: 'Sinu nimi',
@@ -206,6 +206,7 @@ const et: Strings = {
     long: 'See on liiga pikk.',
     taken: 'Sellise nimega mängija juba on.',
     blocked: 'Seda ei saa teistele näidata. Kirjuta teisiti.',
+    unchecked: 'Teksti kontroll ei vastanud. Saada uuesti.',
     offline: 'Ei saanud ühendust. Proovi uuesti.',
     gone: 'See mäng on läbi.',
     noCode: 'Sellise koodiga mängu ei ole.',
@@ -224,7 +225,7 @@ const en: Strings = {
   onePhone: 'One phone, passed round',
   joinWithCode: 'I have a code',
   thisIsTv: 'This screen is the TV',
-  judgeNote: 'For three to six people. The judge is still learning the job and decides at random for now.',
+  judgeNote: 'For three to six people. An AI writes what the judge says. Names and everything you write are sent to it.',
   carryOn: (code) => `Back to game ${code}`,
   code: 'Game code',
   yourName: 'Your name',
@@ -323,6 +324,7 @@ const en: Strings = {
     long: 'That is too long.',
     taken: 'There is already a player with that name.',
     blocked: "This can't be shown to the others. Try other words.",
+    unchecked: "The text check didn't answer. Send it again.",
     offline: 'No connection. Try again.',
     gone: 'This game is over.',
     noCode: 'There is no game with that code.',

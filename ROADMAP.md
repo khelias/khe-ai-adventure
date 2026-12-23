@@ -1,13 +1,9 @@
 # Roadmap
 
-Päästeplaan is played, not finished, on this branch. In order:
+Päästeplaan is live. In order:
 
-1. **The judge.** Real rounds in both languages through a few models, scored blind for language
-   and humour, then the judges' voices.
-2. **Guards.** Every text screened before another screen shows it, limits per visitor and per
-   room, and an nginx limit that lets a whole family play from one address.
-3. **Children.** The children's mode against the provider's rules for minors.
-4. **A real table.** Two phones, a locked iPhone, the living-room tablet, a game in English.
+1. **Children.** The children's mode against the provider's rules for minors.
+2. **A real table.** Two phones, a locked iPhone, the living-room tablet, a game in English.
 
 ## Later
 

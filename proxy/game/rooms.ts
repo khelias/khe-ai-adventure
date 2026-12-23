@@ -1,8 +1,7 @@
 import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto'
 import type { Response } from 'express'
 import { act, newGame, putTwist, putVerdict, setOnline, textOf, tick, viewFor, type Dice, type Game } from './engine.ts'
-import type { Judge } from './judge.ts'
-import { writtenJudge } from './judge.ts'
+import { Spent, writtenJudge, type Judge } from './judge.ts'
 import { CODE_LENGTH, type Action, type Language, type Mode, type Refusal } from './types.ts'
 
 // No vowels, so a code never spells a word, and none that look or sound alike.
@@ -27,7 +26,7 @@ const JUDGING = 30_000
 
 // `ask` is the browser's own name for its request, so asking again gives the same seat.
 interface Device { id: string; key: Buffer; ask: string; streams: Set<Response>; seen: number }
-interface Room { game: Game; devices: Map<string, Device>; touched: number; thinking: boolean; screening: number; owner: string }
+interface Room { game: Game; devices: Map<string, Device>; touched: number; thinking: boolean; checks: Set<Promise<unknown>>; childNames: Set<string>; owner: string }
 
 function within<T>(ms: number, answer: Promise<T>): Promise<T> {
   let timer: NodeJS.Timeout
@@ -41,13 +40,21 @@ export interface RoomsOptions {
   maxRooms?: number
   // Rooms one address may hold at the same time.
   maxHeld?: number
+  // Whether a new game of this owner may start.
+  open?: (owner: string) => boolean
   dice?: Dice
   log?: (line: string) => void
 }
 
-export function createRooms({ judge, judging = JUDGING, maxRooms = 200, maxHeld = 10, dice = { random: Math.random, now: Date.now }, log = console.log }: RoomsOptions) {
+export function createRooms({ judge, judging = JUDGING, maxRooms = 200, maxHeld = 10, open = () => true, dice = { random: Math.random, now: Date.now }, log = console.log }: RoomsOptions) {
   const rooms = new Map<string, Room>()
   const fallback = writtenJudge(dice.random)
+
+  // khe-homelab's alert looks for these words. What the players wrote never goes in the log.
+  function failed(what: string, err: unknown) {
+    if (err instanceof Spent) log(`judge not asked: ${what}, ${err.message}`)
+    else log(`proxy: error judge ${what}: ${err instanceof Error ? err.message : String(err)}`)
+  }
 
   function write(stream: Response, line: string) {
     if (stream.writableLength > MAX_UNREAD) stream.destroy()
@@ -70,16 +77,47 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, maxHeld 
     room.thinking = true
     const ask = <T>(what: 'twist' | 'verdict', from: (j: Judge) => Promise<T>) =>
       within(judging, Promise.resolve(judge).then(from)).catch((err: unknown) => {
-        log(`judge failed ${what} room=${game.code}: ${err instanceof Error ? err.message : String(err)}`)
+        failed(what, err)
         return from(fallback)
       })
     try {
-      if (game.phase === 'picking') putTwist(game, await ask('twist', (j) => j.twist(game)), dice)
-      else putVerdict(game, await ask('verdict', (j) => j.verdict(game)), dice)
+      if (game.phase === 'picking') putTwist(game, await ask('twist', (j) => j.twist(game, room.owner)), dice)
+      else putVerdict(game, await ask('verdict', (j) => j.verdict(game, room.owner)), dice)
     } finally {
       room.thinking = false
     }
     if (rooms.has(game.code)) await changed(room)
+  }
+
+  // True when the others may see it, false when not, null when there was no answer.
+  async function screened(room: Room, text: string, what: string): Promise<boolean | null> {
+    const { game } = room
+    let kids: boolean
+    let allowed: boolean | null
+    // Again when the children's switch was turned while it was being read.
+    do {
+      kids = game.kids
+      const check = within(SCREENING, judge.allows(text, game, room.owner)).catch((err: unknown) => {
+        failed('screen', err)
+        return null
+      })
+      room.checks.add(check)
+      allowed = await check
+      room.checks.delete(check)
+    } while (allowed && kids !== game.kids)
+    if (allowed === false) log(`judge blocked: ${what} kids=${kids}`)
+    if (allowed && kids && what !== 'write' && what !== 'twist') room.childNames.add(text)
+    return allowed
+  }
+
+  // Names the grown-ups' rules let in are read again for children, each once. Whoever has one that
+  // does not pass is asked for another; without an answer it stays, since it has been read before.
+  async function readNamesAgain(room: Room) {
+    await Promise.all(room.game.players.filter((p) => !room.childNames.has(p.name)).map(async ({ id, name, device }) => {
+      if ((await screened(room, name, 'name')) !== false) return
+      const still = room.game.players.some((p) => p.id === id && p.name === name)
+      if (still && room.game.kids && act(room.game, device, { type: 'leave', player: id }, dice) === null) void changed(room)
+    }))
   }
 
   function addDevice(room: Room, ask: string) {
@@ -146,7 +184,7 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, maxHeld 
       const quiet = dice.now() - room.touched
       if (quiet > IDLE || (quiet > UNUSED && unused(room))) end(room)
       // A text that is being screened came in time, so the phase waits for it.
-      else if (room.screening === 0 && tick(room.game, dice)) void changed(room)
+      else if (room.checks.size === 0 && tick(room.game, dice)) void changed(room)
     }
   }, 500)
   // A comment line, so neither nginx nor Cloudflare closes a quiet stream and the phone knows it is alive.
@@ -166,14 +204,16 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, maxHeld 
 
     // `owner` is the address it is opened from.
     create(mode: Mode, language: Language, kids: boolean, ask: string, owner: string) {
+      if (!open(owner)) return null
       const own = [...rooms.values()].filter((room) => room.owner === owner)
       if (own.length >= maxHeld && !makePlace(own)) return null
       if (rooms.size >= maxRooms && !makePlace([...rooms.values()])) return null
       let code: string
       do code = Array.from({ length: CODE_LENGTH }, () => LETTERS[randomInt(LETTERS.length)]).join('')
       while (rooms.has(code))
-      const room: Room = { game: newGame(code, mode, language, kids), devices: new Map(), touched: dice.now(), thinking: false, screening: 0, owner }
+      const room: Room = { game: newGame(code, mode, language, kids), devices: new Map(), touched: dice.now(), thinking: false, checks: new Set(), childNames: new Set(), owner }
       rooms.set(code, room)
+      log(`room opened: mode=${mode} language=${language} kids=${kids}`)
       const device = addDevice(room, ask)
       room.game.host = device.id
       return seat(room, device)
@@ -214,28 +254,37 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, maxHeld 
       return true
     },
 
-    async act(code: string, key: string | undefined, action: Action): Promise<Refusal | 'gone' | null> {
+    async act(code: string, key: string | undefined, action: Action): Promise<Refusal | 'gone' | 'busy' | 'unchecked' | null> {
       const found = find(code, key)
       if (!found) return 'gone'
       const { room, device } = found
+      if (action.type === 'start') {
+        if (!open(room.owner)) return 'busy'
+        // Somebody's name is still being read, and once the game is on they could not join.
+        while (room.checks.size > 0) {
+          await Promise.all(room.checks)
+          // Lets whoever asked act on the answer first.
+          await new Promise((next) => setImmediate(next))
+        }
+      }
       const text = textOf(action)
       if (text) {
         // Tried on a copy first, so a text that would do nothing costs no screening.
         const already = act(structuredClone(room.game), device.id, action, dice)
         if (already) return already
-        room.screening++
-        try {
-          if (!(await within(SCREENING, judge.allows(text, room.game)).catch(() => false))) return 'blocked'
-        } finally {
-          room.screening--
-        }
-        // Sent away, or the room ended, while the text was being screened.
-        if (rooms.get(code) !== room || room.devices.get(device.id) !== device) return 'gone'
+        const allowed = await screened(room, text, action.type)
+        if (allowed === false) return 'blocked'
+        // One shared phone has no clock to go on by, and no other screen the text would reach.
+        if (allowed === null && room.game.mode === 'phones') return 'unchecked'
       }
+      // Sent away, or the room ended, while a text was being screened.
+      if (rooms.get(code) !== room || room.devices.get(device.id) !== device) return 'gone'
+      const { kids } = room.game
       const refusal = act(room.game, device.id, action, dice)
       if (refusal) return refusal
       if (action.type === 'clear') for (const d of [...room.devices.values()]) if (!seated(room, d)) drop(room, d)
       void changed(room)
+      if (action.type === 'kids' && action.on && !kids) void readNamesAgain(room)
       return null
     },
 
