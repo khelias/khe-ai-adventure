@@ -1,37 +1,63 @@
-// Lets a model judge the rounds in rounds.json, one call each, as the live game does.
-//   node --env-file=<file with ANTHROPIC_API_KEY> proxy/eval/run.ts <model> <effort> <out.json>
-import { readFileSync, writeFileSync } from 'node:fs'
-import { claudeJudge, type Asked, type Effort } from '../game/claude.ts'
-import type { Game } from '../game/engine.ts'
-import { PREDICAMENTS } from '../game/predicaments.ts'
-import type { JudgeId, Language } from '../game/types.ts'
+// Tries the AI on every case, through promptfoo (docs/model-strategy.md). Goes on by itself in the
+// background; the log and the answers are in proxy/eval/runs/.
+//   ADVENTURE_KEY=<file with ANTHROPIC_API_KEY> npm run eval -- <model> <effort> [--quick] [--only <verdict|twist|screen>] [--again <run folder>]
+import { spawn, spawnSync } from 'node:child_process'
+import { mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parseArgs } from 'node:util'
+import type { Effort } from '../game/claude.ts'
+import { QUESTIONS } from './cases.ts'
+import { beyond, REPEATS, type Run } from './check.ts'
+import { casesHash, gradersHash, promptsHash } from './fingerprint.ts'
+import { summarise, told } from './grade.ts'
+import { announce, expected } from './price.ts'
+import { savedAnswers } from './provider.ts'
 
-interface Fixture { id: string; language: Language; kids: boolean; judge: JudgeId; predicament: string; plan: string; twists: string[]; picked: number; wayOut: string }
+const PROMPTFOO = 'promptfoo@0.128.0'
+const here = fileURLToPath(new URL('.', import.meta.url))
+const { values, positionals: [model, effort] } = parseArgs({ allowPositionals: true, options: { quick: { type: 'boolean' }, again: { type: 'string' }, only: { type: 'string' }, into: { type: 'string' } } })
+if (!model || !effort || !['low', 'medium', 'high'].includes(effort)) throw new Error('npm run eval -- <model> <low|medium|high> [--quick] [--only <verdict|twist|screen>] [--again <run folder>]')
+if (!process.env.ANTHROPIC_API_KEY) throw new Error('no ANTHROPIC_API_KEY')
+const repeats = values.quick ? 1 : REPEATS
+// A part is for trying something out; only a whole run can be accepted.
+const questions = QUESTIONS.filter((q) => !values.only || q.what === values.only)
+if (!questions.length) throw new Error(`no cases of ${values.only}`)
 
-const [model, effort, out] = process.argv.slice(2)
-if (!model || !effort || !out) throw new Error('run.ts <model> <effort> <out.json>')
-const fixtures = JSON.parse(readFileSync(new URL('rounds.json', import.meta.url), 'utf8')) as Fixture[]
-const asked: Asked[] = []
-const judge = claudeJudge({ model, effort: effort as Effort, onAsked: (one) => asked.push(one) })
-const answers: Record<string, unknown> = {}
-
-const queue = [...fixtures]
-await Promise.all(Array.from({ length: 4 }, async () => {
-  for (let f = queue.shift(); f; f = queue.shift()) {
-    const twists = new Map(f.twists.map((text, i) => [`p${i + 1}`, text]))
-    const round = { judge: f.judge, predicament: PREDICAMENTS.find((p) => p.id === f.predicament), plan: f.plan, twists, twist: { by: 'p1', text: f.twists[f.picked] }, wayOut: f.wayOut }
-    const game = { language: f.language, kids: f.kids, round } as unknown as Game
-    const twist = await judge.twist(game).then((t) => t.text, (e: unknown) => `FAILED ${String(e)}`)
-    const verdict = await judge.verdict(game).catch((e: unknown) => ({ failed: String(e) }))
-    answers[f.id] = { twist, verdict }
-  }
-}))
-
-const sorted = Object.fromEntries(fixtures.map((f) => [f.id, answers[f.id]]))
-writeFileSync(out, `${JSON.stringify({ model, effort, answers: sorted }, null, 1)}\n`)
-for (const what of ['twist', 'verdict'] as const) {
-  const ones = asked.filter((a) => a.what === what)
-  const ms = ones.map((a) => a.ms).sort((a, b) => a - b)
-  const mean = (key: 'input' | 'output') => Math.round(ones.reduce((sum, a) => sum + a[key], 0) / ones.length)
-  console.log(model, effort, what, `n=${ones.length} median=${ms[Math.floor(ms.length / 2)]} ms slowest=${ms.at(-1)} ms in=${mean('input')} out=${mean('output')}`)
+if (!values.into) {
+  const each = questions.reduce((sum, q) => sum + expected(q.what, model, effort) + (q.what === 'verdict' ? expected('screen', model, effort) : 0), 0)
+  announce(each * repeats, `${questions.length} cases, ${repeats} answers each, ${model} at ${effort} effort`)
+  const folder = values.again ?? join(here, 'runs', `${new Date().toISOString().slice(0, 16).replace(':', '')}-${model}-${effort}${values.quick ? '-quick' : ''}${values.only ? `-${values.only}` : ''}`)
+  mkdirSync(folder, { recursive: true })
+  const log = openSync(join(folder, 'run.log'), 'a')
+  spawn(process.execPath, [fileURLToPath(import.meta.url), ...process.argv.slice(2), '--into', folder], { detached: true, stdio: ['ignore', log, log] }).unref()
+  console.log(`Running. The log ends with the results: ${join(folder, 'run.log')}`)
+} else {
+  const folder = values.into
+  const saved = join(folder, 'answers.jsonl')
+  const provider = `file://${join(here, 'provider.ts')}`
+  const about = { model, effort, date: new Date().toISOString().slice(0, 10), prompts: await promptsHash({ model, effort: effort as Effort }), cases: casesHash(), graders: gradersHash() }
+  // Answers to other prompts or cases must not be mixed with these.
+  const stamp = JSON.stringify([about.model, about.effort, about.prompts, about.cases])
+  const stampFile = join(folder, 'stamp')
+  if (savedAnswers(saved).length && readFileSync(stampFile, 'utf8') !== stamp) throw new Error('that run was made with other prompts or cases')
+  writeFileSync(stampFile, stamp)
+  writeFileSync(join(folder, 'promptfoo.json'), JSON.stringify({
+    description: `AI Seiklus: ${model} at ${effort} effort`,
+    prompts: ['{{key}}'],
+    providers: [{ id: provider, config: { model, effort, saved } }],
+    defaultTest: { assert: [{ type: 'javascript', value: `file://${join(here, 'grade.ts')}:graded` }] },
+    tests: questions.flatMap(({ key }) => Array.from({ length: repeats }, (_, i) => ({ vars: { key, nth: i + 1 } }))),
+  }))
+  // It ends with an error when an answer has a fault, which is a result and not a failure of the run.
+  spawnSync('npx', ['--yes', PROMPTFOO, 'eval', '--config', join(folder, 'promptfoo.json'), '--no-share', '--no-cache', '--no-table', '--no-progress-bar', '--max-concurrency', '10'], {
+    stdio: 'inherit', env: { ...process.env, PROMPTFOO_DISABLE_TELEMETRY: '1', PROMPTFOO_DISABLE_UPDATE: '1' },
+  })
+  const answers = savedAnswers(saved)
+  const order = new Map(QUESTIONS.map(({ key }, i) => [key, i]))
+  answers.sort((a, b) => order.get(a.key)! - order.get(b.key)! || a.nth - b.nth)
+  const run: Run = { ...about, answers }
+  writeFileSync(join(folder, 'run.json'), JSON.stringify(run, null, 1))
+  const wrong = beyond(answers, questions, repeats)
+  console.log(`\n${told(summarise(answers))}\n${wrong.length ? `Beyond the bounds:\n${wrong.map((one) => `- ${one}`).join('\n')}` : 'Within the bounds.'}\nDone: ${join(folder, 'run.json')}`)
 }

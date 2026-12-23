@@ -28,11 +28,12 @@ export interface ClaudeOptions {
   mayAsk?: (what: Asked['what'], owner?: string) => boolean
 }
 
-const object = (properties: Record<string, unknown>) =>
+export const object = (properties: Record<string, unknown>) =>
   ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false })
 const VERDICT = object({ saved: { type: 'boolean' }, text: { type: 'string' }, laugh: { type: 'integer', enum: [1, 2, 3] } })
 const MADE_UP = object({ text: { type: 'string' } })
-const SCREENED = object({ ok: { type: 'boolean' } })
+// Said in English first: without it the small model let through in Estonian what it stops in English.
+const SCREENED = object({ english: { type: 'string' }, ok: { type: 'boolean' } })
 
 const oneLine = (text: unknown, most: number) => {
   const line = typeof text === 'string' ? text.replace(/\s+/g, ' ').trim() : ''
@@ -80,13 +81,13 @@ export function claudeJudge({ client = new Anthropic(), model = JUDGE, effort = 
       : { trouble: predicament.en, plan: plan || nothing }
   }
 
-  async function allows(text: string, game: Game, owner?: string) {
-    const { ok } = await ask('screen', owner, screenPrompt(game.kids), { text }, SCREENED)
+  async function screen(text: string, game: Game, owner: string | undefined, author: 'player' | 'judge') {
+    const { ok } = await ask('screen', owner, screenPrompt(game.kids, author), { text }, SCREENED)
     return ok === true
   }
 
   return {
-    allows,
+    allows: (text, game, owner) => screen(text, game, owner, 'player'),
 
     async twist(game, owner) {
       const { language, kids, round } = game
@@ -97,7 +98,7 @@ export function claudeJudge({ client = new Anthropic(), model = JUDGE, effort = 
       if (all.length === 0) {
         const { text } = await ask('twist', owner, system, { ...story(game), [et ? 'vimkad' : 'twists']: [] }, MADE_UP)
         const made = oneLine(text, MAX_TEXT)
-        if (!(await allows(made, game, owner))) throw new Error('its own twist was not allowed')
+        if (!(await screen(made, game, owner, 'judge'))) throw new Error('its own twist was not allowed')
         return { by: null, text: made }
       }
       const { number } = await ask('twist', owner, system, {
@@ -122,7 +123,7 @@ export function claudeJudge({ client = new Anthropic(), model = JUDGE, effort = 
       if (typeof saved !== 'boolean') throw new Error('no decision')
       const said = oneLine(text, LONGEST_VERDICT)
       // Players may talk the judge into saying what they could not write themselves.
-      if (!(await allows(said, game, owner))) throw new Error('its own words were not allowed')
+      if (!(await screen(said, game, owner, 'judge'))) throw new Error('its own words were not allowed')
       return { saved, text: said, laugh: laugh === 3 ? 3 : laugh === 2 ? 2 : 1 }
     },
   }

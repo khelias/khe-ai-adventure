@@ -18,8 +18,11 @@ which ([model strategy](../model-strategy.md)).
 2. When it does not answer in time, the written judge does (`proxy/game/judge.ts`).
 3. Claude Haiku 5.5 reads every name and text before the others see it. When it does not answer,
    the text stays hidden and the player writes again.
-4. The model is changed by running the rounds in `proxy/eval/` again, not on one good or bad
-   evening.
+4. The model, its effort and the prompts change only with a fresh run of the cases in
+   `proxy/eval/` that keeps their bounds, not on one good or bad evening (prompts since
+   2026-12-23). The run is made by hand and its answers are committed (`accepted.json`); CI holds
+   no key, and checks for free that they were given to what the code sends now. An update of the
+   provider's library merges without one. Scores for language and humour block nothing.
 
 ## Alternatives
 

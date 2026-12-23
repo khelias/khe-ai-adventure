@@ -50,6 +50,8 @@ server and the product docs.
 ## More
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) - the parts, what a round does, security and deployment
+- [docs/building-with-ai.md](docs/building-with-ai.md) - what a game with an AI in it has to
+  consider, with our own numbers and mistakes
 - [docs/predicaments.md](docs/predicaments.md) - how a trouble is written, and why
 - [docs/decisions/](docs/decisions/README.md) - architecture decision records
 - [AGENTS.md](AGENTS.md) - commands, layout and invariants for working on the
