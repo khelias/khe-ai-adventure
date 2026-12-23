@@ -49,8 +49,8 @@ product docs; infrastructure is in `khe-homelab`.
   automerged by Renovate
   ([estate ADR-014](https://github.com/khelias/khe-architecture/blob/main/decisions/014-shared-ui-packages.md)).
   `src/components/AppSiteHeader.tsx` renders it and `App.tsx` wires it to
-  the store's `language`; the header values are the
-  `--khe-header-*` properties on `.site-header` in `src/index.css`. The
+  the store's `language`; the header's look is the
+  package's, and `src/index.css` sets only its width and amber. The
   footer is `<SiteFooter>` from the same package
   ([estate ADR-014](https://github.com/khelias/khe-architecture/blob/main/decisions/014-shared-ui-packages.md) point 7):
   `App.tsx` passes the Games room (its name from `@khelias/ui/rooms`), GitHub,
