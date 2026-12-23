@@ -10,14 +10,13 @@ const render = (language: 'et' | 'en') =>
   renderToStaticMarkup(createElement(AppSiteHeader, { language, onLanguageChange: () => {} }))
 
 describe('AppSiteHeader', () => {
-  it('shows the rooms button with Games current and the game after the slash', () => {
+  it('shows the rooms button with the game current, and its logo and name without a link', () => {
     const html = render('et')
-    assert.match(html, /<button class="site-header__rooms"[^>]*data-khe-room="games"/)
-    assert.match(html, /<span class="site-header__rooms-name">Mängud<\/span>/)
+    assert.match(html, /<button class="site-header__rooms"[^>]*data-khe-room="adventure"/)
     const current = [...html.matchAll(/<a class="site-header__room"[^>]*aria-current="true"[^>]*>/g)]
     assert.equal(current.length, 1)
-    assert.match(current[0][0], /data-khe-room="games"/)
-    assert.match(html, /<strong class="site-header__title">AI Seiklus<\/strong>/)
+    assert.match(current[0][0], /data-khe-room="adventure"/)
+    assert.match(html, /<strong class="site-header__title"><span class="site-header__logo" data-khe-logo="adventure"[^>]*><\/span><span class="site-header__title-text">AI Seiklus<\/span><\/strong>/)
     assert.doesNotMatch(html, /KHE Games/)
   })
 
