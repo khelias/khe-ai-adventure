@@ -81,8 +81,11 @@ product docs; infrastructure is in `khe-homelab`.
 ## Commands
 
 - `npm run rooms` and `npm run dev`, side by side - the room server on 3107 (`ROOMS_PORT`) with
-  the written judge, and the page, which passes `/adventure/api/` to it. `VITE_API_TARGET`
-  points the page at another server, such as the live one
+  the written judge, or the AI with `ANTHROPIC_API_KEY` in the environment, and the page, which
+  passes `/adventure/api/` to it. `VITE_API_TARGET` points the page at another server, such as
+  the live one
+- `node --env-file=<file with the key> proxy/eval/run.ts <model> <effort> <out.json>` - a model
+  judges the rounds, for about 20 cents; run it after a change to the prompts or the model
 - `npm run build` - `tsc -b && vite build`
 - `npm run lint` - the server's types, ESLint with type-aware rules and the design check;
   installs `proxy/node_modules` first when it is missing or old, as `test:unit` does
@@ -111,10 +114,11 @@ art/           Blender scenes the table's pictures come from; by hand, not in CI
 build/         sw.ts: compiles the service worker into the build
 proxy/
   game/        types.ts, engine.ts (the rules), rooms.ts (devices, clock, judge calls),
-               routes.ts, server.ts (entry), judge.ts, prompts.ts (what the AI judge is told,
-               not yet called), addresses.ts (what one address may do), predicaments.ts
+               routes.ts, server.ts (entry), judge.ts, claude.ts (the AI judge),
+               prompts.ts (what it is told), spending.ts (its price limit a day),
+               addresses.ts (what one address may do), predicaments.ts
   eval/        rounds and answers the judge's model is chosen with (docs/model-strategy.md)
-  limits.js    who a request comes from, and usage budgets, which nothing uses yet
+  limits.js    who a request comes from
 src/
   room/        the connection to the server and this device's place in a room
   table/       the lit table and where things stand on it
@@ -139,15 +143,18 @@ sticky hover; a tappable's touch feedback is its `:active` rule.
 2. **A secret is left out on the server** (`viewFor` in `proxy/game/engine.ts`), not hidden by
    the page. A new field in `RoomView` says in the engine's test who may see it when.
 3. **The rules know no network and no AI.** `engine.ts` takes time and chance as `Dice`.
-4. **A phase never waits for somebody who has gone.** With a phone each every phase has a clock,
+4. **What a player wrote is in no log line and no error message**, and a name goes to the AI only
+   to be screened. khe-homelab's alert matches `proxy: error` and its dashboard `room opened:` and
+   `judge ok: what=verdict`.
+5. **A phase never waits for somebody who has gone.** With a phone each every phase has a clock,
    and a judge that does not answer is replaced by the written one (`rooms.ts`).
-5. **A request may come twice.** A tap names its round and phase, a seat is asked for with the
+6. **A request may come twice.** A tap names its round and phase, a seat is asked for with the
    browser's own `ask`.
-6. **Origin check:** `Origin` or `Referer` must match `games.khe.ee` or a localhost dev origin,
+7. **Origin check:** `Origin` or `Referer` must match `games.khe.ee` or a localhost dev origin,
    otherwise 403.
-7. **Per-visitor rate limit** keys on `$http_cf_connecting_ip` in the nginx config in
+8. **Per-visitor rate limit** keys on `$http_cf_connecting_ip` in the nginx config in
    `khe-homelab`. Without it every visitor shares one counter behind cloudflared.
-8. **The server serves only this game**
+9. **The server serves only this game**
    ([estate ADR-003](https://github.com/khelias/khe-architecture/blob/main/decisions/003-adventure-proxy-stays-adventure-only.md)).
 
 ## Product invariants

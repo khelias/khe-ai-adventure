@@ -13,23 +13,24 @@ which ([model strategy](../model-strategy.md)).
 
 ## Decision
 
-1. Claude Sonnet 5.6 (`claude-sonnet-5-6`) picks the twist and gives the verdict, in both
+1. Claude Sonnet 5.6 (`claude-sonnet-5-6`) at medium effort picks the twist and gives the verdict, in both
    languages. Anthropic is the only provider; there is no hidden second one.
 2. When it does not answer in time, the written judge does (`proxy/game/judge.ts`).
-3. The model is changed by running the rounds in `proxy/eval/` again, not on one good or bad
+3. Claude Haiku 5.5 reads every name and text before the others see it. When it does not answer,
+   the text stays hidden and the player writes again.
+4. The model is changed by running the rounds in `proxy/eval/` again, not on one good or bad
    evening.
 
 ## Alternatives
 
-- **Claude Opus 5.6** scored a little higher in all three ratings, at twice the price for the same
-  text. The raters were Claude models too, and a person who read both without names found both
-  good, so the gap does not yet earn the price.
+- **Claude Opus 5.6** scored a little higher when each model wrote ten rounds in one go. One round
+  at a time, as the game asks, it scored below Sonnet with all three raters, at a higher price.
 - **Claude Haiku 5.5** is far cheaper, but its Estonian has errors and its jokes fall flat.
 - **Gemini** was not compared: it would keep a second key and provider for one short answer.
 
 ## Consequences
 
-- How fast it answers, what a game costs and whether structured output holds are not measured yet.
-  They are before release, and Opus is taken instead if Sonnet's answers alone, one round at a
-  time, are clearly weaker than in the comparison.
+- A verdict takes about 5 s and a game of six players costs about 7 cents. The server stops new
+  games when a day has cost 3 dollars (`JUDGE_DOLLARS_PER_DAY`).
+- What the players write goes to Anthropic, so the start screen and the games' privacy page say so.
 - The Gemini key is not needed once this game is live.

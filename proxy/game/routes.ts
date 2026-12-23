@@ -1,5 +1,6 @@
 import { json, Router, type Request } from 'express'
 import type { Addresses } from './addresses.ts'
+import { textOf } from './engine.ts'
 import type { Rooms } from './rooms.ts'
 import { LANGUAGES, type Action } from './types.ts'
 
@@ -52,10 +53,11 @@ export function roomRoutes(rooms: Rooms, addresses: Addresses) {
     if ((mode !== 'phones' && mode !== 'table') || !lang || typeof kids !== 'boolean' || !ask) return void res.status(400).json({ error: 'bad' })
     const before = rooms.given(ask)
     if (before) return void res.status(201).json(before)
-    if (addresses.spent('rooms', req)) return void res.status(409).json({ error: 'busy' })
-    const made = rooms.create(mode, lang, kids, ask, addresses.name(req))
+    const name = addresses.name(req)
+    if (addresses.spent('rooms', name)) return void res.status(409).json({ error: 'busy' })
+    const made = rooms.create(mode, lang, kids, ask, name)
     if (!made) return void res.status(409).json({ error: 'busy' })
-    addresses.count('rooms', req)
+    addresses.count('rooms', name)
     res.status(201).json(made)
   })
 
@@ -64,10 +66,11 @@ export function roomRoutes(rooms: Rooms, addresses: Addresses) {
     if (!ask) return void res.status(400).json({ error: 'bad' })
     const before = rooms.given(ask)
     if (before) return void res.status(201).json(before)
-    if (addresses.spent('misses', req)) return void res.status(409).json({ error: 'guesses' })
+    const name = addresses.name(req)
+    if (addresses.spent('misses', name)) return void res.status(409).json({ error: 'guesses' })
     const joined = rooms.join(codeOf(req), ask)
     if (joined === 'gone') {
-      addresses.count('misses', req)
+      addresses.count('misses', name)
       res.status(404).json({ error: 'gone' })
     }
     else if (joined === 'full') res.status(409).json({ error: 'full' })
@@ -86,6 +89,11 @@ export function roomRoutes(rooms: Rooms, addresses: Addresses) {
   router.post('/:code/act', async (req, res) => {
     const action = readAction(req.body)
     if (!action) return void res.status(400).json({ error: 'bad' })
+    if (textOf(action)) {
+      const name = addresses.name(req)
+      if (addresses.spent('texts', name)) return void res.status(409).json({ error: 'busy' })
+      addresses.count('texts', name)
+    }
     const refusal = await rooms.act(codeOf(req), keyOf(req), action)
     if (refusal === 'gone') res.status(404).json({ error: 'gone' })
     else if (refusal) res.status(409).json({ error: refusal })

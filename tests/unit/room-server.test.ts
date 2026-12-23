@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
 import type { AddressInfo } from 'node:net'
 import { after, before, test } from 'node:test'
-import type { Judge } from '../../proxy/game/judge.ts'
+import { Spent, writtenJudge, type Judge } from '../../proxy/game/judge.ts'
 import { createRooms } from '../../proxy/game/rooms.ts'
 import { createServer } from '../../proxy/game/server.ts'
 import type { Action, Phase, RoomView } from '../../proxy/game/types.ts'
@@ -24,7 +24,7 @@ const judge: Judge = {
   twist: (game) => fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ by: [...game.round!.twists][0]![0], text: 'valitud' }),
   verdict: () => hang ? new Promise(() => {}) : fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ saved: true, text: 'pääsesid', laugh: 2 }),
 }
-const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 20, maxHeld: 1000, judging: 50, perAddress: { rooms: 1000, misses: 1000, streams: 1000 }, dice: { random: Math.random, now: () => Date.now() + ahead } })
+const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 20, maxHeld: 1000, judging: 50, perAddress: { rooms: 1000, misses: 1000, texts: 10000, streams: 1000 }, dice: { random: Math.random, now: () => Date.now() + ahead } })
 let base = ''
 let close: () => void
 before(async () => {
@@ -137,8 +137,8 @@ void test('three phones and a TV play a round', async () => {
   assert.equal(await phones[0]!.act({ type: 'write', player: 'p1', round: 2, phase: 'write', text: 'PAHA' }), 'blocked')
   for (const p of phones) await p.act({ type: 'write', player: p.view.mine[0]!.id, round: 2, phase: 'write', text: 'SALAJANE' })
   await tv.until(() => tv.view.phase === 'answer')
-  assert.equal(lines.length, 1)
-  assert.match(lines[0]!, /^judge failed twist room=/)
+  assert.deepEqual(lines.filter((line) => line.startsWith('proxy: error')), ['proxy: error judge twist: no answer'])
+  assert.ok(lines.includes('judge blocked: write kids=true'))
   assert.doesNotMatch(lines.join(), /SALAJANE/)
   fail = false
   for (const p of [...phones, tv]) p.leave()
@@ -200,7 +200,7 @@ void test('a text sent in time counts even when its screening is slow', async ()
   await rescuer.until(() => rescuer.view.phase === 'reveal')
   await rescuer.act({ type: 'next', round: 1, phase: 'reveal' })
   await rescuer.until(() => rescuer.view.phase === 'verdict')
-  assert.match(lines.at(-1)!, /^judge failed verdict room=.*no answer in 50 ms$/)
+  assert.match(lines.at(-1)!, /^proxy: error judge verdict: no answer in 50 ms$/)
   hang = false
   for (const p of phones) p.leave()
 })
@@ -344,7 +344,7 @@ void test('asking again gives the same seat, and a room nobody uses goes', async
 
 void test('one address opens so many games and tries so many wrong codes, and another is not held back', async () => {
   let late = 0
-  const small = createServer(judge, { perAddress: { rooms: 2, misses: 2, streams: 1 }, dice: { random: Math.random, now: () => Date.now() + late } })
+  const small = createServer(judge, { perAddress: { rooms: 2, misses: 2, texts: 2, streams: 1 }, dice: { random: Math.random, now: () => Date.now() + late } })
   const server = small.app.listen(0, '127.0.0.1')
   await new Promise((done) => server.once('listening', done))
   const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}/rooms`
@@ -374,11 +374,78 @@ void test('one address opens so many games and tries so many wrong codes, and an
   const next = new AbortController()
   assert.equal((await watch('2001:db8:1:1::2', next)).status, 200)
   next.abort()
+
+  const named = (name: string) => fetch(`${at}/${second}/act`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ORIGIN, Authorization: `Bearer ${key}`, 'CF-Connecting-IP': '192.0.2.4' }, body: JSON.stringify({ type: 'join', name }),
+  })
+  assert.deepEqual([(await named('Mart')).status, (await named('Liis')).status, (await named('Jaan')).status], [204, 204, 409], 'only so many texts are screened')
   late = 61 * 60_000
   assert.equal((await open('192.0.2.1')).status, 201)
   small.rooms.stop()
   server.closeAllConnections()
   server.close()
+})
+
+void test('once the day is spent no game starts, an old room\'s neither, and it is no fault', async (t) => {
+  let open = true
+  const said: string[] = []
+  // The draw leaves everyone in the order they came, so p1 rescues first.
+  const poor: Judge = { ...writtenJudge(), verdict: () => Promise.reject(new Spent('the day is spent')), twist: () => Promise.reject(new Spent('the day is spent')) }
+  const one = createRooms({ judge: poor, open: () => open, log: (line) => said.push(line), dice: { random: () => 0.99, now: Date.now } })
+  t.after(() => one.stop())
+  const seat = one.create('table', 'et', true, ask(), 'a')!
+  const does = (action: Action) => one.act(seat.code, seat.key, action)
+  for (const name of ['Mart', 'Liis', 'Jaan']) assert.equal(await does({ type: 'join', name }), null)
+  open = false
+  assert.equal(one.create('table', 'et', true, ask(), 'a'), null)
+  assert.equal(await does({ type: 'start' }), 'busy')
+  open = true
+  assert.equal(await does({ type: 'start' }), null)
+  await does({ type: 'next', round: 1, phase: 'trouble' })
+  for (const [phase, text] of [['write', 'Plaan.'], ['twist', 'Vimka.'], ['answer', 'Vastus.']] as const) {
+    if (phase === 'twist') await does({ type: 'twist', by: 'p2', round: 1, text })
+    else await does({ type: 'write', player: 'p1', round: 1, phase, text })
+  }
+  for (const player of ['p2', 'p3']) await does({ type: 'bet', player, round: 1, saved: true })
+  await does({ type: 'next', round: 1, phase: 'bet' })
+  await new Promise((done) => setTimeout(done, 50))
+  assert.ok(said.includes('judge not asked: verdict, the day is spent'), said.join())
+  assert.doesNotMatch(said.join(), /proxy: error/)
+})
+
+void test('a check that does not answer says so, a start waits for a name, and names are read again for children', async (t) => {
+  let answer: () => Promise<boolean> = () => Promise.resolve(true)
+  const one = createRooms({ judge: { ...writtenJudge(), allows: (text, game) => game.kids && text === 'Kurat' ? Promise.resolve(false) : answer() }, log: () => {} })
+  t.after(() => one.stop())
+  const host = one.create('phones', 'et', false, ask(), 'a')!
+  const phone = () => one.join(host.code, ask()) as { code: string; key: string }
+  const phones = [host, phone(), phone(), phone()]
+  const joins = (i: number, name: string) => one.act(host.code, phones[i]!.key, { type: 'join', name })
+  answer = () => Promise.reject(new Error('down'))
+  assert.equal(await joins(0, 'Mart'), 'unchecked')
+  const shared = one.create('table', 'et', false, ask(), 'a')!
+  assert.equal(await one.act(shared.code, shared.key, { type: 'join', name: 'Mart' }), null, 'one shared phone goes on')
+  answer = () => Promise.resolve(true)
+  for (const [i, name] of ['Mart', 'Liis', 'Kurat'].entries()) assert.equal(await joins(i, name), null)
+  // Without an answer nobody is sent out.
+  const kids = (on: boolean) => one.act(host.code, host.key, { type: 'kids', on })
+  answer = () => Promise.reject(new Error('down'))
+  await kids(true)
+  await kids(false)
+  answer = () => { read++; return Promise.resolve(true) }
+  let read = 0
+  await kids(true)
+  await new Promise((done) => setTimeout(done, 20))
+  assert.equal(read, 2)
+  await kids(false)
+  assert.equal(await kids(true), null)
+  await new Promise((done) => setTimeout(done, 20))
+  assert.equal(read, 2, 'a name that has passed is not read again')
+  answer = () => new Promise((done) => setTimeout(() => done(true), 50))
+  const late = joins(3, 'Jaan')
+  assert.equal(await one.act(host.code, host.key, { type: 'start' }), null, 'three are left with the one whose name was being read')
+  assert.equal(await late, null)
+  assert.equal(await joins(2, 'Kalle'), 'started', 'the one with the name was sent to choose another')
 })
 
 void test('one address holds so many games at once, and a new one never ends a game that is only on a break', async () => {

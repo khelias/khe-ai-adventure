@@ -2,12 +2,16 @@ import type { Game } from './engine.ts'
 import type { Language, Verdict } from './types.ts'
 
 // The one who picks a twist and decides. The rooms know only this, so a test plays without an AI.
+// `owner` is the address the room was opened from, for whoever pays for the answers.
 export interface Judge {
   // Whether a name or a text may be shown to the others.
-  allows(text: string, game: Game): Promise<boolean>
-  twist(game: Game): Promise<{ text: string; by: string | null }>
-  verdict(game: Game): Promise<Verdict>
+  allows(text: string, game: Game, owner?: string): Promise<boolean>
+  twist(game: Game, owner?: string): Promise<{ text: string; by: string | null }>
+  verdict(game: Game, owner?: string): Promise<Verdict>
 }
+
+// Not a fault: the AI has cost what it may today.
+export class Spent extends Error {}
 
 const TEXTS: Record<Language, { twist: string; saved: string; lost: string }> = {
   et: {

@@ -12,7 +12,7 @@ const TRIES = 7
 
 export interface Seat { code: string; key: string }
 export type Link = 'connecting' | 'open' | 'lost' | 'gone'
-export type Outcome = Refusal | 'gone' | 'offline' | 'busy' | 'guesses' | null
+export type Outcome = Refusal | 'gone' | 'offline' | 'busy' | 'guesses' | 'unchecked' | null
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 // Grows to 8 s, with a spread, so six phones do not come back in the same instant.

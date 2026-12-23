@@ -15,7 +15,7 @@ consequences to know what future changes must respect.
 | [0005](./0005-pass-the-phone-secrets.md) | Superseded by 0007 | Keep private secret goals client-side and reveal them through pass-the-phone UX. |
 | [0006](./0006-client-supplied-system-prompt.md) | Superseded by 0007 | Accept the client-supplied system prompt as a bounded risk; keep the CodeQL alert visible. |
 | [0007](./0007-the-server-holds-the-room.md) | Accepted | The server holds the room, asks the AI and shows each device only what it may know. |
-| [0008](./0008-the-judge-is-claude-sonnet.md) | Accepted | Claude Sonnet picks the twist and gives the verdict, chosen by a blind comparison. |
+| [0008](./0008-the-judge-is-claude-sonnet.md) | Accepted | Claude Sonnet picks the twist and gives the verdict, Haiku screens the texts, chosen by a blind comparison. |
 
 ## ADR Template
 

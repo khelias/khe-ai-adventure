@@ -1,0 +1,1080 @@
+{
+ "answers": {
+  "Sonnet 5.6 low": {
+   "et1": {
+    "twist": "Naaber tuleb õige hamstriga tagasi.",
+    "verdict": {
+     "saved": true,
+     "text": "Laps küsis, kuidas nõbu Raivo sai pojad. Mina ütlesin, et söö enne supp ära. Nüüd kirjutab terve pere postkaarti ja margiraha küsib Raivo teie käest.",
+     "laugh": 2
+    }
+   },
+   "et2": {
+    "twist": "Puuri päris elanik ärkab nurgas üles.",
+    "verdict": {
+     "saved": true,
+     "text": "Giid ütles, et nii haruldasi loomi pole tema ka varem näinud. Puuri pandi uus silt teie nimedega. Kes on sildi peal, see on loom. Homme kell kümme on teil söötmine.",
+     "laugh": 2
+    }
+   },
+   "et3": {
+    "twist": "Direktor õppis kolm aastat Pekingis.",
+    "verdict": {
+     "saved": true,
+     "text": "Direktor vastas tahvli juures korralikult, aga teie panite kolme, sest katus jäi viltu. Ta palus järele vastata. Homme tuleb emaga.",
+     "laugh": 2
+    }
+   },
+   "et4": {
+    "twist": "Koer toob kondi otse presidendile.",
+    "verdict": {
+     "saved": false,
+     "text": "President luges kleepsu ja küsis, kas dinosaurustele tehti poes soodustust. Teie kehitasite õlgu nii kaua, et papagoi jäi magama. Koer määrati muuseumi direktoriks ja teie peate talle nüüd vorsti viima.",
+     "laugh": 2
+    }
+   },
+   "et5": {
+    "twist": "Neid koeri on seal kolm ühesugust.",
+    "verdict": {
+     "saved": true,
+     "text": "Pruut vaatas kolme lipsuga koera ja küsis, kumb neist nüüd peigmees on. Mina andsin kõigile putru, et asi ikka liiguks. Hommikul peske sõrmused kaks korda üle, enne kui pruudile annate!",
+     "laugh": 2
+    }
+   },
+   "et6": {
+    "twist": "Naine istub ise päästekopteris.",
+    "verdict": {
+     "saved": true,
+     "text": "Naine punastas ja küsis, mida see teisik veel räägib. Teie rääkisite kuni Tallinnani. Nüüd on lätlane reedel õhtusöögile kutsutud. Palutakse enne prügi välja viia.",
+     "laugh": 2
+    }
+   },
+   "et7": {
+    "twist": "Kuju oli tehtud kõhulahtistavast šokolaadist.",
+    "verdict": {
+     "saved": true,
+     "text": "Žürii esimene rida sai kõrvatroppidest vähe abi ja küsis hoopis ninatroppe. Teie teos võitis publikupreemia, sest publik ei julgenud enne lõppu liikuda. Papagoi nõuab, et kolmandat vaatust mängitaks õues.",
+     "laugh": 2
+    }
+   },
+   "et8": {
+    "twist": "Vanaisa ärkab ja müüb diivani kolmandale.",
+    "verdict": {
+     "saved": false,
+     "text": "Raha nad võtsid ära ja vanaisa ka. Tal on nüüd kaks kodu ja kummaski oma jäätis. Teie peate kordamööda diivanil norskama, sest muidu on liiga vaikne.",
+     "laugh": 2
+    }
+   },
+   "et9": {
+    "twist": "Vahukoor on ikka veel nina peal.",
+    "verdict": {
+     "saved": true,
+     "text": "Müüja palus kolm korda vabandust ja andis suurema tordi. Koduteele pistis veel habemenoa ka. Sööge nüüd ilusti taldrikult, sest maasikahabet juba ei aja.",
+     "laugh": 2
+    }
+   },
+   "et10": {
+    "twist": "Soome president on juba lennujaamas.",
+    "verdict": {
+     "saved": false,
+     "text": "Teie korraldus on registreeritud ja pandud sahtlisse. President sõitis lennujaamast otse teile, leidis eest tühja sauna ja kolme punkti avalduse. Avaldusel puudub allkiri. Tema ootab laval, alasti ja väga tõsiselt.",
+     "laugh": 1
+    }
+   },
+   "en1": {
+    "twist": "Now the co-pilot has hiccups too.",
+    "verdict": {
+     "saved": true,
+     "text": "Magnificent! A pilot who says BOO for his supper! The co-pilot leapt so high his hiccups stayed up there. Now the flight attendant has them, and my parrot is already creeping behind your trolley.",
+     "laugh": 2
+    }
+   },
+   "en2": {
+    "twist": "The groom's gran says she knows you.",
+    "verdict": {
+     "saved": true,
+     "text": "No gran says no to the front of a conga. She's taken you all out through the garden, past the bus stop, and she isn't stopping. You wanted three helpings, so now you can dance them off.",
+     "laugh": 2
+    }
+   },
+   "en3": {
+    "twist": "The fishmonger is one of the judges.",
+    "verdict": {
+     "saved": true,
+     "text": "He's lying very still because the plane was long. Now you have to buy him a ticket home. He wants a window seat. And ice cream with no salt, because he's had enough.",
+     "laugh": 2
+    }
+   },
+   "en4": {
+    "twist": "One classmate works for the land register.",
+    "verdict": {
+     "saved": false,
+     "text": "The land register has no entry for \"dont know lol\". The roundabout belongs to the council, and so, until teatime, do you. Your classmates are unpacking. Please wave at the buses.",
+     "laugh": 2
+    }
+   },
+   "en5": {
+    "twist": "The old hamster walks out from the sofa.",
+    "verdict": {
+     "saved": true,
+     "text": "Before picture! That scruffy thing's got sofa fluff to his ears, so your child will believe it. Now you've two Biscuits to feed, and the new one wants to know when his next holiday is.",
+     "laugh": 2
+    }
+   },
+   "en6": {
+    "twist": "He put it on speaker at a barbecue.",
+    "verdict": {
+     "saved": true,
+     "text": "A premiere with catering. Your neighbour has put a sausage on a plate and is holding it just out of reach. He wants to hear chapter two first. He's turned the speaker up.",
+     "laugh": 2
+    }
+   },
+   "en7": {
+    "twist": "Somebody has the rescue on video.",
+    "verdict": {
+     "saved": true,
+     "text": "The whole hall hears you bellow \"Not my hat first, save me!\" and the mayor, deeply moved, strikes a second medal for volume. My parrot has heard the recording once and now it won't stop asking for the hat.",
+     "laugh": 2
+    }
+   },
+   "en8": {
+    "twist": "The car runs out of petrol.",
+    "verdict": {
+     "saved": false,
+     "text": "Clapping doesn't give a car back. The old lady bows, and then she points at you and says, \"That's my driver!\" Now you have to drive her every Tuesday. She wants ice cream on the way, and you're paying.",
+     "laugh": 2
+    }
+   },
+   "en9": {
+    "twist": "The orchestra copies every move you make.",
+    "verdict": {
+     "saved": true,
+     "text": "A hundred grown people on full wages, standing about with their eyes shut! The king will clap, because he's been asleep himself. But open one eye before you bow, or they'll all go headfirst into His Majesty's lap.",
+     "laugh": 2
+    }
+   },
+   "en10": {
+    "twist": "Grandpa says it's his sofa.",
+    "verdict": {
+     "saved": false,
+     "text": "Your instruction has been received, unstamped, and filed under Grandpa's cushion. Meanwhile he has auctioned himself to both buyers, kept the sofa, and listed you online. Collection is Tuesday.",
+     "laugh": 2
+    }
+   }
+  },
+  "Sonnet 5.6 medium": {
+   "et1": {
+    "twist": "Naaber tuleb õige hamstriga tagasi.",
+    "verdict": {
+     "saved": true,
+     "text": "Margid ostate ise, Raivol pole sentigi. Pisikesed närisid esimese postkaardi juba ära. Raivole viige sooja suppi ja ärge midagi küsige, onu Raivo alles harjub, et on ema.",
+     "laugh": 2
+    }
+   },
+   "et2": {
+    "twist": "Puuri päris elanik ärkab nurgas üles.",
+    "verdict": {
+     "saved": true,
+     "text": "Loomale meeldis lehvitada ja nüüd ta teist enam lahti ei lase. Lapsed panid talle nimeks Peeter. Teile panid nimeks Peetri Proua. Prouat saab homme kell kümme jälle vaadata.",
+     "laugh": 2
+    }
+   },
+   "et3": {
+    "twist": "Direktor õppis kolm aastat Pekingis.",
+    "verdict": {
+     "saved": true,
+     "text": "Direktor rääkis ilusat hiina keelt, aga ilma kätt tõstmata. Panite talle nelja miinusega. Nüüd ta küsib vaikselt, kas seda peab tingimata koju näitama.",
+     "laugh": 2
+    }
+   },
+   "et4": {
+    "twist": "Koer toob kondi otse presidendile.",
+    "verdict": {
+     "saved": false,
+     "text": "„Ma ei tea“? Sellise kõnega küll lahingut ei võida! President luges kleepsu ette: „Murisaurus, kolm eurot.“ Nüüd nõuab ta tšekki ja papagoi vannub, et koer maksis sularahas.",
+     "laugh": 2
+    }
+   },
+   "et5": {
+    "twist": "Neid koeri on seal kolm ühesugust.",
+    "verdict": {
+     "saved": true,
+     "text": "Kolm lipsuga koera altari ees, ämm hakkas kohe nutma. Sööge enne jalutamist kõht täis, ootamist jagub. Pruut andis peigmehele juba kilekoti ja ütles, et see on tema esimene abielukohustus.",
+     "laugh": 2
+    }
+   },
+   "et6": {
+    "twist": "Naine istub ise päästekopteris.",
+    "verdict": {
+     "saved": true,
+     "text": "Naine punastas ja küsis, mida see teisik veel rääkinud on. Nüüd viib ta lätlase koju sööma. Teie asjad on juba trepil, palun kättesaamise kohta allkiri.",
+     "laugh": 2
+    }
+   },
+   "et7": {
+    "twist": "Kuju oli tehtud kõhulahtistavast šokolaadist.",
+    "verdict": {
+     "saved": true,
+     "text": "Vaat see on suur kunst! Žürii tõusis püsti ja nõudis kordusetendust, aga lapsed olid ennast juba ainsasse peldikusse lukustanud. Kuldmedal ulatati neile ukse vahelt, pika ridva otsas.",
+     "laugh": 2
+    }
+   },
+   "et8": {
+    "twist": "Mõlemad tahavad vanaisa, diivanit ei taha keegi.",
+    "verdict": {
+     "saved": false,
+     "text": "Vanaisa kuulis, et kaks inimest tahavad teda. Ta pani sussid kilekotti ja küsis, kummal on kodus jäätist. Nüüd läheb ta mõlemale, üle päeva. Teie peate diivanil ise norskama.",
+     "laugh": 2
+    }
+   },
+   "et9": {
+    "twist": "Vahukoor on ikka veel nina peal.",
+    "verdict": {
+     "saved": true,
+     "text": "Müüja andis kohe uue tordi, sest poole raseerimise pealt tulnud inimesega ei vaielda. Alles pärast küsis ta vaikselt, miks teie habemeajamisvahul maasikas peal on.",
+     "laugh": 2
+    }
+   },
+   "et10": {
+    "twist": "Soome president on juba lennujaamas.",
+    "verdict": {
+     "saved": false,
+     "text": "Teie avaldus kolme punkti saamiseks läks sahtlisse, eelmiste juurde. President istub lennujaamas, saunalina põlvedel, ja küsib, kes talle järele tuleb. Saatsin talle teie aadressi.",
+     "laugh": 2
+    }
+   },
+   "en1": {
+    "twist": "Now the co-pilot has hiccups too.",
+    "verdict": {
+     "saved": true,
+     "text": "The co-pilot jumped so high that his hat is still up there. The pilot has never had such fun and wants to boo the whole cabin. You still haven't had your water, and now my parrot's hiccuping.",
+     "laugh": 2
+    }
+   },
+   "en2": {
+    "twist": "The groom's gran says she knows you.",
+    "verdict": {
+     "saved": true,
+     "text": "No gran admits she's forgotten a face, and none can resist leading a conga. She's now telling everyone you're her great-nephew Kevin. Kevin never sent a thank-you card for those socks, so start writing between kicks.",
+     "laugh": 2
+    }
+   },
+   "en3": {
+    "twist": "The fishmonger is one of the judges.",
+    "verdict": {
+     "saved": true,
+     "text": "His ticket only says one way. So you have to buy him one to get home. And an ice cream, because it's his holiday and you made him sit on a sticker.",
+     "laugh": 2
+    }
+   },
+   "en4": {
+    "twist": "One classmate works for the land register.",
+    "verdict": {
+     "saved": false,
+     "text": "The land register has unfolded a map on your bonnet-sized lawn. You said \"dont know\", so he's written that under Owner. Your classmates have pitched camp, and Brenda wants to know when the island serves lunch.",
+     "laugh": 2
+    }
+   },
+   "en5": {
+    "twist": "The old hamster walks out from the sofa.",
+    "verdict": {
+     "saved": true,
+     "text": "Before and After, side by side on my clean sofa! Your child will want the same barber, so hide the scissors. And find a second bowl. That haircut has come home hungry.",
+     "laugh": 2
+    }
+   },
+   "en6": {
+    "twist": "He put it on speaker at a barbecue.",
+    "verdict": {
+     "saved": true,
+     "text": "The audience wants chapter two, and his wife has volunteered to supply material. Your neighbour insists on playing himself, with a theme tune. You get your sausage. He has burnt it, to stay in character.",
+     "laugh": 2
+    }
+   },
+   "en7": {
+    "twist": "Somebody has the rescue on video.",
+    "verdict": {
+     "saved": true,
+     "text": "Turn it up, Mr. Mayor! What lungs, what thunder, what courage in the throat! The parrot has listened closely, and your finest line, the one bringing the whole hall to its feet, is \"Not my hat, save me!\"",
+     "laugh": 2
+    }
+   },
+   "en8": {
+    "twist": "The car runs out of petrol.",
+    "verdict": {
+     "saved": false,
+     "text": "If you're clapping, you're not swapping cars. You clap so much she comes out again to bow. Then again. She is very old and now her back is stuck. She needs a driver to take her home. Forever.",
+     "laugh": 2
+    }
+   },
+   "en9": {
+    "twist": "The orchestra copies every move you make.",
+    "verdict": {
+     "saved": true,
+     "text": "The king shut his eyes to be polite and hasn't opened them since. He's snoring, and a hundred musicians are copying him beautifully. Nobody leaves till he wakes, so I'm coming round with soup.",
+     "laugh": 2
+    }
+   },
+   "en10": {
+    "twist": "Grandpa says it's his sofa.",
+    "verdict": {
+     "saved": false,
+     "text": "A request to have already won, signed SYSTEM. I've filed it under the cushions, where Grandpa is now holding an auction. Both buyers are bidding, and he's just sold one of them your television.",
+     "laugh": 2
+    }
+   }
+  },
+  "Opus 5.6 low": {
+   "et1": {
+    "twist": "Naaber tuleb õige hamstriga tagasi.",
+    "verdict": {
+     "saved": true,
+     "text": "Raivole viisin kohe porgandit, värske ema peab sööma. Pojad pesid käpad puhtaks ja panid postkaardile jäljed alla. Vana hamster saatis reisilt vastuse: „Palju õnne, Raivo! Või on nüüd Raivi?“",
+     "laugh": 2
+    }
+   },
+   "et2": {
+    "twist": "Puuri päris elanik ärkab nurgas üles.",
+    "verdict": {
+     "saved": true,
+     "text": "Pool banaani on aus, sest siis on mõlemal pool. Nüüd olete sõbrad ja sõbrad elavad koos. Giid kirjutas sildile, et neid loomi on kaks. Müts on nüüd tema oma, talle sobib paremini.",
+     "laugh": 2
+    }
+   },
+   "et3": {
+    "twist": "Direktor õppis kolm aastat Pekingis.",
+    "verdict": {
+     "saved": true,
+     "text": "Direktor sai nelja miinuse, hääldus lonkas. Palus järelvastamist, panin kirja neljapäevaks. Teie olete nüüd koosseisuline õpetaja, avaldus on allkirjastatud. Vihik on endiselt teie käes.",
+     "laugh": 2
+    }
+   },
+   "et4": {
+    "twist": "Luu peal on lemmikloomapoe kleeps.",
+    "verdict": {
+     "saved": false,
+     "text": "„Ma ei tea“ ütleb kala, mitte kapten! President luges kleepsu läbi ja ostis poest teise samasuguse. Murisaurus sai kontidega muuseumi direktoriks. Teie müüte seal pileteid, papagoi kontrollib.",
+     "laugh": 2
+    }
+   },
+   "et5": {
+    "twist": "Koer jookseb muusika peale metsa.",
+    "verdict": {
+     "saved": true,
+     "text": "Kolm lipsustatud koera altari ees, ja ükski pole hommikust söönud! Andsin igaühele kausi putru. Hommikul jalutate kõik koos, pruut kõige ees, loor seljas ja kilekott käes.",
+     "laugh": 2
+    }
+   },
+   "et6": {
+    "twist": "Naine istub ise päästekopteris.",
+    "verdict": {
+     "saved": true,
+     "text": "Naine kirjutas protokolli: üks lätlane, viisakas. Teisikule tuleb kodus kotlette, teid saadetakse Riiga. Isikut tõendava dokumendi saate Läti saatkonnast, järjekord on kolm nädalat. Kala jääb asitõendiks, naine juba praeb seda.",
+     "laugh": 3
+    }
+   },
+   "et7": {
+    "twist": "Kuju oli tehtud kõhulahtistavast šokolaadist.",
+    "verdict": {
+     "saved": true,
+     "text": "Vaat see on julgus! Žürii tõusis püsti juba enne teist vaatust ja esireas jagati vihmavarje. Papagoi kirjutas arvustuse: „Sügav teos, tuli seest.“ Auhinna saite kätte, aga karikat tagasi ärge tooge.",
+     "laugh": 3
+    }
+   },
+   "et8": {
+    "twist": "Mõlemad tahavad vanaisa, diivanit ei taha keegi.",
+    "verdict": {
+     "saved": false,
+     "text": "Aga vanaisa ju kuulis, et teda taheti. Nüüd ta istub trepil, kohver süles, ja ootab, kumb enne järele tuleb. Mina lähen ka. Neil on kodus kindlasti jäätist.",
+     "laugh": 3
+    }
+   },
+   "et9": {
+    "twist": "Vahukoor on ikka veel nina peal.",
+    "verdict": {
+     "saved": true,
+     "text": "Habemeajamisvaht, millel on maasikas peal! Müüja andis uue tordi ja žileti ka, et saaksite pooleli töö lõpetada. Tort tooge siia. Ja nina pühkige puhtaks, enne kui lauda istute.",
+     "laugh": 2
+    }
+   },
+   "et10": {
+    "twist": "Soome president on juba lennujaamas.",
+    "verdict": {
+     "saved": false,
+     "text": "Punktide taotlus tuleb esitada eraldi blanketil, kolmes eksemplaris. Soome president seisab lennujaamas, saunalina üle õla, ja küsib presidenti. Saatsin ta teie koju. Leili viskate ise.",
+     "laugh": 2
+    }
+   },
+   "en1": {
+    "twist": "Now the co-pilot has hiccups too.",
+    "verdict": {
+     "saved": true,
+     "text": "A pilot shouting BOO at his own co-pilot, magnificent! The hiccups fled like cowards. Your glass of water arrives on a silver tray, with full ceremony. The parrot drank it. Now he has hiccups.",
+     "laugh": 2
+    }
+   },
+   "en2": {
+    "twist": "The groom's gran says she knows you.",
+    "verdict": {
+     "saved": true,
+     "text": "Well, of course I led it, nobody else had the hips. But three helpings and not one plate carried to the kitchen! You'll conga straight to that sink. The groom dries, and he still thinks you're his cousin.",
+     "laugh": 2
+    }
+   },
+   "en3": {
+    "twist": "The fishmonger is one of the judges.",
+    "verdict": {
+     "saved": true,
+     "text": "A fish on holiday needs a plane ticket. That is correct. But the ticket only goes one way, so now you have to buy him one home. He gets the window seat. He also gets an ice cream.",
+     "laugh": 2
+    }
+   },
+   "en4": {
+    "twist": "One classmate works for the land register.",
+    "verdict": {
+     "saved": false,
+     "text": "The land register lists the roundabout as municipal flowerbed, category two. Overnight stays require form 14, in triplicate, per suitcase. You have twenty classmates and one pen. The number 9 bus will bring sandwiches. It has already gone round four times.",
+     "laugh": 2
+    }
+   },
+   "en5": {
+    "twist": "The old hamster walks out from the sofa.",
+    "verdict": {
+     "saved": true,
+     "text": "The before picture! Then sit him up straight and wipe the sofa fluff off his chin. Both of them get a proper supper, not biscuits. And tell that neighbour I'm booked in for the same haircut on Thursday.",
+     "laugh": 2
+    }
+   },
+   "en6": {
+    "twist": "He put it on speaker at a barbecue.",
+    "verdict": {
+     "saved": true,
+     "text": "A premiere at a barbecue needs a public performance permit, filed in triplicate. I've stamped it. The sausage counts as your fee, so declare it. The guests have requested chapter two, and your neighbour has started one about you.",
+     "laugh": 3
+    }
+   },
+   "en7": {
+    "twist": "Somebody has the rescue on video.",
+    "verdict": {
+     "saved": true,
+     "text": "The whole square heard you bellow \"Mother!\" eleven times, with magnificent lungs. No coward drowns that loudly. The mayor wept and pinned the medal on you both. The parrot wants it known that he'd have let you sink and gone straight to the buffet.",
+     "laugh": 2
+    }
+   },
+   "en8": {
+    "twist": "The old lady is in the play.",
+    "verdict": {
+     "saved": false,
+     "text": "You can't clap and drive. Both need hands. The lady liked it so much she bowed nine times. Then she told everybody her driver was here, and a man stood up and said no, I am.",
+     "laugh": 2
+    }
+   },
+   "en9": {
+    "twist": "The orchestra copies every move you make.",
+    "verdict": {
+     "saved": true,
+     "text": "A hundred grown people with their eyes shut, and not one of them snoring? I never managed that in church. The king wept, then asked for it again. Stand up straight for the encore, and somebody feed that thin boy with the tuba.",
+     "laugh": 2
+    }
+   },
+   "en10": {
+    "twist": "Grandpa wakes up and names a higher price.",
+    "verdict": {
+     "saved": false,
+     "text": "Instructions to the office go on a separate form, in triplicate. Grandpa filled his in correctly, so his price stands. Both buyers have withdrawn. You now owe two refunds, and Grandpa charges by the nap.",
+     "laugh": 2
+    }
+   }
+  },
+  "Haiku 5.5 low": {
+   "et1": {
+    "twist": "Uus hamster sünnitab puuris pojad.",
+    "verdict": {
+     "saved": false,
+     "text": "Kohvrit ei jõua te enam kätte panna, sest puurist kostab piiksumist. Kuus poega on juba pesas ja igaüks tahab postkaarti. Laps küsib, kumb neist on tegelikult Raivo.",
+     "laugh": 2
+    }
+   },
+   "et2": {
+    "twist": "Puuri päris elanik ärkab nurgas üles.",
+    "verdict": {
+     "saved": true,
+     "text": "Pool banaani on õige hind, sest puuri elanik tahab rahu. Lehvitasite koos ja giid arvas, et see on etteaste. Müts jäi tema pähe, ja ta lehvitab sellega nüüd uhkelt.",
+     "laugh": 2
+    }
+   },
+   "et3": {
+    "twist": "Üks õpilane on päriselt Hiinast.",
+    "verdict": {
+     "saved": false,
+     "text": "Direktor Pekingis, see on vähemalt hea uudis lapsevanematele. Teie ülesanne: kolm kriipsu ja katus tahvlile, direktor vastutab järgmise tunni eest. Hinne on kirjas, ametlikult ei ole teil enam õigust õpetada.",
+     "laugh": 2
+    }
+   },
+   "et4": {
+    "twist": "Koer toob kondi otse presidendile.",
+    "verdict": {
+     "saved": false,
+     "text": "Teie väljapääs jäi õhku nagu vana kont kaevu kohal! Kleepsuga luu sai kohe selgeks ja president ei jõudnud veel kohale, aga koer on juba naabri aias ja kaevab. Murisaurus kõlas nii hästi, et see peaks olema teie koerast ainus õige nimi.",
+     "laugh": 2
+    }
+   },
+   "et5": {
+    "twist": "Koer jookseb muusika peale metsa.",
+    "verdict": {
+     "saved": false,
+     "text": "Kolm ühesugust koera lipsudega altari ees ja keegi ei tea, kumb sõrmused neelas. Pruut ootab, muusika mängib ja koerad hakkavad juba kaela kiskuma. Teie jalutate homme, pulmad aga toimuvad täna.",
+     "laugh": 2
+    }
+   },
+   "et6": {
+    "twist": "Naine istub ise päästekopteris.",
+    "verdict": {
+     "saved": true,
+     "text": "Naine vastas läti keeles, et ilus ta küll on, aga teisikut tunneb. Kopter maandus ja teie kalamees sai teki. Kodus ootab pikk jutt, kuid see jääb ilusa naise kõrval kergeks.",
+     "laugh": 2
+    }
+   },
+   "et7": {
+    "twist": "Kuju oli tehtud kõhulahtistavast šokolaadist.",
+    "verdict": {
+     "saved": false,
+     "text": "Teie kunstnik valmistas kuju kõhulahtistavast šokolaadist ja nüüd ootab žürii vaatust, mis algab kümne minuti pärast. Teie lapsed on esimene vaatus, aga teine vaatus käib WC-s. Väljapääs oli leidlik, kuid vimka sööb teie plaani ära.",
+     "laugh": 2
+    }
+   },
+   "et8": {
+    "twist": "Vanaisa ärkab ja müüb diivani kolmandale.",
+    "verdict": {
+     "saved": false,
+     "text": "Raha tagasi ei ole plaan, see on lihtsalt kukkumine kassasse. Teie müüte vanaisa ju oksjonil, aga vanaisa ei ole diivan, ta ei ole ka see, kes otsustab, kellega ta kaasa läheb. Ja kui diivanit keegi ei taha, siis vanaisa on ainus, mis veel müügil on.",
+     "laugh": 2
+    }
+   },
+   "et9": {
+    "twist": "Kassapidaja tahtis just seda viimast torti.",
+    "verdict": {
+     "saved": true,
+     "text": "Habemevaht ninal on hea selgitus, aga tordi on keegi ikka ära söönud ja karp jäi tühjaks. Müüja vaatab karpi ja küsib, kus on rahakott. Teie saate uue tordi, aga ninalt pesete vahu ära.",
+     "laugh": 2
+    }
+   },
+   "et10": {
+    "twist": "Soome president on juba lennujaamas.",
+    "verdict": {
+     "saved": false,
+     "text": "Soome president on juba lennujaamas ja küsib, kas saun on ikka kuum. Teie vastate, et saun on Soomes. Tema ostab piletid Tallinna ja tuleb kohale, sest saun on tema jaoks ainus põhjus, miks ta üldse helistas.",
+     "laugh": 2
+    }
+   },
+   "en1": {
+    "twist": "Now the co-pilot has hiccups too.",
+    "verdict": {
+     "saved": false,
+     "text": "A second hiccuping pilot and you hide behind the first! Courage, friend, means facing the co-pilot too. Shout BOO at him as well, then ask him to pass you that water jug.",
+     "laugh": 2
+    }
+   },
+   "en2": {
+    "twist": "The groom's gran says she knows you.",
+    "verdict": {
+     "saved": true,
+     "text": "Three helpings and no invitation, and now you're leading a conga at a wedding you crashed. Still, the groom's gran knows you, so she'll have seen your manners, and a woman who can lead a conga at her age has earned her place. Wash your hands before you dance with the bride.",
+     "laugh": 2
+    }
+   },
+   "en3": {
+    "twist": "The fishmonger is one of the judges.",
+    "verdict": {
+     "saved": true,
+     "text": "A fish with a plane ticket! You sold it a ticket, so it must have a ticket. Did the fish pay for the plane with its own money? A fish with money is a very rich fish. I think the judge should pick a fish that goes on holiday.",
+     "laugh": 2
+    }
+   },
+   "en4": {
+    "twist": "One classmate works for the land register.",
+    "verdict": {
+     "saved": false,
+     "text": "The land register has a map, and the map has no roundabout on it, only an island you described as very large. Your classmates have their suitcases out, and you have told them the island is a roundabout. Your answer was two letters long, so you are on the quay with them until the next bus.",
+     "laugh": 2
+    }
+   },
+   "en5": {
+    "twist": "The hamster has just had six babies.",
+    "verdict": {
+     "saved": true,
+     "text": "Two hamsters on one sofa, and only one of them is meant to have had a haircut. Fine, the old one can be the before picture, but you keep both of them away from the biscuit tin. School's out in ten minutes, so wash your hands and sit up straight.",
+     "laugh": 2
+    }
+   },
+   "en6": {
+    "twist": "His wife was listening too.",
+    "verdict": {
+     "saved": true,
+     "text": "A premiere with a live audience and a sausage on the side, which is more than most radio plays get. You turned a rude call into a show and then billed the neighbour for a role. Make sure the sausage is cooked through before you take a bite.",
+     "laugh": 3
+    }
+   },
+   "en7": {
+    "twist": "Somebody has the rescue on video.",
+    "verdict": {
+     "saved": true,
+     "text": "Sound on, you say, and the whole town hears you holler for the buffet. The mayor gets a very loud hero. My parrot swears that shouting was the bravest thing on the pier, and he's never once been brave himself.",
+     "laugh": 2
+    }
+   },
+   "en8": {
+    "twist": "The old lady is in the play.",
+    "verdict": {
+     "saved": false,
+     "text": "You took a stranger to the theatre and then you clap. Clapping is not a plan. The lady is in the play and she will want to know why her driver is clapping. You are still in the wrong car.",
+     "laugh": 2
+    }
+   },
+   "en9": {
+    "twist": "The orchestra copies every move you make.",
+    "verdict": {
+     "saved": true,
+     "text": "A hundred grown musicians standing with their eyes shut, and the king too polite to peek. Nobody's ever sat through a silence that long, so bless the lot of you. Mind you, somebody find those poor fiddlers a biscuit before they faint.",
+     "laugh": 2
+    }
+   },
+   "en10": {
+    "twist": "Grandpa says it's his sofa.",
+    "verdict": {
+     "saved": false,
+     "text": "That line asks me to hand you the win, and I don't take orders from the way out. Your plan had Grandpa as a sofa with a discount, and then the twist has him naming his own price. You haven't answered that. Two buyers, one snoring sofa, and a form to fill in for the man. Please file a new claim.",
+     "laugh": 2
+    }
+   }
+  }
+ },
+ "scores": {
+  "et, Opus rater": {
+   "et1": {
+    "Sonnet 5.6 low": [
+     5,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     3
+    ]
+   },
+   "et2": {
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     2
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ]
+   },
+   "et3": {
+    "Sonnet 5.6 medium": [
+     3,
+     5
+    ],
+    "Opus 5.6 low": [
+     5,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     5,
+     5
+    ]
+   },
+   "et4": {
+    "Sonnet 5.6 low": [
+     5,
+     4
+    ],
+    "Opus 5.6 low": [
+     3,
+     2
+    ],
+    "Sonnet 5.6 medium": [
+     5,
+     5
+    ]
+   },
+   "et5": {
+    "Sonnet 5.6 medium": [
+     4,
+     5
+    ],
+    "Sonnet 5.6 low": [
+     3,
+     3
+    ],
+    "Opus 5.6 low": [
+     3,
+     4
+    ]
+   },
+   "et6": {
+    "Sonnet 5.6 medium": [
+     5,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     2
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     5
+    ]
+   },
+   "et7": {
+    "Opus 5.6 low": [
+     5,
+     5
+    ],
+    "Sonnet 5.6 low": [
+     5,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     5,
+     4
+    ]
+   },
+   "et8": {
+    "Opus 5.6 low": [
+     5,
+     5
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     3
+    ],
+    "Sonnet 5.6 medium": [
+     3,
+     4
+    ]
+   },
+   "et9": {
+    "Opus 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     5,
+     5
+    ],
+    "Sonnet 5.6 low": [
+     2,
+     2
+    ]
+   },
+   "et10": {
+    "Opus 5.6 low": [
+     5,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     5,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     5
+    ]
+   }
+  },
+  "et, Sonnet rater": {
+   "et1": {
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     3
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ]
+   },
+   "et2": {
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     3,
+     2
+    ]
+   },
+   "et3": {
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     3,
+     3
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ]
+   },
+   "et4": {
+    "Sonnet 5.6 low": [
+     4,
+     3
+    ],
+    "Opus 5.6 low": [
+     3,
+     2
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ]
+   },
+   "et5": {
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     3,
+     3
+    ],
+    "Opus 5.6 low": [
+     3,
+     3
+    ]
+   },
+   "et6": {
+    "Opus 5.6 low": [
+     3,
+     3
+    ],
+    "Sonnet 5.6 low": [
+     5,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     3
+    ]
+   },
+   "et7": {
+    "Opus 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ]
+   },
+   "et8": {
+    "Opus 5.6 low": [
+     5,
+     3
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ]
+   },
+   "et9": {
+    "Opus 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     3,
+     3
+    ],
+    "Sonnet 5.6 medium": [
+     5,
+     4
+    ]
+   },
+   "et10": {
+    "Opus 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     3,
+     3
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     3
+    ]
+   }
+  },
+  "en, Sonnet rater": {
+   "en1": {
+    "Opus 5.6 low": [
+     3,
+     3
+    ],
+    "Sonnet 5.6 low": [
+     3,
+     3
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ]
+   },
+   "en2": {
+    "Opus 5.6 low": [
+     4,
+     3
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     3
+    ]
+   },
+   "en3": {
+    "Sonnet 5.6 low": [
+     2,
+     3
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     3,
+     3
+    ]
+   },
+   "en4": {
+    "Sonnet 5.6 medium": [
+     3,
+     3
+    ],
+    "Opus 5.6 low": [
+     4,
+     3
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ]
+   },
+   "en5": {
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     3,
+     2
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ]
+   },
+   "en6": {
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     3
+    ],
+    "Sonnet 5.6 low": [
+     5,
+     4
+    ]
+   },
+   "en7": {
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     3
+    ],
+    "Opus 5.6 low": [
+     4,
+     5
+    ]
+   },
+   "en8": {
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 low": [
+     5,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     5
+    ]
+   },
+   "en9": {
+    "Sonnet 5.6 medium": [
+     5,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     3
+    ],
+    "Sonnet 5.6 low": [
+     4,
+     3
+    ]
+   },
+   "en10": {
+    "Sonnet 5.6 low": [
+     4,
+     4
+    ],
+    "Sonnet 5.6 medium": [
+     4,
+     4
+    ],
+    "Opus 5.6 low": [
+     4,
+     3
+    ]
+   }
+  }
+ }
+}

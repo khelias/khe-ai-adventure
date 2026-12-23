@@ -35,8 +35,34 @@ first, then humour, from 1 to 5: two for Estonian, one for English.
 After this run the prompts got rules for orders hidden in a twist, for a round without twists and
 for one without a plan. No round here tries those yet.
 
-## Not measured yet
+## One round at a time, 2026-12-23
 
-These need an API key: how long an answer takes, what a game costs, and whether the answers hold
-their shape with structured output. Gemini was not compared. Here each model wrote all ten rounds
-of a language in one session and could avoid repeating itself; the live judge sees one round.
+The same rounds through the API as the live game asks: one call a round, structured output, the
+code in `proxy/game/claude.ts`. `proxy/eval/run.ts` runs them; the answers and scores are in
+`proxy/eval/isolated-2026-12-23.json`. Three raters again, two for Estonian (one on Opus, one on
+Sonnet) and one for English. The table has language / humour.
+
+| Model and effort | Estonian | English | Verdict, median and slowest | Saved, et and en |
+|---|---|---|---|---|
+| Sonnet 5.6, medium | 4.3 / 4.3 and 4.1 / 3.8 | 4.0 / 3.8 | 3.5 s, 6.3 s | 7 and 7 |
+| Sonnet 5.6, low | 4.1 / 3.9 and 3.8 / 3.6 | 3.9 / 3.6 | 3.1 s, 4.5 s | 7 and 7 |
+| Opus 5.6, low | 4.2 / 3.6 and 3.6 / 3.1 | 3.7 / 3.3 | 2.3 s, 6.2 s | 7 and 7 |
+| Haiku 5.5, low | not rated | not rated | 3.1 s, 8.8 s | 3 and 6 |
+
+- No call failed and every answer held its shape.
+- Sonnet at medium effort came first with all three raters, the one on Opus too, so it judges.
+  Opus thought least at low effort; it was not tried higher, where it would cost more.
+- A verdict costs about 0.9 cents and picking a twist 0.3. A whole game with six phones and a TV
+  on 2026-12-23 cost 7 cents.
+- Seven of ten saved is the same with every setting of both models. The rounds' ways out are
+  mostly good ones, so this is left until real games show it to be too kind.
+
+## Screening
+
+Haiku 5.5 reads every name and text before another screen shows it (`screenPrompt`), in 0.9 s
+at the median. On 222 checks (30 made-up texts and every text of the rounds, each for a table
+with children and one without) it was wrong twice: it refused the nickname Dick at a table with
+children, and let a gory line through among adults.
+
+It reads the judge's own words too. Of 120 verdicts from the comparison it stopped three, each
+about a president waiting in a sauna or a grandfather for sale.

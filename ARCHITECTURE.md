@@ -44,7 +44,16 @@ when it runs out is sent, and the phase waits while a text sent in time is being
 
 `judge.ts` says what a judge does: whether a text may be shown, which twist it picks and how it
 decides. The rooms know nothing more, so the tests play with a made-up one. The written judge
-needs no AI and speaks when the other fails or takes over 30 s. It is the only one so far.
+needs no AI and speaks when the other fails or takes over 30 s, and always on a development
+server without `ANTHROPIC_API_KEY`. It lets every text through, so in production the server does
+not start without the key.
+
+`claude.ts` is the AI ([ADR 0008](docs/decisions/0008-the-judge-is-claude-sonnet.md)). It is told
+the predicament, the plan, the twist and the way out, never a player's name. A single twist is
+taken without asking, and a round where nobody wrote anything is judged without it. A twist it
+makes up itself and every verdict are screened like a player's text, since players may talk it
+into saying what they could not write. An answer that is cut short, refused or not in its
+shape counts as no answer.
 
 ## The picture
 
@@ -64,10 +73,17 @@ and where everything stands (`src/table/layers.json`); `src/table/Table.tsx` put
   IPv6 /64 counting as one, holds at most 10 rooms and 80 streams at once, and opens 40 rooms
   and tries 60 wrong codes an hour (`addresses.ts`). Past the room limits a new game takes
   the place of an empty room, or of a game no phone has looked at for half an hour.
+- A name or a text is shown to the others only after a small model has read it and let it
+  through. No answer means no, except on one shared phone, where no other screen gets the text and
+  the game would stand still. When the children's switch is turned on, the names are read again.
+- The AI has a price limit a day (`spending.ts`, `JUDGE_DOLLARS_PER_DAY`, 3 by default), and the
+  games opened from one address a third of it. Past it no game starts, and those under way get
+  the written judge. One address sends at most 600 texts an hour.
+- The log has what was asked, how long it took and what it cost, never what a player wrote.
 
 What does not hold: the origin can be forged by a script, the limits are counters in memory, and
 somebody with many addresses can still guess a code in hours.
-Texts are not screened yet: whoever has a room's code reads what the others in it write.
+The screening is a small model's judgement, so a nasty text can now and then get through.
 
 ## Deployment
 
