@@ -8,15 +8,15 @@ interface AppSiteHeaderProps {
   onLanguageChange: (next: Language) => void
 }
 
-// The KHE site header: the mark to the khe.ee front page, the rooms menu with
-// Games current and the game's name after the slash (estate ADR-035 point 6). Opened
-// directly or installed, only the game's name and the language show (estate ADR-035 point 11).
+// The KHE site header: the mark to the khe.ee front page, the rooms menu, the game's icon and
+// its name (estate ADR-035 point 6). Opened directly or installed, only the icon, the name and
+// the language show (estate ADR-035 point 11).
 export function AppSiteHeader({ language, onLanguageChange }: AppSiteHeaderProps) {
   const strings = STRINGS[language]
   return (
     <SiteHeader
       brand={{ href: roomHref('home', language), label: strings.homeAria }}
-      rooms={{ current: 'games', locale: language }}
+      rooms={{ current: 'adventure', locale: language }}
       context={{ title: strings.appTitle }}
       product={{ root: '/adventure/' }}
       locales={[

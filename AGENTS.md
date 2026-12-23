@@ -53,10 +53,10 @@ product docs; infrastructure is in `khe-homelab`.
   `src/index.css` sets its `--khe-footer-*` values.
 - The look follows the KHE family layer
   ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)):
-  AI Seiklus is a game inside the Games room, its header is the family chrome
-  with the rooms menu (Mängud current, the game's name after the slash, the
-  red block mark to the khe.ee front page), opened directly or installed it
-  shows the product view, the game's name and the language only, with a KHE.ee link in
+  AI Seiklus has the family header: the red block mark to the khe.ee front
+  page, the menu with AI Seiklus current, the game's icon and its name, which is
+  no link. Opened directly or installed it
+  shows the product view, the game's icon, name and language only, with a KHE.ee link in
   the footer (ADR-035 point 11),
   and everything below the header is the game's own look (estate ADR-035 point 13). It is a lit
   table: pictures drawn with Blender (`art/README.md`), and in `src/index.css` flat colours, no
