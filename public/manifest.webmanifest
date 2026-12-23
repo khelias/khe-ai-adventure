@@ -2,7 +2,7 @@
   "id": "/adventure/",
   "name": "AI Seiklus",
   "short_name": "AI Seiklus",
-  "description": "Seiklusmäng 3-6 täiskasvanule ühes telefonis: lugu kirjutab tehisintellekt.",
+  "description": "Seltskonnamäng kolmele kuni kuuele: teie mõtlete välja plaani, vari seinal otsustab, kas see päästab.",
   "lang": "et",
   "dir": "ltr",
   "start_url": "/adventure/",

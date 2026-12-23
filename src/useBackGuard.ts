@@ -1,5 +1,11 @@
 import { useEffect, useEffectEvent } from 'react'
 
+// Marks the guard's history entry. There is one at most, also after a reload.
+const GUARD = 'guard'
+// The entry goes a moment after its guard, so a guard that follows at once takes it over: the
+// browser may run a back() and the pushState() after it in either order.
+let removal: ReturnType<typeof setTimeout> | undefined
+
 // Open sheets, newest last: the back gesture closes the newest before it means anything else.
 const openSheets: (() => void)[] = []
 
@@ -25,9 +31,10 @@ export function useBackGuard(active: boolean, onBack: () => void): void {
   useEffect(() => {
     if (!active) return undefined
     window.history.scrollRestoration = 'manual'
-    window.history.pushState(null, '')
+    clearTimeout(removal)
+    if (window.history.state !== GUARD) window.history.pushState(GUARD, '')
     const onPopState = () => {
-      window.history.pushState(null, '')
+      window.history.pushState(GUARD, '')
       const closeSheet = openSheets.at(-1)
       if (closeSheet) closeSheet()
       else handleBack()
@@ -35,7 +42,7 @@ export function useBackGuard(active: boolean, onBack: () => void): void {
     window.addEventListener('popstate', onPopState)
     return () => {
       window.removeEventListener('popstate', onPopState)
-      window.history.back()
+      removal = setTimeout(() => window.history.back())
     }
   }, [active])
 }

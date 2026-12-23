@@ -1,7 +1,7 @@
 import { SiteHeader } from '@khelias/ui/react'
 import { roomHref } from '@khelias/ui/rooms'
-import type { Language } from '../game/types'
-import { translations } from '../i18n/translations'
+import type { Language } from '../../proxy/game/types'
+import { STRINGS } from '../strings'
 
 interface AppSiteHeaderProps {
   language: Language
@@ -9,23 +9,22 @@ interface AppSiteHeaderProps {
 }
 
 // The KHE site header: the mark to the khe.ee front page, the rooms menu, the game's icon and
-// its name (estate ADR-035 point 6). The name is no link: a tap on it would load the page again
-// in the middle of a game. Opened directly or installed, only the icon, the name and the
-// language show (estate ADR-035 point 11).
+// its name (estate ADR-035 point 6). Opened directly or installed, only the icon, the name and
+// the language show (estate ADR-035 point 11).
 export function AppSiteHeader({ language, onLanguageChange }: AppSiteHeaderProps) {
-  const strings = translations[language]
+  const strings = STRINGS[language]
   return (
     <SiteHeader
-      brand={{ href: roomHref('home', language), label: strings.kheHomeAria }}
+      brand={{ href: roomHref('home', language), label: strings.homeAria }}
       rooms={{ current: 'adventure', locale: language }}
-      context={{ title: strings.appHeaderTitle }}
+      context={{ title: strings.appTitle }}
       product={{ root: '/adventure/' }}
       locales={[
-        { code: 'et', label: 'ET', attrs: { title: strings.languageEstonian } },
-        { code: 'en', label: 'EN', attrs: { title: strings.languageEnglish } },
+        { code: 'et', label: 'ET', attrs: { title: 'Eesti keel' } },
+        { code: 'en', label: 'EN', attrs: { title: 'English' } },
       ]}
       activeLocale={language}
-      languageLabel={strings.languageToggleLabel}
+      languageLabel={strings.languageLabel}
       onLocaleChange={onLanguageChange}
     />
   )

@@ -25,6 +25,6 @@ describe('AppSiteHeader', () => {
   })
 
   it('leads the mark to the khe.ee front page in the chosen language', () => {
-    assert.match(render('en'), /<a class="site-header__brand[^"]*" href="https:\/\/khe\.ee\/\?lang=en" aria-label="KHE\.ee home"/)
+    assert.match(render('en'), /<a class="site-header__brand[^"]*" href="https:\/\/khe\.ee\/\?lang=en" aria-label="KHE\.ee home page"/)
   })
 })

@@ -1,7 +1,19 @@
 {
   "extends": "./tsconfig.app.json",
   "compilerOptions": {
-    "types": ["node", "vite/client"]
+    "types": [
+      "node",
+      "vite/client"
+    ]
   },
-  "include": ["src", "scripts", "tests", "build", "vite.config.ts", "playwright.config.ts", "playwright.offline.config.ts"]
+  "include": [
+    "src",
+    "scripts",
+    "tests",
+    "build",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "playwright.offline.config.ts",
+    "proxy/game"
+  ]
 }

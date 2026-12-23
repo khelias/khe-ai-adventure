@@ -1,6 +1,6 @@
 # ADR-0006: Client-Supplied System Prompt Is An Accepted, Bounded Risk
 
-- **Status:** Accepted (2026-11-27)
+- **Status:** Superseded by [ADR-0007](0007-the-server-holds-the-room.md) (2026-12-23)
 
 ## Context
 

@@ -1,32 +1,30 @@
 {
   "name": "khe-ai-adventure",
   "private": true,
-  "version": "2.0.0-dev",
+  "version": "3.0.0-dev",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "rooms": "PORT=${ROOMS_PORT:-3107} node --watch proxy/game/server.ts",
     "build": "tsc -b && vite build",
-    "lint": "eslint . && khe-design-lint",
+    "proxy:install": "test proxy/node_modules/.package-lock.json -nt proxy/package-lock.json -a proxy/node_modules/.package-lock.json -nt proxy/package.json || npm ci --prefix proxy --no-audit --no-fund --silent",
+    "prelint": "npm run proxy:install",
+    "lint": "tsc -p tsconfig.proxy.json && eslint . && khe-design-lint",
     "preview": "vite preview",
-    "pretest:unit": "test proxy/node_modules/.package-lock.json -nt proxy/package-lock.json -a proxy/node_modules/.package-lock.json -nt proxy/package.json || npm ci --prefix proxy --no-audit --no-fund --silent",
+    "pretest:unit": "npm run proxy:install",
     "test:unit": "TSX_TSCONFIG_PATH=tsconfig.app.json node --import tsx --test tests/unit/*.test.ts",
-    "playtest": "tsx scripts/playtest.ts",
-    "eval": "tsx scripts/eval/check.ts",
-    "eval:gate": "tsx scripts/eval/check.ts --threshold=0.95 --threshold=choice_has_cost=0.75",
     "ui:smoke": "playwright test tests/ui-smoke.spec.ts && playwright test --config playwright.offline.config.ts",
-    "proxy:smoke": "tsx scripts/proxy-smoke.ts",
-    "schema:hashes": "tsx scripts/schema-hashes.ts"
+    "prerooms": "npm run proxy:install"
   },
   "dependencies": {
     "@khelias/ui": "0.16.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "zustand": "^5.0.12"
+    "uqr": "0.1.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
     "@playwright/test": "^1.59.1",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -36,7 +34,6 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "tailwindcss": "^4.3.5",
     "tsx": "^4.21.0",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
     "typescript-eslint": "^8.58.0",

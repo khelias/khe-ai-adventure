@@ -1,6 +1,6 @@
 # ADR-0004: Special Abilities As Separate Action
 
-- **Status:** Accepted (2026-04-25)
+- **Status:** Superseded by [ADR-0007](0007-the-server-holds-the-room.md) (2026-12-23)
 
 ## Context
 

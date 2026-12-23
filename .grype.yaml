@@ -8,5 +8,5 @@ only-fixed: true
 #   - vulnerability: CVE-2026-12345
 #     package:
 #       name: example
-#     reason: "until 2026-11-01: no fixed release upstream yet, not reachable from server.js"
+#     reason: "until 2026-11-01: no fixed release upstream yet, not reachable from the server"
 ignore: []

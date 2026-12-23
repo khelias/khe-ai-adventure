@@ -1,6 +1,6 @@
 # ADR-0001: AI Provider Strategy
 
-- **Status:** Accepted (2026-04-25)
+- **Status:** Superseded by [ADR-0008](0008-the-judge-is-claude-sonnet.md) (2026-12-23)
 
 ## Context
 
