@@ -1,4 +1,3 @@
-Fraunces: Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 Familjen Grotesk: Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

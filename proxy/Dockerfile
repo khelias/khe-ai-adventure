@@ -16,7 +16,8 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 COPY --from=deps /app/node_modules ./node_modules
-COPY package.json server.js generation.js limits.js gemini-response.js et-style-guide.js ./
+COPY package.json limits.js ./
+COPY game ./game
 
 # Base digests lag Alpine's security fixes, and the scan gate fails on them.
 # CI passes a new APK_REFRESH on every run, so the buildx cache never serves an
@@ -30,4 +31,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD wget --spider -q http://127.0.0.1:3000/healthz || exit 1
 
-CMD ["node", "server.js"]
+CMD ["node", "game/server.ts"]

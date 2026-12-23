@@ -1,0 +1,271 @@
+import assert from 'node:assert/strict'
+import { connect, type AddressInfo } from 'node:net'
+import { after, before, test } from 'node:test'
+import type { Judge } from '../../proxy/game/judge.ts'
+import { createServer } from '../../proxy/game/server.ts'
+import type { Action, Phase, RoomView } from '../../proxy/game/types.ts'
+
+const ORIGIN = 'http://localhost:5173'
+const lines: string[] = []
+let fail = false
+let hang = false
+let screening: Promise<void> | null = null
+let screened = 0
+// Moved forward by a test; the rooms' own clock still beats every half a second.
+let ahead = 0
+const judge: Judge = {
+  async allows(text) {
+    screened++
+    await screening
+    return !text.includes('PAHA')
+  },
+  twist: (game) => fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ by: [...game.round!.twists][0]![0], text: 'valitud' }),
+  verdict: () => hang ? new Promise(() => {}) : fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ saved: true, text: 'pääsesid', laugh: 2 }),
+}
+const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 9, judging: 50, dice: { random: Math.random, now: () => Date.now() + ahead } })
+let base = ''
+let close: () => void
+before(async () => {
+  await new Promise<void>((done) => {
+    const server = app.listen(0, '127.0.0.1', () => {
+      base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+      done()
+    })
+    close = () => { rooms.stop(); server.closeAllConnections(); server.close() }
+  })
+})
+after(() => close())
+
+let asks = 0
+const ask = () => (++asks).toString(16).padStart(32, '0')
+
+const post = (path: string, body: unknown, key?: string, origin = ORIGIN) =>
+  fetch(base + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: origin, ...(key ? { Authorization: `Bearer ${key}` } : {}) },
+    body: JSON.stringify(body),
+  })
+
+class Phone {
+  view!: RoomView
+  code: string
+  key: string
+  #stop = new AbortController()
+  constructor(seat: { code: string; key: string }) { this.code = seat.code; this.key = seat.key }
+  static async first() { return new Phone((await (await post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: ask() })).json()) as Phone).open() }
+  static async join(code: string) { return new Phone((await (await post(`/rooms/${code}/join`, { ask: ask() })).json()) as Phone).open() }
+  async open() {
+    const res = await fetch(`${base}/rooms/${this.code}/stream`, { headers: { Origin: ORIGIN, Authorization: `Bearer ${this.key}` }, signal: this.#stop.signal })
+    assert.equal(res.status, 200)
+    assert.equal(res.headers.get('x-accel-buffering'), 'no')
+    void this.#read(res.body!.pipeThrough(new TextDecoderStream()).getReader()).catch(() => {})
+    await this.until(() => Boolean(this.view))
+    return this
+  }
+  async #read(reader: ReadableStreamDefaultReader<string>) {
+    for (let rest = ''; ;) {
+      const { done, value } = await reader.read()
+      if (done) return
+      const parts = (rest + value).split('\n\n')
+      rest = parts.pop()!
+      for (const part of parts) if (part.startsWith('data: ')) this.view = JSON.parse(part.slice(6)) as RoomView
+    }
+  }
+  async until(ok: () => boolean) {
+    for (let i = 0; i < 400; i++) {
+      if (ok()) return
+      await new Promise((done) => setTimeout(done, 5))
+    }
+    assert.fail(`never came: ${ok.toString()} in ${JSON.stringify(this.view)}`)
+  }
+  async act(action: Action) {
+    const res = await post(`/rooms/${this.code}/act`, action, this.key)
+    return res.status === 204 ? null : ((await res.json()) as { error: string }).error
+  }
+  leave() { this.#stop.abort() }
+}
+
+// Whoever may move the table on does.
+async function goOn(phones: Phone[], round: number, phase: Phase) {
+  const may = () => phones.find((p) => p.view.phase === phase && p.view.round!.number === round && p.view.mayGoOn)
+  await phones[0]!.until(() => Boolean(may()))
+  assert.equal(await may()!.act({ type: 'next', round, phase }), null)
+}
+
+async function threeAtTheTable() {
+  const a = await Phone.first()
+  const b = await Phone.join(a.code.toLowerCase()), c = await Phone.join(a.code)
+  for (const [phone, name] of [[a, 'Mart'], [b, 'Liis'], [c, 'Jaan']] as const) assert.equal(await phone.act({ type: 'join', name }), null)
+  return [a, b, c]
+}
+
+void test('three phones and a TV play a round', async () => {
+  const phones = await threeAtTheTable()
+  const tv = await Phone.join(phones[0]!.code)
+  await tv.until(() => tv.view.players.length === 3)
+  assert.equal(await phones[0]!.act({ type: 'start' }), null)
+  await tv.until(() => tv.view.phase === 'trouble')
+  await goOn(phones, 1, 'trouble')
+  for (const p of phones) {
+    await p.until(() => p.view.phase === 'write')
+    assert.equal(await p.act({ type: 'write', player: p.view.mine[0]!.id, round: 1, phase: 'write', text: 'tekst' }), null)
+  }
+  await tv.until(() => tv.view.phase === 'answer')
+  assert.equal(tv.view.round!.twist!.text, 'valitud')
+  for (const p of phones) {
+    const player = p.view.mine[0]!.id
+    const mine = player === tv.view.round!.rescuer
+    assert.equal(await p.act(mine ? { type: 'write', player, round: 1, phase: 'answer', text: 'tee' } : { type: 'bet', player, round: 1, saved: true }), null)
+  }
+  await tv.until(() => tv.view.phase === 'reveal')
+  assert.equal(Object.keys(tv.view.round!.bets!).length, 2)
+  await goOn(phones, 1, 'reveal')
+  await tv.until(() => tv.view.phase === 'verdict')
+  assert.equal(tv.view.round!.verdict!.text, 'pääsesid')
+  // A text that would do nothing anyway is not screened.
+  const before = screened
+  assert.equal(await phones[0]!.act({ type: 'write', player: 'p1', round: 1, phase: 'verdict', text: 'PAHA' }), 'late')
+  assert.equal(screened, before)
+
+  fail = true
+  await goOn(phones, 1, 'verdict')
+  await goOn(phones, 2, 'trouble')
+  await phones[0]!.until(() => phones[0]!.view.phase === 'write')
+  // A text the screening refuses reaches nobody.
+  assert.equal(await phones[0]!.act({ type: 'write', player: 'p1', round: 2, phase: 'write', text: 'PAHA' }), 'blocked')
+  for (const p of phones) await p.act({ type: 'write', player: p.view.mine[0]!.id, round: 2, phase: 'write', text: 'SALAJANE' })
+  await tv.until(() => tv.view.phase === 'answer')
+  assert.equal(lines.length, 1)
+  assert.match(lines[0]!, /^judge failed twist room=/)
+  assert.doesNotMatch(lines.join(), /SALAJANE/)
+  fail = false
+  for (const p of [...phones, tv]) p.leave()
+})
+
+void test('the same phone comes back to its place', async () => {
+  const phones = await threeAtTheTable()
+  const back = await new Phone(phones[1]!).open()
+  assert.deepEqual(back.view.mine.map((m) => m.id), ['p2'])
+  assert.equal(back.view.players.length, 3)
+  for (const p of [...phones, back]) p.leave()
+})
+
+void test('a wrong code, key, origin, action or size', async () => {
+  const phone = await Phone.first()
+  assert.equal((await post('/rooms/ZZZZ/join', { ask: ask() })).status, 404)
+  assert.equal((await post(`/rooms/${phone.code}/join`, {})).status, 400)
+  const other = `${phone.key.split('.')[0]}.${'0'.repeat(48)}`
+  assert.equal((await post(`/rooms/${phone.code}/act`, { type: 'start' }, other)).status, 404)
+  assert.equal((await fetch(`${base}/rooms/${phone.code}/stream`, { headers: { Origin: ORIGIN } })).status, 404)
+  assert.equal((await post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: ask() }, undefined, 'https://example.com')).status, 403)
+  assert.equal((await post('/rooms', { mode: 'phones', language: 'xx', kids: true, ask: ask() })).status, 400)
+  for (const bad of [null, {}, { type: 'toString' }, { type: 'join' }, { type: 'bet', player: 'p1', round: '1', saved: true }]) {
+    assert.equal((await post(`/rooms/${phone.code}/act`, bad, phone.key)).status, 400, JSON.stringify(bad))
+  }
+  assert.equal((await post(`/rooms/${phone.code}/act`, { type: 'join', name: 'x'.repeat(5000) }, phone.key)).status, 413)
+  phone.leave()
+})
+
+const toWrite = async () => {
+  const phones = await threeAtTheTable()
+  await phones[0]!.act({ type: 'start' })
+  await goOn(phones, 1, 'trouble')
+  for (const p of phones) await p.until(() => p.view.phase === 'write')
+  return phones
+}
+const beat = () => new Promise((done) => setTimeout(done, 700))
+
+void test('a text sent in time counts even when its screening is slow', async () => {
+  const phones = await toWrite()
+  const rescuer = phones.find((p) => p.view.mine[0]!.id === p.view.round!.rescuer)!
+  let done = () => {}
+  screening = new Promise((resolve) => { done = resolve })
+  const sent = rescuer.act({ type: 'write', player: rescuer.view.mine[0]!.id, round: 1, phase: 'write', text: 'viimasel hetkel' })
+  await beat()
+  ahead += 120_000
+  await beat()
+  assert.equal(rescuer.view.phase, 'write', 'the phase waits for the screening')
+  done()
+  screening = null
+  assert.equal(await sent, null)
+  // Nobody wrote a twist, which this judge cannot take; the written one makes one up.
+  await rescuer.until(() => rescuer.view.phase === 'answer')
+  assert.equal(rescuer.view.round!.plan, 'viimasel hetkel')
+
+  // The verdict never comes; the written judge speaks instead.
+  hang = true
+  ahead += 120_000
+  await rescuer.until(() => rescuer.view.phase === 'reveal')
+  await rescuer.act({ type: 'next', round: 1, phase: 'reveal' })
+  await rescuer.until(() => rescuer.view.phase === 'verdict')
+  assert.match(lines.at(-1)!, /^judge failed verdict room=.*no answer in 50 ms$/)
+  hang = false
+  for (const p of phones) p.leave()
+})
+
+void test('two tabs on one seat both get the picture', async () => {
+  const phones = await threeAtTheTable()
+  const tab = await new Phone(phones[0]!).open()
+  await phones[1]!.act({ type: 'kids', on: false })
+  await tab.until(() => !tab.view.kids)
+  await phones[0]!.until(() => !phones[0]!.view.kids)
+  for (const p of [...phones, tab]) p.leave()
+})
+
+void test('a TV that waits longer than an unused room lives may lose its line for a moment', async () => {
+  const tv = await Phone.first()
+  ahead += 6 * 60_000
+  await beat()
+  tv.leave()
+  await beat()
+  const back = await new Phone(tv).open()
+  assert.equal(back.view.phase, 'lobby')
+  back.leave()
+})
+
+void test('who only watches is counted and can be sent away, and the host clears any place', async () => {
+  const phones = await threeAtTheTable()
+  const [host, second] = phones as [Phone, Phone]
+  const stranger = await Phone.join(host.code)
+  await host.until(() => host.view.watching === 1)
+  assert.equal(stranger.view.host, false)
+  assert.equal(await stranger.act({ type: 'clear' }), 'notYours')
+  assert.equal(await second.act({ type: 'clear' }), null)
+  await host.until(() => host.view.watching === 0)
+  assert.equal(await stranger.act({ type: 'join', name: 'Tiina' }), 'gone')
+  assert.equal(await second.act({ type: 'leave', player: 'p3' }), 'notYours')
+  assert.equal(await host.act({ type: 'leave', player: 'p3' }), null)
+  for (const p of phones) p.leave()
+})
+
+void test('a device that reads nothing is let go before it fills the memory', async () => {
+  const phone = await Phone.first()
+  await phone.act({ type: 'join', name: 'Mart' })
+  const deaf = connect(Number(new URL(base).port), '127.0.0.1')
+  deaf.pause()
+  deaf.write(`GET /rooms/${phone.code}/stream HTTP/1.1\r\nHost: x\r\nOrigin: ${ORIGIN}\r\nAuthorization: Bearer ${phone.key}\r\n\r\n`)
+  for (let i = 0; i < 40; i++) await Promise.all(Array.from({ length: 100 }, () => phone.act({ type: 'kids', on: i % 2 === 0 })))
+  const closed = new Promise((done) => deaf.on('close', () => done(true)).on('error', () => {}))
+  deaf.resume()
+  assert.equal(await Promise.race([closed, beat()]), true)
+  deaf.destroy()
+  phone.leave()
+})
+
+void test('asking again gives the same seat, and a room nobody uses goes', async () => {
+  const mine = ask()
+  const open = () => post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: mine }).then((r) => r.json() as Promise<{ code: string }>)
+  const first = await open()
+  assert.deepEqual(await open(), first)
+  const seat = ask()
+  const join = () => post(`/rooms/${first.code}/join`, { ask: seat }).then((r) => r.json())
+  assert.deepEqual(await join(), await join())
+
+  let last = 0
+  for (let i = 0; i < 10 && last !== 409; i++) last = (await post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: ask() })).status
+  assert.equal(last, 409, 'no more rooms than the server holds')
+  ahead += 6 * 60_000
+  await beat()
+  assert.equal((await post(`/rooms/${first.code}/join`, { ask: ask() })).status, 404)
+  assert.equal((await post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: ask() })).status, 201)
+})

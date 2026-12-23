@@ -1,5 +1,8 @@
 # AI Adventure model strategy
 
+This is how the model of the first game (April to December 2026) was chosen. The judge of
+Päästeplaan has other needs, short and funny rather than long, and its choice replaces this page.
+
 Last reviewed: 2026-10-02
 
 ## Product goal

@@ -1,13 +1,14 @@
-# Context of web/Dockerfile. proxy/ builds from its own context and ignore file.
+# Context of web/Dockerfile. proxy/ builds from its own context and ignore file; the page takes
+# only the types it shares with the server.
 .git
 .github
 .claude
 node_modules
 dist
-proxy
+proxy/**
+!proxy/game/types.ts
 test-results
 playwright-report
-playtest-transcripts
 tmp
 *.log
 .env*

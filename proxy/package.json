@@ -2,16 +2,19 @@
   "name": "adventure-proxy",
   "version": "2.0.0",
   "private": true,
-  "description": "Provider-agnostic AI proxy for khe-ai-adventure (Claude + Gemini adapters)",
-  "main": "server.js",
+  "description": "The rooms of khe-ai-adventure: rules, players and the judge",
+  "main": "game/server.ts",
   "scripts": {
-    "start": "node server.js"
+    "start": "node game/server.ts"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
   }
 }

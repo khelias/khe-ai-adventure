@@ -1,7 +1,6 @@
 /// <reference lib="webworker" />
 // The service worker (estate ADR-041): the shell starts without a network. It decides by URL
-// alone. config.js carries the signing secret and api/ is the game's backend, so both go to
-// the network as if there were no worker. A new worker waits for every window to close: it
+// alone. api/ is the game's backend and goes to the network as if there were no worker. A new worker waits for every window to close: it
 // never takes over or reloads a game in progress.
 // build/sw.ts compiles this file once per build with the constants below filled in.
 
@@ -94,7 +93,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return
   const path = url.pathname.slice(BASE.length)
-  if (path === 'config.js' || path.startsWith('api/')) return
+  if (path.startsWith('api/')) return
   if (request.mode === 'navigate') event.respondWith(navigate(request))
   else if (PRECACHE.has(path)) event.respondWith(shell(request, url.pathname))
 })

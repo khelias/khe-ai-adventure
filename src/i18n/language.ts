@@ -1,4 +1,4 @@
-import type { Language } from '../game/types'
+import type { Language } from '../../proxy/game/types'
 
 // Estonian first, in a tab and installed alike (khe-sites ADR-001 point 8).
 export const DEFAULT_LANGUAGE: Language = 'et'

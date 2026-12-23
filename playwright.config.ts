@@ -1,7 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:5173'
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:5183'
 const shouldStartServer = !process.env.PLAYWRIGHT_BASE_URL
+// Its own ports, so a dev server that is running is not in the way.
+const ROOMS_PORT = '3117'
 const browserChannel = process.env.PLAYWRIGHT_BROWSER_CHANNEL
 
 export default defineConfig({
@@ -11,13 +13,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   expect: {
     timeout: 7_500,
-    toHaveScreenshot: {
-      animations: 'disabled',
-      maxDiffPixelRatio: 0.02,
-      threshold: 0.18,
-    },
   },
-  snapshotPathTemplate: '{testDir}/__screenshots__/{platform}/{arg}{ext}',
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL,
@@ -26,12 +22,18 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: shouldStartServer
-    ? {
-        command: 'npm run dev -- --host 127.0.0.1 --port 5173 --strictPort',
-        reuseExistingServer: !process.env.CI,
-        timeout: 60_000,
-        url: baseURL,
-      }
+    ? [
+        {
+          command: 'node proxy/game/server.ts',
+          env: { PORT: ROOMS_PORT },
+          url: `http://127.0.0.1:${ROOMS_PORT}/healthz`,
+        },
+        {
+          command: 'npm run dev -- --host 127.0.0.1 --port 5183 --strictPort',
+          env: { ROOMS_PORT },
+          url: baseURL,
+        },
+      ]
     : undefined,
   projects: [
     {

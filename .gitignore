@@ -11,8 +11,6 @@ dist
 dist-ssr
 *.local
 
-# Playtest transcripts (large, mostly one-off; copy a specific one manually if worth preserving)
-playtest-transcripts
 
 # Playwright runtime artifacts
 test-results
