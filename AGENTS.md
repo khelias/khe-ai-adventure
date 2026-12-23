@@ -74,7 +74,8 @@ product docs; infrastructure is in `khe-homelab`.
 - The analytics consent banner is khe-sites', loaded unstamped from the
   games.khe.ee root (`/assets/analytics-consent.js` in `index.html`, kept
   out of the bundle by `vite-ignore`), proxied to games.khe.ee by the dev
-  server and stubbed in the browser tests
+  server and stubbed in the browser tests; `src/index.css` shows it on the
+  start screen only
   ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md)).
 
 ## Commands

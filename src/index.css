@@ -146,6 +146,12 @@ h1 { font-size: var(--big); line-height: 1.08; font-weight: 700; letter-spacing:
 
 @media (max-height: 740px) { .home__pawns { display: none; } }
 
+/* The consent question of khe-sites opens at the foot of the screen, where this game has its buttons.
+   Here it hangs under the header, scrolls away beneath it, and is asked on the start screen only. */
+body .khe-analytics-consent { position: absolute; z-index: 50; top: calc(env(safe-area-inset-top) + 76px); bottom: auto; }
+@media (min-width: 1024px) { body .khe-analytics-consent { top: calc(env(safe-area-inset-top) + 92px); } }
+body:not(:has(.words--home)) .khe-analytics-consent { display: none; }
+
 /* ── Lobby ── */
 .players { display: flex; flex-direction: column; gap: 4px; }
 .players li { display: flex; align-items: center; gap: 14px; height: 60px; font-size: 1.3rem; font-weight: 600; }

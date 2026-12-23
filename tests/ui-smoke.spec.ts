@@ -336,3 +336,35 @@ test('a wrong code and a lost room are told in words', async ({ browser }) => {
   await press(page, 'Algusesse')
   await expect(page.getByRole('button', { name: 'Igaühel oma telefon' })).toBeVisible()
 })
+
+test('the statistics question is asked on the start screen only and covers nothing there', async ({ browser }) => {
+  const page = await open(browser, { width: 375, height: 667 })
+  // As khe-sites' script puts it there, which `open` stubs.
+  await page.addStyleTag({ content: '.khe-analytics-consent { position: fixed; left: 50%; bottom: 1rem; z-index: 10000; width: 318px; height: 54px; transform: translateX(-50%); }' })
+  await page.evaluate(() => {
+    const question = document.createElement('section')
+    question.className = 'khe-analytics-consent'
+    question.textContent = 'Kas lubad statistikat?'
+    document.body.append(question)
+  })
+  const question = page.getByText('Kas lubad statistikat?')
+  await expect(question).toBeVisible()
+  for (const viewport of [TV, TABLET, { width: 375, height: 667 }]) {
+    await page.setViewportSize(viewport)
+    expect(await page.evaluate(() => {
+      const asked = document.querySelector('.khe-analytics-consent')!.getBoundingClientRect()
+      return [...document.querySelectorAll('.site-header, h1, p, button')]
+        .filter((el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.left < asked.right && b.right > asked.left && b.top < asked.bottom && b.bottom > asked.top })
+        .map((el) => el.textContent)
+    })).toEqual([])
+  }
+  // Scrolled, it goes under the header.
+  await page.evaluate(() => window.scrollTo(0, 60))
+  expect(await page.evaluate(() => document.elementFromPoint(window.innerWidth / 2, 40)?.closest('.site-header') !== null)).toBe(true)
+  await press(page, 'Mul on kood')
+  await expect(question).toBeHidden()
+  await press(page, 'Tagasi')
+  await press(page, 'Üks telefon käib ringi')
+  await expect(page.getByRole('heading', { name: 'Kes mängivad?' })).toBeVisible()
+  await expect(question).toBeHidden()
+})
