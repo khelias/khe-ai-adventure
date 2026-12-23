@@ -46,7 +46,7 @@ export function Table({ judge = null, place, pawns = [], lost = false, children 
         style={{ transform: foot, left: percent(spot.x), top: percent(spot.y), height: percent(spot.h), zIndex: Math.round(spot.y * 100) }}
       >
         <Pawn color={pawn.color} />
-        {pawn.label ? <span className="standing__label">{pawn.label}</span> : null}
+        {pawn.label !== undefined ? <span className="standing__label">{pawn.label}</span> : null}
       </span>
     )
   })

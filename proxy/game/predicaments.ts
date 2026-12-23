@@ -196,7 +196,7 @@ export const PREDICAMENTS: readonly Predicament[] = [
     scene: 'snowhill',
     kind: 'broken',
     et: 'Veeretasite lumememme jaoks palli ja see läks teil mäest alla. Nüüd seisab see poe ukse ees, suur nagu auto, ja keegi ei pääse poest välja. Palli küljes on teie müts ja müüja hõikab aknast, kelle oma see on.',
-    en: 'You were rolling a ball for a snowman when it got away from you down the hill. Now it\'s blocking the shop door, as big as a car, and nobody can get out. Your hat is stuck to it, and the shopkeeper is shouting from the window, asking whose it is.',
+    en: 'The ball you were rolling for a snowman got away down the hill. Now it\'s as big as a car and blocking the shop door. Nobody can get out. Your hat is stuck to it, and the shopkeeper is shouting to ask whose it is.',
   },
   {
     id: 'tool',

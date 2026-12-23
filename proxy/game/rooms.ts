@@ -122,8 +122,7 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, dice = {
     for (const room of rooms.values()) {
       for (const device of room.devices.values()) {
         const silent = device.streams.size > 0 ? 0 : dice.now() - device.seen
-        if (silent > UNUSED && !seated(room, device)) drop(room, device)
-        else if (silent > AWAY_AFTER && room.game.online.has(device.id)) {
+        if (silent > AWAY_AFTER && room.game.online.has(device.id)) {
           setOnline(room.game, device.id, false, dice)
           void changed(room)
         }
@@ -162,7 +161,13 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, dice = {
       if (!room) return 'gone' as const
       const before = askedBefore(room, ask)
       if (before) return seat(room, before)
-      if (room.game.mode === 'table' || room.devices.size >= MAX_DEVICES) return 'full' as const
+      if (room.game.mode === 'table') return 'full' as const
+      if (room.devices.size >= MAX_DEVICES) {
+        // One that has no player and has long been gone gives its place up, but only when it is needed.
+        const left = [...room.devices.values()].find((d) => !seated(room, d) && d.streams.size === 0 && dice.now() - d.seen > UNUSED)
+        if (!left) return 'full' as const
+        drop(room, left)
+      }
       return seat(room, addDevice(room, ask))
     },
 
@@ -202,6 +207,8 @@ export function createRooms({ judge, judging = JUDGING, maxRooms = 200, dice = {
         } finally {
           room.screening--
         }
+        // Sent away, or the room ended, while the text was being screened.
+        if (rooms.get(code) !== room || room.devices.get(device.id) !== device) return 'gone'
       }
       const refusal = act(room.game, device.id, action, dice)
       if (refusal) return refusal

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import type { Action, RoomView } from '../../proxy/game/types'
 import { follow, sendAction, type Link, type Outcome, type Seat } from './connection'
 
-export interface Place extends Seat { tv: boolean }
+// `watches`: came when the game was on, and looks on until the next one.
+export interface Place extends Seat { tv: boolean; watches?: boolean }
 
 const KEY = 'adventure-room'
 

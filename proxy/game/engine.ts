@@ -36,6 +36,8 @@ interface Round {
   twist: { text: string; by: string | null } | null
   wayOut: string | null
   bets: Map<string, boolean>
+  // Who is rewriting what they have already sent.
+  changing: Set<string>
   verdict: Verdict | null
   gained: Map<string, number>
 }
@@ -85,6 +87,7 @@ const lasts = (game: Game) => (game.mode === 'phones' ? LASTS[game.phase] : unde
 
 function enter(game: Game, phase: Phase, dice: Dice) {
   game.phase = phase
+  game.round?.changing.clear()
   const length = lasts(game)
   game.until = length === null ? null : dice.now() + length
 }
@@ -104,14 +107,14 @@ function startRound(game: Game, dice: Dice) {
   game.lastJudges.push(judge)
   game.round = {
     number, judge, predicament, rescuer: game.order[number - 1]!, plan: null, twists: new Map(),
-    twist: null, wayOut: null, bets: new Map(), verdict: null, gained: new Map(),
+    twist: null, wayOut: null, bets: new Map(), changing: new Set(), verdict: null, gained: new Map(),
   }
   enter(game, 'trouble', dice)
 }
 
 function hasDone(game: Game, player: Player): boolean {
   const { round, phase } = game
-  if (!round) return false
+  if (!round || round.changing.has(player.id)) return false
   const rescues = player.id === round.rescuer
   if (phase === 'write') return rescues ? round.plan !== null : round.twists.has(player.id)
   if (phase === 'answer') return rescues ? round.wayOut !== null : round.bets.has(player.id)
@@ -255,8 +258,15 @@ export function act(game: Game, device: string, action: Action, dice: Dice): Ref
       else if (game.phase === 'write' && game.mode === 'phones') round.twists.set(action.player, text)
       else if (game.phase === 'answer' && rescues) round.wayOut = text
       else return 'late'
+      round.changing.delete(action.player)
       if (game.mode === 'table') close(game, dice)
       else settle(game, dice)
+      return null
+    }
+    case 'change': {
+      if (!round || action.round !== round.number || action.phase !== game.phase) return 'late'
+      if (!owns(action.player)) return 'notYours'
+      if (game.mode === 'phones' && (game.phase === 'write' || game.phase === 'answer')) round.changing.add(action.player)
       return null
     }
     case 'twist': {
@@ -276,6 +286,7 @@ export function act(game: Game, device: string, action: Action, dice: Dice): Ref
       if (!owns(action.player)) return 'notYours'
       if (action.player === round.rescuer) return 'bad'
       round.bets.set(action.player, action.saved)
+      round.changing.delete(action.player)
       settle(game, dice)
       return null
     }

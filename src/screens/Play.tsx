@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { Action, PlayerView, RoomView, RoundView } from '../../proxy/game/types'
+import type { Outcome } from '../room/connection'
 import type { Room } from '../room/useRoom'
 import { useTimeUp } from '../room/useTimeUp'
 import type { Strings } from '../strings'
 import { Pawn, Table, type Standing } from '../table/Table'
-import { Say, Timer } from './parts'
+import { Refused, Say, Timer } from './parts'
 
 interface Props {
   room: Room
@@ -20,7 +21,7 @@ interface Props {
   others: PlayerView[]
   goOn: () => void
 }
-type TurnProps = Props & { player: PlayerView; onDone?: () => void }
+type TurnProps = Props & { player: PlayerView }
 
 const at = (player: PlayerView, spot: Standing['spot']): Standing => ({ id: player.id, color: player.color, spot })
 // The rescuer has the place's main spot.
@@ -81,7 +82,7 @@ function Trouble(props: Props) {
 }
 
 // The plan and the way out are the rescuer's, the twist anybody else's.
-function Write({ room, view, round, strings, table, hero, name, player, onDone }: TurnProps) {
+function Write({ room, view, round, strings, table, hero, name, player }: TurnProps) {
   const rescues = player.id === hero.id
   const answers = view.phase === 'answer'
   const words = answers ? { head: strings.whatNow, hint: strings.answerHint, button: strings.send }
@@ -91,11 +92,7 @@ function Write({ room, view, round, strings, table, hero, name, player, onDone }
         button: strings.planReady,
       }
       : { head: strings.whatWrong, hint: strings.twistHint(name), button: strings.sendSecret }
-  const send = async (text: string) => {
-    const outcome = await room.send({ type: 'write', player: player.id, round: round.number, phase: view.phase, text })
-    if (outcome === null) onDone?.()
-    return outcome
-  }
+  const send = (text: string) => room.send({ type: 'write', player: player.id, round: round.number, phase: view.phase, text })
   return (
     <div className="screen">
       {rescues ? <Table place={round.predicament.scene} pawns={[at(hero, 0)]} /> : <Table />}
@@ -121,12 +118,16 @@ function Write({ room, view, round, strings, table, hero, name, player, onDone }
   )
 }
 
-function Bet({ room, view, round, strings, name, player, onDone }: TurnProps) {
+function Bet({ room, view, round, strings, name, player }: TurnProps) {
   const [side, setSide] = useState(view.mine.find((m) => m.id === player.id)?.bet ?? null)
+  const [outcome, setOutcome] = useState<Outcome>(null)
+  const [busy, setBusy] = useState(false)
   const bet = async () => {
-    if (side === null) return
+    if (side === null || busy) return
+    setBusy(true)
     const action: Action = { type: 'bet', player: player.id, round: round.number, saved: side }
-    if ((await room.send(action)) === null) onDone?.()
+    setOutcome(await room.send(action))
+    setBusy(false)
   }
   useTimeUp(room.until, () => void bet())
   return (
@@ -141,7 +142,8 @@ function Bet({ room, view, round, strings, name, player, onDone }: TurnProps) {
         <p className="note">{strings.betHint}</p>
       </div>
       <div className="actions">
-        <button type="button" className="btn" disabled={side === null} onClick={() => void bet()}>{strings.ready}</button>
+        <Refused outcome={outcome} strings={strings} />
+        <button type="button" className="btn" disabled={busy || side === null} onClick={() => void bet()}>{strings.ready}</button>
       </div>
     </div>
   )
@@ -152,22 +154,20 @@ const Turn = (props: TurnProps) =>
 
 // The players on this device, one after another; with several of them it goes from hand to hand.
 function Hands(props: Props) {
-  const { view, strings } = props
+  const { room, view, round, strings } = props
   const [holder, setHolder] = useState<string | null>(null)
-  const [changing, setChanging] = useState(false)
   const mine = view.players.filter((p) => view.mine.some((m) => m.id === p.id))
   const open = mine.filter((p) => !p.done)
   const player = open.find((p) => p.id === holder) ?? open[0]
 
   if (!player) {
     const only = mine.length === 1 ? mine[0] : undefined
-    if (changing && only) return <Turn {...props} player={only} onDone={() => setChanging(false)} />
     return (
       <div className="screen">
         <Table />
         <div className="words">
           <h1>{strings.waiting}</h1>
-          {only ? <button type="button" className="link" onClick={() => setChanging(true)}>{strings.change}</button> : null}
+          {only ? <button type="button" className="link" onClick={() => void room.send({ type: 'change', player: only.id, round: round.number, phase: view.phase })}>{strings.change}</button> : null}
         </div>
         <div className="on-table"><Waiting strings={strings} who={view.players} /></div>
       </div>
@@ -204,10 +204,10 @@ function TvWriting({ view, round, strings, room, hero, name }: Props) {
             <p className="note">{strings.tvAnswer(name)}</p>
           </>
         )}
-        <div className="tv-row">
-          <Timer room={room} strings={strings} />
-          <Waiting strings={strings} who={view.players} />
-        </div>
+      </div>
+      <div className="tv-row">
+        <Timer room={room} strings={strings} />
+        <Waiting strings={strings} who={view.players} />
       </div>
     </div>
   )

@@ -230,6 +230,38 @@ void test('every phase of a phone game closes by itself, so an empty table reach
   assert.equal(viewFor(game, 'd1', d).best, null)
 })
 
+void test('an answer being rewritten is waited for, and the old one stands when time runs out', () => {
+  const { game, d } = table(3)
+  start(game, d)
+  next(game, d)
+  const hero = rescuer(game), [first, second] = rest(game) as [string, string]
+  const change = (id: string, device = deviceOf(game, id)) =>
+    act(game, device, { type: 'change', player: id, round: 1, phase: game.phase }, d)
+  say(game, hero, 'esimene', d)
+  say(game, first, 'a', d)
+  assert.equal(change(hero, deviceOf(game, first)), 'notYours')
+  assert.equal(change(hero), null)
+  assert.equal(viewFor(game, 'd1', d).players.find((p) => p.id === hero)!.done, false)
+  say(game, second, 'b', d)
+  assert.equal(game.phase, 'write', 'the plan is still being rewritten')
+  say(game, hero, 'teine', d)
+  assert.equal(game.phase, 'picking')
+  assert.equal(game.round!.plan, 'teine')
+
+  putTwist(game, { by: first, text: 'a' }, d)
+  bet(game, first, true, d)
+  change(first)
+  bet(game, second, true, d)
+  say(game, hero, 'tee', d)
+  assert.equal(game.phase, 'answer')
+  d.at += 60_000 + GRACE
+  tick(game, d)
+  assert.equal(game.phase, 'reveal')
+  assert.equal(game.round!.bets.get(first), true)
+  assert.equal(change(first), null)
+  assert.equal(game.phase, 'reveal')
+})
+
 void test('a second tap and a late one do nothing', () => {
   const { game, d } = table(3)
   start(game, d)

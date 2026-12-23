@@ -241,29 +241,37 @@ button.felt:active { transform: scale(0.98); }
   .words--home { width: 41svh; }
 }
 
-/* Read from across the room. */
-.app--tv { --big: 7svh; --told: 5.8svh; --text: 4svh; }
-.app--tv .words, .app--tv .actions { max-width: none; }
-.app--tv .words { gap: 3.4svh; }
-.app--tv .title { font-size: 10svh; }
-.app--tv .note { font-size: 3.6svh; }
-.app--tv .timer { width: 14svh; height: 14svh; font-size: 5svh; }
-.app--tv .waiting li { width: 13svh; font-size: 3svh; }
-.app--tv .waiting .pawn { height: 14svh; }
-.app--tv .felt { font-size: 4svh; }
-.app--tv .points { align-self: flex-start; gap: 3svh; font-size: 4svh; }
-.app--tv .points .pawn { height: 8svh; }
-.app--tv .words--judge { font-size: var(--told); }
-.app--tv .words--judge h1 { font-size: 7svh; }
+/* Read from across the room; a phone that only looks on keeps its own size. */
+@media (min-aspect-ratio: 1/1) {
+  .app--tv { --big: 7svh; --told: 5.8svh; --text: 4svh; }
+  .app--tv .words, .app--tv .actions { max-width: none; }
+  .app--tv .words { gap: 3.4svh; }
+  .app--tv .title { font-size: 10svh; }
+  .app--tv .note { font-size: 3.6svh; }
+  .app--tv .timer { width: 14svh; height: 14svh; font-size: 5svh; }
+  .app--tv .waiting li { width: 13svh; font-size: 3svh; }
+  .app--tv .waiting .pawn { height: 14svh; }
+  .app--tv .felt { font-size: 4svh; }
+  .app--tv .points { align-self: flex-start; gap: 3svh; font-size: 4svh; }
+  .app--tv .points .pawn { height: 8svh; }
+  .app--tv .words--judge { font-size: var(--told); }
+  .app--tv .words--judge h1 { font-size: 7svh; }
+  .app--tv .screen--bets { padding-inline: 8vw; }
+  .app--tv .screen--bets .words { text-align: center; }
+  .app--tv .screen--bets .table__place { left: calc(50% + var(--place-x) * 71.09cqh); transform: scale(1.5); }
+  .app--tv .screen--bets .felt { font-size: 2.7svh; }
+}
 /* The judge comes nearer and steps aside for the code. */
 .screen--tv-lobby .table__room { left: max(-82cqh, 100cqw - 260cqh); width: 260cqh; height: 130cqh; max-width: none; }
-.app--tv .screen--bets { padding-inline: 8vw; }
-.app--tv .screen--bets .words { text-align: center; }
-.app--tv .screen--bets .table__place { left: calc(50% + var(--place-x) * 71.09cqh); transform: scale(1.5); }
-.app--tv .screen--bets .felt { font-size: 2.7svh; }
-.tv-row { display: flex; align-items: center; gap: 4svh; }
-.tv-lobby__code { display: flex; align-items: center; gap: 6svh; }
-.tv-lobby__code .code { font-size: 16svh; }
+.tv-row { position: relative; margin-top: 3.4svh; display: flex; align-items: center; gap: 4svh; }
+.tv-lobby__code { display: flex; flex-wrap: wrap; align-items: center; gap: 3svh 6svh; }
+.tv-lobby__code .code { font-size: min(16svh, 25vw); }
+@media (max-aspect-ratio: 1/1) {
+  .tv-row { margin-top: auto; gap: 16px; }
+  .tv-row .waiting { flex: 1; flex-wrap: nowrap; gap: 6px; }
+  .tv-row .waiting li { flex: 1; width: auto; min-width: 0; max-width: 76px; }
+  .tv-row .waiting .pawn { height: 64px; }
+}
 .qr { flex: none; width: 26svh; border-radius: 1.6svh; overflow: hidden; }
 .qr svg { width: 100%; height: auto; }
 .tv-lobby__pawns { position: absolute; left: 5%; bottom: 8%; width: 42%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2svh 3svh; font-size: 3.4svh; text-align: center; }

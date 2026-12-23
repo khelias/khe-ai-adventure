@@ -22,7 +22,7 @@ A predicament has all of these:
 6. **It is clear what getting caught costs**, or there is nothing to bet on.
 7. **The joke is left to the players.** The text sets up and stops.
 8. **It is told as a person would tell it**: two to four flowing sentences, at
-   most about 35 words, no translated phrases. A child of eight follows it.
+   most about 35 words in Estonian and a few more in English, no translated phrases. A child of eight follows it.
    Santa's secret is off limits.
 
 ## Where new ones come from
@@ -36,7 +36,7 @@ one game.
 | A lie has grown too big | jääpank, pulmatort |
 | You are taken for someone else | laulupidu, president |
 | Praise you did not earn | medal, maraton |
-| Two people have been promised the same thing | diivan, vanaemad |
+| Two people have been promised the same thing | diivan |
 | You are somewhere you should not be | pulm, loomaaed |
 | Words reached the wrong ears | kõne, papagoi |
 | Everybody believes something only you know is wrong | kont |
@@ -82,5 +82,5 @@ counted different ideas and scored the pairs.
 - A fourth round, four new players on a smaller model, played the horse, the
   snowball, the woods, the English shop till and boat, and the cat. All but the
   cat were easy and funny to them; the cat went out and the vase came in from
-  the reserve, unread by the operator.
+  the reserve. The operator accepted it on 2026-12-23.
 - Nobody has laughed at a table yet. The raters' "funny" is a weak sign.

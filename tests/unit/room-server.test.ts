@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
-import { connect, type AddressInfo } from 'node:net'
+import { EventEmitter } from 'node:events'
+import type { AddressInfo } from 'node:net'
 import { after, before, test } from 'node:test'
 import type { Judge } from '../../proxy/game/judge.ts'
 import { createServer } from '../../proxy/game/server.ts'
@@ -22,7 +23,7 @@ const judge: Judge = {
   twist: (game) => fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ by: [...game.round!.twists][0]![0], text: 'valitud' }),
   verdict: () => hang ? new Promise(() => {}) : fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ saved: true, text: 'pääsesid', laugh: 2 }),
 }
-const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 9, judging: 50, dice: { random: Math.random, now: () => Date.now() + ahead } })
+const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 20, judging: 50, dice: { random: Math.random, now: () => Date.now() + ahead } })
 let base = ''
 let close: () => void
 before(async () => {
@@ -238,18 +239,88 @@ void test('who only watches is counted and can be sent away, and the host clears
   for (const p of phones) p.leave()
 })
 
+class Deaf extends EventEmitter {
+  writableLength = 0
+  gone = false
+  write(line: string) { this.writableLength += line.length }
+  destroy() { this.gone = true; this.emit('close') }
+  end() {}
+}
+
 void test('a device that reads nothing is let go before it fills the memory', async () => {
   const phone = await Phone.first()
-  await phone.act({ type: 'join', name: 'Mart' })
-  const deaf = connect(Number(new URL(base).port), '127.0.0.1')
-  deaf.pause()
-  deaf.write(`GET /rooms/${phone.code}/stream HTTP/1.1\r\nHost: x\r\nOrigin: ${ORIGIN}\r\nAuthorization: Bearer ${phone.key}\r\n\r\n`)
-  for (let i = 0; i < 40; i++) await Promise.all(Array.from({ length: 100 }, () => phone.act({ type: 'kids', on: i % 2 === 0 })))
-  const closed = new Promise((done) => deaf.on('close', () => done(true)).on('error', () => {}))
-  deaf.resume()
-  assert.equal(await Promise.race([closed, beat()]), true)
-  deaf.destroy()
+  // How much a real line takes before it fills is up to the system, so this one takes nothing.
+  const deaf = new Deaf()
+  assert.equal(rooms.connect(phone.code, phone.key, deaf as unknown as Parameters<typeof rooms.connect>[2]), true)
+  for (let i = 0; i < 1000 && !deaf.gone; i++) await phone.act({ type: 'kids', on: i % 2 === 0 })
+  assert.equal(deaf.gone, true)
+  assert.ok(deaf.writableLength < 70_000)
+  assert.equal(await phone.act({ type: 'join', name: 'Mart' }), null, 'its other line goes on')
   phone.leave()
+})
+
+void test('a phone that has gone quiet is away after a while, and the table goes on without it', async () => {
+  const phones = await threeAtTheTable()
+  await phones[0]!.act({ type: 'start' })
+  await phones[0]!.until(() => phones[0]!.view.phase === 'trouble')
+  const { rescuer } = phones[0]!.view.round!
+  const hero = phones.find((p) => p.view.mine[0]!.id === rescuer)!, [other] = phones.filter((p) => p !== hero) as [Phone]
+  const away = () => other.view.players.find((p) => p.id === rescuer)!.away
+  hero.leave()
+  await beat()
+  assert.equal(away(), false, 'a phone that locks for a moment is still here')
+  assert.equal(other.view.mayGoOn, false)
+  ahead += 21_000
+  await other.until(() => away() && other.view.mayGoOn)
+  const back = await new Phone(hero).open()
+  await other.until(() => !away())
+  for (const p of [...phones, back]) p.leave()
+})
+
+void test('a TV that sleeps for long comes back, and gives its place up only to somebody new', async () => {
+  const phones = await threeAtTheTable()
+  const { code } = phones[0]!
+  const tv = await Phone.join(code)
+  tv.leave()
+  await beat()
+  ahead += 6 * 60_000
+  await beat()
+  const back = await new Phone(tv).open()
+  assert.equal(back.view.players.length, 3)
+  back.leave()
+  await beat()
+  const others = await Promise.all(Array.from({ length: 8 }, () => Phone.join(code)))
+  const join = () => post(`/rooms/${code}/join`, { ask: ask() })
+  assert.equal((await join()).status, 409)
+  ahead += 6 * 60_000
+  assert.equal((await join()).status, 201)
+  assert.equal(await tv.act({ type: 'kids', on: true }), 'gone')
+  for (const p of [...phones, ...others]) p.leave()
+})
+
+void test('a device sent away while its name is being screened gets no place', async () => {
+  const phones = await threeAtTheTable()
+  const late = await Phone.join(phones[0]!.code)
+  let done = () => {}
+  screening = new Promise((resolve) => { done = resolve })
+  const joining = late.act({ type: 'join', name: 'Mari' })
+  await beat()
+  assert.equal(await phones[0]!.act({ type: 'clear' }), null)
+  done()
+  screening = null
+  assert.equal(await joining, 'gone')
+  assert.equal(phones[0]!.view.players.length, 3)
+  for (const p of phones) p.leave()
+})
+
+void test('a room ends after two hours in which nobody does anything', async () => {
+  const phones = await threeAtTheTable()
+  ahead += 2 * 60 * 60_000 - 10_000
+  await beat()
+  assert.equal(await phones[0]!.act({ type: 'kids', on: false }), null)
+  ahead += 2 * 60 * 60_000 + 1000
+  await beat()
+  assert.equal(await phones[0]!.act({ type: 'kids', on: true }), 'gone')
 })
 
 void test('asking again gives the same seat, and a room nobody uses goes', async () => {
@@ -262,7 +333,7 @@ void test('asking again gives the same seat, and a room nobody uses goes', async
   assert.deepEqual(await join(), await join())
 
   let last = 0
-  for (let i = 0; i < 10 && last !== 409; i++) last = (await post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: ask() })).status
+  for (let i = 0; i < 25 && last !== 409; i++) last = (await post('/rooms', { mode: 'phones', language: 'et', kids: true, ask: ask() })).status
   assert.equal(last, 409, 'no more rooms than the server holds')
   ahead += 6 * 60_000
   await beat()

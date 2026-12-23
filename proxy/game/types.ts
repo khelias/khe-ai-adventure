@@ -103,6 +103,9 @@ export type Action =
   // `round` and `phase` name the moment the tap was meant for, so a second tap or a late one does nothing.
   | { type: 'next'; round: number; phase: Phase }
   | { type: 'write'; player: string; round: number; phase: Phase; text: string }
+  // Takes a sent answer back into the pen: the phase waits for it again, and the old one stands
+  // if the clock runs out first.
+  | { type: 'change'; player: string; round: number; phase: Phase }
   | { type: 'twist'; by: string; round: number; text: string }
   | { type: 'bet'; player: string; round: number; saved: boolean }
   | { type: 'again' }

@@ -43,7 +43,10 @@ export function Home({ language, strings, online, onEnter }: {
   }
   const begin = (mode: Mode, tv = false) => void enter(createRoom({ mode, language, kids: true }), tv)
   const join = (tv: boolean) => {
-    if (code.length === CODE_LENGTH) void enter(joinRoom(code), tv)
+    if (code.length !== CODE_LENGTH) return
+    // Back to its own place, where its player sits, not to a new one.
+    if (left?.code === code && !left.tv && !tv) onEnter(left)
+    else void enter(joinRoom(code), tv)
   }
 
   if (joining) {

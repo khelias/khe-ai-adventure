@@ -16,6 +16,7 @@ const FIELDS: Record<Action['type'], Record<string, Check>> = {
   start: {},
   next: { round: is.whole, phase: is.text },
   write: { player: is.text, round: is.whole, phase: is.text, text: is.text },
+  change: { player: is.text, round: is.whole, phase: is.text },
   twist: { by: is.text, round: is.whole, text: is.text },
   bet: { player: is.text, round: is.whole, saved: is.yes },
   again: {},

@@ -4,6 +4,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
 
 const PHONE = { width: 390, height: 844 }
+const TABLET = { width: 1024, height: 768 }
 const TV = { width: 1280, height: 720 }
 
 // The browser writes every 4xx in its console, and the game answers with them in words.
@@ -83,6 +84,11 @@ test('three phones and a TV play a round', async ({ browser }) => {
   // A mind changed, and a phone that reloads comes back to where it was.
   await press(first, 'Muudan oma vastust')
   await expect(first.getByRole('textbox')).toHaveValue('Hüljes on dieedil.')
+  // A text the screening refuses: its writer is told, and may try other words.
+  await first.route('**/act', (route) => route.fulfill({ status: 409, json: { error: 'blocked' } }), { times: 1 })
+  await write(first, 'Paha sõna.', 'Saada salaja')
+  await expect(first.getByRole('alert')).toHaveText('Seda ei saa teistele näidata. Kirjuta teisiti.')
+  await fits(first)
   await write(first, 'Hüljes magab.', 'Saada salaja')
   await first.reload()
   await expect(first.getByRole('heading', { name: 'Ootame teisi' })).toBeVisible()
@@ -108,6 +114,47 @@ test('three phones and a TV play a round', async ({ browser }) => {
   await fits(tv, ...phones)
   await press(second, 'Järgmine häda')
   await expect(tv.locator('.trouble')).toBeVisible()
+})
+
+test('three phones and a TV play to the end and start again', async ({ browser }) => {
+  const { tv, phones } = await threeAndTv(browser)
+  // Came late, with a phone: looks on until the next game.
+  const guest = await open(browser, PHONE, `/?lang=et&kood=${(await phones[0].evaluate(() => JSON.parse(sessionStorage.getItem('adventure-room')!) as { code: string })).code}`)
+  await press(guest, 'Liitu')
+  await press(guest, 'Vaatan pealt')
+  await expect(guest.locator('.trouble')).toBeVisible()
+  await expect(guest.getByRole('button')).toHaveCount(1)
+  await fits(guest)
+  // Three players go round twice.
+  for (let round = 1; round <= 6; round++) {
+    await expect(tv.locator('.trouble')).toBeVisible()
+    const think = phones.map((p) => p.getByRole('button', { name: 'Hakkan mõtlema' }))
+    await expect.poll(async () => (await Promise.all(think.map((b) => b.count()))).join('')).toMatch(/^(100|010|001)$/)
+    const hero = phones[(await Promise.all(think.map((b) => b.count()))).indexOf(1)]!
+    const others = phones.filter((p) => p !== hero)
+    await press(hero, 'Hakkan mõtlema')
+    for (const p of others) await write(p, 'Aga siis hakkas sadama.', 'Saada salaja')
+    await write(hero, 'Räägime ausalt ära.', 'Plaan on valmis')
+    for (const p of others) {
+      await press(p, 'Pääseb')
+      await press(p, 'Valmis')
+    }
+    await write(hero, 'Vihmavari on kaasas.', 'Saada')
+    await press(hero, 'Kuula otsust')
+    await expect(tv.locator('.screen--verdict')).toBeVisible()
+    await press(others[0]!, round < 6 ? 'Järgmine häda' : 'Kes võitis?')
+  }
+  for (const page of [tv, guest, ...phones]) {
+    await expect(page.getByRole('heading', { name: /võit(is|sid)!$/ })).toBeVisible()
+    await expect(page.locator('.standing__label')).toHaveCount(3)
+  }
+  await fits(tv, guest, ...phones)
+  await expect(tv.getByRole('button')).toHaveCount(1)
+  await press(phones[1], 'Uus mäng')
+  await expect(tv.locator('.code')).toBeVisible()
+  await guest.getByRole('textbox', { name: 'Sinu nimi' }).fill('Tiina')
+  await press(guest, 'Liitu')
+  await expect(tv.getByText('Tiina')).toBeVisible()
 })
 
 test('what is typed when the time runs out is sent', async ({ browser }) => {
@@ -185,7 +232,7 @@ test('one phone goes round the table to the end', async ({ browser }) => {
 })
 
 test('two players share a phone, and nobody sees the other write', async ({ browser }) => {
-  const [a, b] = await Promise.all([open(browser, PHONE), open(browser, PHONE)])
+  const [a, b] = await Promise.all([open(browser, TABLET), open(browser, PHONE)])
   await press(a, 'Igaühel oma telefon')
   await write(a, 'Mart', 'Liitu')
   await press(a, 'Lisa siia telefoni veel üks mängija')
@@ -197,9 +244,33 @@ test('two players share a phone, and nobody sees the other write', async ({ brow
   await (await asks(a).count() ? asks(a) : asks(b)).click()
   await press(a, 'Mina olen Mart')
   await a.getByRole('textbox').fill('salajane')
+  await fits(a)
   await a.locator('.say .btn').click()
   await expect(a.getByRole('heading', { name: 'Anna telefon edasi: Liis' })).toBeVisible()
   await expect(a.getByText('salajane')).toHaveCount(0)
+  await press(a, 'Mina olen Liis')
+  await a.getByRole('textbox').fill('teine')
+  await a.locator('.say .btn').click()
+  await b.getByRole('textbox').fill('kolmas')
+  await b.locator('.say .btn').click()
+
+  // One of the three finds the way out, the others bet; each on the phone they share.
+  const turn = async (page: Page) => {
+    const side = page.getByRole('button', { name: 'Pääseb', exact: true })
+    await expect(side.or(page.getByRole('textbox'))).toBeVisible()
+    await fits(page)
+    if (await side.count()) {
+      await side.click()
+      await press(page, 'Valmis')
+    } else await write(page, 'Nii ongi.', 'Saada')
+  }
+  for (const name of ['Mart', 'Liis']) {
+    await press(a, `Mina olen ${name}`)
+    await turn(a)
+  }
+  await turn(b)
+  for (const page of [a, b]) await expect(page.locator('.standing')).toHaveCount(2)
+  await fits(a, b)
 })
 
 test('leaving asks first, from the button and from the back gesture, and the way back is kept', async ({ browser }) => {
@@ -227,6 +298,32 @@ test('leaving asks first, from the button and from the back gesture, and the way
   await expect(page.getByRole('heading', { name: 'Päästeplaan' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Tagasi mängu/ })).toHaveCount(0)
   await expect(other.getByText('Mart')).toHaveCount(0)
+})
+
+test('a lost connection is told, and the phone comes back by itself', async ({ browser }) => {
+  const page = await open(browser, PHONE)
+  await page.clock.install()
+  await press(page, 'Igaühel oma telefon')
+  await write(page, 'Mart', 'Liitu')
+  await expect(page.locator('.code')).toBeVisible()
+  await page.route('**/stream', (route) => route.abort())
+  await page.clock.runFor(42_000)
+  await expect(page.getByText('Ühendus katkes. Otsin seda uuesti.')).toBeVisible()
+  await fits(page)
+  await page.unroute('**/stream')
+  await page.clock.runFor(10_000)
+  await expect(page.getByText('Ühendus katkes. Otsin seda uuesti.')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Eemalda Mart' })).toBeVisible()
+  errors.splice(0, errors.length, ...errors.filter((e) => !e.includes('ERR_FAILED')))
+})
+
+test('the same code leads back to the same place', async ({ browser }) => {
+  const { hero } = await threeAndTv(browser)
+  const { code } = await hero.evaluate(() => JSON.parse(sessionStorage.getItem('adventure-room')!) as { code: string })
+  const again = await hero.context().newPage()
+  await again.goto(`/?lang=et&kood=${code}`)
+  await press(again, 'Liitu')
+  await expect(again.getByRole('heading', { name: 'Sina päästad' })).toBeVisible()
 })
 
 test('a wrong code and a lost room are told in words', async ({ browser }) => {

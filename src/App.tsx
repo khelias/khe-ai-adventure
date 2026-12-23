@@ -35,8 +35,10 @@ function Leave({ open, strings, onStay, onLeave }: { open: boolean; strings: Str
   )
 }
 
-function InRoom({ room, strings, onEnter, onLeave }: {
+function InRoom({ room, tv, strings, onEnter, onLeave }: {
   room: Room
+  // Shown as on a TV: big, and with nothing to press.
+  tv: boolean
   strings: Strings
   onEnter: (place: Room['place']) => void
   onLeave: () => void
@@ -61,8 +63,7 @@ function InRoom({ room, strings, onEnter, onLeave }: {
     if (view?.phase === 'lobby') for (const { id } of view.mine) void room.send({ type: 'leave', player: id })
     onLeave()
   }
-  const watch = () => onEnter({ ...place, tv: true })
-  const outside = view && !place.tv && view.phase !== 'lobby' && view.mine.length === 0
+  const outside = view && !tv && view.phase !== 'lobby' && view.mine.length === 0
   return (
     <>
       {!view ? <div className="screen"><Table /></div>
@@ -70,12 +71,12 @@ function InRoom({ room, strings, onEnter, onLeave }: {
           <div className="screen">
             <Table />
             <div className="words"><h1>{strings.alreadyOn}</h1></div>
-            <div className="actions"><button type="button" className="btn" onClick={watch}>{strings.watch}</button></div>
+            <div className="actions"><button type="button" className="btn" onClick={() => onEnter({ ...place, watches: true })}>{strings.watch}</button></div>
           </div>
         )
-        : view.phase !== 'lobby' ? <Play room={room} view={view} strings={strings} tv={place.tv} />
-        : place.tv ? <TvLobby view={view} strings={strings} />
-        : <Lobby room={room} view={view} strings={strings} onWatch={watch} />}
+        : view.phase !== 'lobby' ? <Play room={room} view={view} strings={strings} tv={tv} />
+        : tv ? <TvLobby view={view} strings={strings} />
+        : <Lobby room={room} view={view} strings={strings} onWatch={() => onEnter({ ...place, tv: true })} />}
       <button type="button" className="leave-button" aria-label={strings.leaveGame} onClick={() => setLeaving(true)}>
         <Cross />
       </button>
@@ -101,7 +102,11 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [language])
 
-  if (room) return <main className={room.place.tv ? 'app app--room app--tv' : 'app app--room'}><InRoom key={room.place.key} room={room} strings={strings} onEnter={enter} onLeave={leave} /></main>
+  if (room) {
+    const { place, view } = room
+    const tv = place.tv || Boolean(place.watches && view && view.phase !== 'lobby' && view.mine.length === 0)
+    return <main className={tv ? 'app app--room app--tv' : 'app app--room'}><InRoom key={place.key} room={room} tv={tv} strings={strings} onEnter={enter} onLeave={leave} /></main>
+  }
 
   return (
     <div className="app app--home">
