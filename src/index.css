@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@khelias/ui/font.css";
 @import "@khelias/ui/site-header.css";
 @import "@khelias/ui/site-footer.css";
 
@@ -19,22 +20,6 @@
   font-weight: 100 900;
   font-display: swap;
   src: url('./assets/fonts/fraunces-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Familjen Grotesk';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('./assets/fonts/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Familjen Grotesk';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('./assets/fonts/familjen-grotesk-latin-wght-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -200,41 +185,12 @@ button {
   flex-direction: column;
 }
 
-/* The KHE site header (<SiteHeader> from @khelias/ui) on the KHE family's dark
-   values (khe-sites DESIGN.md, estate ADR-035), whatever the system prefers:
-   the game is dark by design, and <html data-theme="dark"> gives the rooms
-   list's dots, the package's own, their dark values too. The .ee is the app's
-   own amber. */
+/* The KHE site header (<SiteHeader> from @khelias/ui), in the family's dark values whatever
+   the system prefers: the game is dark by design and says so in <html data-theme="dark">.
+   The .ee and focus are the app's own amber, and the row keeps its own width. */
 .site-header {
-  --fam-paper: #0c0e0f; --fam-surface: #15181a; --fam-ink: #f1f2ee;
-  --fam-muted: #8b928f; --fam-rule-strong: #3d4448;
-  --fam-sunken: #1d2124; --fam-chip: #202528;
-
-  --khe-header-font: var(--sans);
-  --khe-header-title-weight: 500;
-  --khe-header-bg: var(--fam-paper);
-  --khe-header-blur: 0px;
-  --khe-header-border: transparent;
-  --khe-header-text: var(--fam-ink);
-  --khe-header-text-muted: var(--fam-muted);
-  --khe-header-focus: var(--accent);
-
-  --khe-header-brand-radius: 6px;
+  --khe-header-max-width: 1180px;
   --khe-header-suffix: var(--accent);
-
-  --khe-header-switcher-radius: 999px;
-  --khe-header-switcher-border: transparent;
-  --khe-header-switcher-bg: var(--fam-chip);
-  --khe-header-button-radius: 999px;
-  --khe-header-button-pressed-text: var(--fam-paper);
-  --khe-header-button-pressed-bg: var(--fam-ink);
-  --khe-header-button-pressed-border: var(--fam-ink);
-
-  --khe-header-menu-radius: 10px;
-  --khe-header-menu-bg: var(--fam-surface);
-  --khe-header-menu-border: var(--fam-rule-strong);
-  --khe-header-menu-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
-  --khe-header-menu-current-bg: var(--fam-sunken);
 }
 
 .app-main {

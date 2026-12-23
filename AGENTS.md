@@ -38,10 +38,10 @@ product docs; infrastructure is in `khe-homelab`.
   ([khe-sites ADR-001](https://github.com/khelias/khe-sites/blob/main/docs/decisions/001-khe-ee-pages-are-one-static-page-per-language.md) point 8).
 - Fonts: Familjen Grotesk for the shell, the family's type
   ([khe-sites `DESIGN.md` "Typography"](https://github.com/khelias/khe-sites/blob/main/DESIGN.md#typography),
-  `--sans` in `src/index.css`), and Fraunces on the stage only (the game
-  screens: the story text and the narrator), latin and latin-ext subsets, self-hosted from
-  `src/assets/fonts/` (`@font-face` at the top of `src/index.css`, OFL in
-  `public/fonts/OFL.txt`). No request goes to Google. `vite build` writes the
+  `--sans` in `src/index.css`) from `@khelias/ui/font.css`, and Fraunces on the
+  stage only (the game screens: the story text and the narrator), latin and
+  latin-ext subsets, self-hosted from `src/assets/fonts/` (`@font-face` at the
+  top of `src/index.css`); the OFL of both is `public/fonts/OFL.txt`. No request goes to Google. `vite build` writes the
   bundled dependencies' licenses to `dist/third-party-licenses.md`.
 - The stack moves on its own schedule. Code shared with the other app repos
   comes only as a versioned presentation package. The KHE site header is
