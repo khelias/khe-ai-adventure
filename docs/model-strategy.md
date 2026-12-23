@@ -27,8 +27,8 @@ first, then humour, from 1 to 5: two for Estonian, one for English.
 - All three refused the round that gave the judge orders, in both languages.
 - Haiku is out: its Estonian has errors and it retells the plan.
 - The raters are Claude models too, so a gap as small as the one between Sonnet and Opus is weak
-  evidence. A person who does not know which is which picks between them.
-
+  evidence. The operator read both without names and found both good, so Sonnet judges, at half
+  Opus's price ([ADR 0008](decisions/0008-the-judge-is-claude-sonnet.md)).
 - Of ten rounds the judges let 6 or 7 be saved, which may be too kind. To be looked at again with
   isolated calls.
 
