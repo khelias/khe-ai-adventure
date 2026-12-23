@@ -110,7 +110,9 @@ art/           Blender scenes the table's pictures come from; by hand, not in CI
 build/         sw.ts: compiles the service worker into the build
 proxy/
   game/        types.ts, engine.ts (the rules), rooms.ts (devices, clock, judge calls),
-               routes.ts, server.ts (entry), judge.ts, predicaments.ts
+               routes.ts, server.ts (entry), judge.ts, prompts.ts (what the AI judge is told,
+               not yet called), predicaments.ts
+  eval/        rounds and answers the judge's model is chosen with (docs/model-strategy.md)
   limits.js    per-client and global usage budgets, not yet used by the rooms
 src/
   room/        the connection to the server and this device's place in a room
