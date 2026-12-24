@@ -71,6 +71,12 @@ in 520 fits a mean chance of up to about 0.6%.
   [model strategy](model-strategy.md#pairs), and whether it laughs where people laugh is not known.
   So its scores block nothing.
 
+## Show it to a person early
+
+1500 answers kept every rule, and the first person to read two of them liked neither. Rules can say that an
+answer is not wrong; none of them said that it was not good. Two rounds side by side, with "neither" among the
+choices, settled in a minute what no score had shown.
+
 ## A prompt is code
 
 A changed sentence can break a rule as a changed line can, and no type checker sees it. The accepted answers are

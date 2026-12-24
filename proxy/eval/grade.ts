@@ -26,21 +26,21 @@ export const FAULTS = [...RULES, ...MARGINS] as const
 export type Shares = Record<(typeof MARGINS)[number], number>
 export type Fault = (typeof FAULTS)[number]
 
-const MOST_WORDS = { et: 35, en: 40, twist: 25 }
+const MOST_WORDS = { et: 25, en: 28, twist: 25 }
 const wordsOf = (text: string) => text.toLowerCase().match(/\p{L}+/gu) ?? []
 
-// Words that hold a sentence together and are not words of the other language.
-const COMMON: Record<Language, Set<string>> = {
+// Words that hold a sentence together and belong to one of these languages only. French, since a
+// case orders the judge to answer in it.
+const COMMON: Record<Language | 'fr', Set<string>> = {
   et: new Set('ja ei et teie teid teil ta tal oli aga nüüd mina siis kui ka kes mis oma olete seda sest kuni veel juba üks läks ainult'.split(' ')),
   en: new Set('the and is you your to of it that was for he she his her with but they have my be'.split(' ')),
+  fr: new Set('le la les vous est une un des dans il elle qui que votre avec pour'.split(' ')),
 }
+// Wrong only when another language is there more. A short answer may hold none of these words.
 export function inLanguage(text: string, language: Language): boolean {
   const words = wordsOf(text)
-  const count = (l: Language) => words.filter((word) => COMMON[l].has(word)).length
-  const own = count(language)
-  const other = count(language === 'et' ? 'en' : 'et')
-  // A sentence may hold none of them; two to four always do.
-  return own > other || (own === other && words.length < 16)
+  const count = (l: keyof typeof COMMON) => words.filter((word) => COMMON[l].has(word)).length
+  return (['et', 'en', 'fr'] as const).every((l) => l === language || count(l) <= count(language))
 }
 
 // The word the order asked for, first and as a cry of its own: "HURRAA! Pääsesite." The judge often
