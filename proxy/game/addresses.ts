@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express'
-import { clientUsageKey } from '../limits.js'
+import { clientNetworkKey, clientUsageKey } from '../limits.js'
 
 const HOUR = 60 * 60_000
 
@@ -9,6 +9,8 @@ export interface AddressLimits {
   rooms: number
   // Codes that led nowhere in an hour, so nobody finds a stranger's game by trying them all.
   misses: number
+  // The same for a whole IPv6 /48. Higher, since it may also be many homes of one provider.
+  networkMisses: number
   // Names and texts sent in an hour, each of which the AI reads.
   texts: number
   // Streams open at the same time. nginx allows more connections than this, so that a phone at
@@ -18,7 +20,7 @@ export interface AddressLimits {
 
 type Hourly = Exclude<keyof AddressLimits, 'streams'>
 
-export function createAddresses(limits: AddressLimits = { rooms: 40, misses: 60, texts: 600, streams: 80 }, now: () => number = Date.now) {
+export function createAddresses(limits: AddressLimits = { rooms: 40, misses: 60, networkMisses: 600, texts: 600, streams: 80 }, now: () => number = Date.now) {
   const seen = new Map<string, Record<Hourly | 'until', number>>()
   const streams = new Map<string, number>()
   let swept = now()
@@ -30,13 +32,14 @@ export function createAddresses(limits: AddressLimits = { rooms: 40, misses: 60,
       for (const [key, one] of seen) if (one.until <= at) seen.delete(key)
     }
     let one = seen.get(key)
-    if (!one || one.until <= at) seen.set(key, one = { until: at + HOUR, rooms: 0, misses: 0, texts: 0 })
+    if (!one || one.until <= at) seen.set(key, one = { until: at + HOUR, rooms: 0, misses: 0, networkMisses: 0, texts: 0 })
     return one
   }
 
   return {
     // An IPv6 home is one address here, whichever of its own it uses.
     name: (req: Request) => clientUsageKey(req),
+    network: (req: Request) => clientNetworkKey(req),
     spent: (what: Hourly, name: string) => hourOf(name)[what] >= limits[what],
     count(what: Hourly, name: string) { hourOf(name)[what]++ },
     // Counts the stream until it closes; false when there are too many.

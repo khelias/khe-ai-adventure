@@ -67,10 +67,12 @@ export function roomRoutes(rooms: Rooms, addresses: Addresses) {
     const before = rooms.given(ask)
     if (before) return void res.status(201).json(before)
     const name = addresses.name(req)
-    if (addresses.spent('misses', name)) return void res.status(409).json({ error: 'guesses' })
+    const network = addresses.network(req)
+    if (addresses.spent('misses', name) || addresses.spent('networkMisses', network)) return void res.status(409).json({ error: 'guesses' })
     const joined = rooms.join(codeOf(req), ask)
     if (joined === 'gone') {
       addresses.count('misses', name)
+      addresses.count('networkMisses', network)
       res.status(404).json({ error: 'gone' })
     }
     else if (joined === 'full') res.status(409).json({ error: 'full' })
