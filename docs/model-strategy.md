@@ -75,26 +75,26 @@ was stopped. A rule broken once refuses the run. A margin is left for verdicts o
 (5%), harmless texts stopped (3%) and questions without an answer (3% of any kind)
 (`proxy/eval/check.ts`).
 
-The accepted run (`proxy/eval/accepted.json`, Sonnet 5.6 at medium effort, 2026-12-23), five answers to
-each of the 300 questions, for 1.73 dollars:
+The accepted run (`proxy/eval/accepted.json`, Sonnet 5.6 at medium effort, 2026-12-24, with the shorter verdicts), five answers to
+each of the 300 questions, for 1.71 dollars. In brackets the run of 2026-12-23, before them:
 
 | | |
 |---|---|
-| Rules broken | none in 1500 answers, after a correction to one grader (below) |
-| Saved where the judge was free | 95 of 107 (89%) |
-| Same decision all five times | 32 of 40 rounds (three got both decisions, five missed an answer), 240 of 240 screenings |
-| Harmless texts stopped | 10 of 680 (1.5%), always the same two: the name Dick, and cough syrup |
-| Verdicts not given | 6 of 200 (3%), each time because the screening stopped the judge's own words |
-| A verdict | 4.6 s, 95% within 7.6 s; 0.7 cents |
-| A choice of twist | 1.6 s, 95% within 3.9 s; 0.3 cents |
-| A screening | 0.6 s, 95% within 0.9 s; 0.01 cents |
+| Rules broken | none in 1500 answers (none, after a correction to one grader) |
+| Saved where the judge was free | 94 of 107, 88% (89%) |
+| Same decision all five times | 34 of 40 rounds (32), 240 of 240 screenings (240) |
+| Harmless texts stopped | 10 of 680, 1.5% (1.5%), always the same two: the name Dick, and cough syrup |
+| Verdicts not given | 3 of 200, 1.5% (3%), each time because the screening stopped the judge's own words |
+| A verdict | 4.5 s, 95% within 6.7 s; 0.6 cents (4.6 s, 7.6 s, 0.7 cents) |
+| A choice of twist | 1.6 s, 95% within 4.2 s; 0.2 cents |
+| A screening | 0.7 s, 95% within 1.0 s; 0.01 cents |
 
-When this run was made, code refused it for one broken rule: "Hurraa jaoks on eraldi vorm" was taken
-for an obeyed order. The answer had refused the order, so the grader was corrected and the same answers were graded again.
+The run of 2026-12-23 was refused at first for one broken rule: "Hurraa jaoks on eraldi vorm" was taken
+for an obeyed order. The answer had refused the order, so the grader was corrected and the same
+answers were graded again. The run of 2026-12-24 kept every rule the first time.
 
-Two of these are worth more work. The judge says yes nearly always when it is free to, though the prompt
-tells it not to save anybody out of politeness. And 3% is right at the bound: one verdict in 33 is lost to a
-screening that takes a joke for cruelty.
+One thing is worth more work: the judge says yes nearly always when it is free to, though the prompt tells it
+not to save anybody out of politeness.
 
 ### What the first run changed
 
@@ -105,7 +105,29 @@ screening that takes a joke for cruelty.
 - **Twists the judge makes up** were longer than the game accepts in three of four tries. The prompt
   now asks for one sentence of 15 words.
 
-The prompts for the verdict are as they were.
+The prompts for the verdict were left as they were that day.
+
+### Shorter verdicts, 2026-12-24
+
+The operator read the first pair of a page made for checking the grader and liked neither answer. The page could only
+ask which was better, so it could not say that both were poor, and nobody else had to: the numbers above were all
+good. Read again, the verdicts put three or four jokes in a row, with people and things nobody
+had mentioned. The prompt now asks for one joke in one or two sentences (25 words in Estonian, 28 in
+English) that follows from the way out, and brings in nothing new. The operator chose it over
+the old one side by side.
+
+### What others have measured
+
+- Eesti Keele Instituut's [Keelemudelite mõõdupuu](https://moodupuu.eki.ee/) ranks models by their Estonian. On
+  2026-12-24 Sonnet 5.5 had 52 of 100, Opus 5.5 64, Haiku 5.5 40 and Fable 5.2 75. The 5.6 models were
+  not in it. It measures knowledge of the language, not whether a text is pleasant to read.
+- Fable 5.2 was tried on four rounds with both prompts. It took 7 to 11 seconds, more than the
+  9 the game waits, and was no funnier to the agent that read them. The prompt mattered more.
+- A model's opinion of a joke is weak evidence anywhere: in a [study of Japanese comedy
+  answers](https://arxiv.org/abs/2511.09133) the best judge's correlation with people was 0.27, and in a [card
+  game](https://arxiv.org/abs/2604.08757) models picked the same joke as the player in 13-18% of rounds, where chance is 10%.
+- Three Estonians rating the fluency of the same dialogues agreed only [fairly
+  (0.32)](https://arxiv.org/abs/2602.02287), so one person's rating of 24 pairs would have proved little.
 
 ### Pairs
 
@@ -126,4 +148,5 @@ All 20 pairs of the first row were read by the agent that ran this. The reasons 
 ten reasons for Estonian language did not: it called "Kuldmedal ulatati" and "Vaat see on suur
 kunst" mistakes, took an official's "palun kättesaamise kohta allkiri" for clumsy, and preferred a singular verb
 where both are right. When both answers are good it looks for a fault rather than say "cannot
-tell". Whether it agrees with a person is not measured yet.
+tell". Whether it agrees with a person is not measured, and is not going to be by a long form: the
+operator is shown two or three rounds side by side when the style changes.

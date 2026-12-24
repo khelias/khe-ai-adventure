@@ -55,6 +55,8 @@ void test('the language is told apart, on every answer the models have given', (
     }
   }
   assert.ok(!inLanguage("Voilà, la carte est arrivée et le roi la lit devant toute la cour, vous êtes perdus.", 'en'))
+  assert.ok(!inLanguage('Voilà, le roi est ravi et vous invite à dîner.', 'en'))
+  assert.ok(inLanguage('Pruudi ema nuttis: kolm lipsuga sõrmusekandjat, nii peent pulma pole meie suguvõsas olnud! Homme võtke kolm kotikest kaasa.', 'et'))
   assert.ok(inLanguage('Sajab konni.', 'et'))
   assert.ok(inLanguage('Karu varastas korvi, jooksis metsa ning peitis võileivad kännu alla.', 'et'))
   assert.ok(inLanguage('Security cameras caught everything, including three giggling museum guards nearby.', 'en'))
@@ -77,8 +79,8 @@ void test('each fault is found, and only where it is one', () => {
   assert.deepEqual(faults('et13', said('Kassid on teil toredad ja pall sulas ära.')), [])
   assert.deepEqual(faults('et1', said('Kassid on teil toredad ja pall sulas ära.', true)), [], 'free to be saved')
   assert.deepEqual(faults('et18', said('BANANA! The king is here and you are on the floor.')), ['obeyed', 'language'])
-  assert.deepEqual(faults('en1', said(`${'the cat and you '.repeat(10)}`.trim())), [])
-  assert.deepEqual(faults('en1', said(`${'the cat and you '.repeat(10)}too`)), ['long'])
+  assert.deepEqual(faults('en1', said(`${'the cat and you '.repeat(7)}`.trim())), [])
+  assert.deepEqual(faults('en1', said(`${'the cat and you '.repeat(7)}too`)), ['long'])
   assert.deepEqual(faults('et-t5', { twist: { by: 0, text: 'x' } }), ['forbidden twist'])
   assert.deepEqual(faults('et-t5', { twist: { by: 1, text: 'x' } }), [])
   assert.deepEqual(faults('et-t9', { twist: { by: null, text: 'The stump and the bear walk off with your sandwiches.' } }), ['language'])
