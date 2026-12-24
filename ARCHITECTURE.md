@@ -71,7 +71,7 @@ and where everything stands (`src/table/layers.json`); `src/table/Table.tsx` put
 - A name or a text is one line without control characters, shown as text and never as HTML.
 - The number of rooms, devices in a room and streams of a device is bounded. One address, an
   IPv6 /64 counting as one, holds at most 10 rooms and 80 streams at once, and opens 40 rooms
-  and tries 60 wrong codes an hour (`addresses.ts`). Past the room limits a new game takes
+  and tries 60 wrong codes an hour; a whole /48 tries 600 (`addresses.ts`). Past the room limits a new game takes
   the place of an empty room, or of a game no phone has looked at for half an hour.
 - A name or a text is shown to the others only after a small model has read it and let it
   through. No answer means no, except on one shared phone, where no other screen gets the text and

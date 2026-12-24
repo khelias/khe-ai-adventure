@@ -24,7 +24,7 @@ const judge: Judge = {
   twist: (game) => fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ by: [...game.round!.twists][0]![0], text: 'valitud' }),
   verdict: () => hang ? new Promise(() => {}) : fail ? Promise.reject(new Error('no answer')) : Promise.resolve({ saved: true, text: 'pääsesid', laugh: 2 }),
 }
-const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 20, maxHeld: 1000, judging: 50, perAddress: { rooms: 1000, misses: 1000, texts: 10000, streams: 1000 }, dice: { random: Math.random, now: () => Date.now() + ahead } })
+const { app, rooms } = createServer(judge, { log: (line) => lines.push(line), maxRooms: 20, maxHeld: 1000, judging: 50, perAddress: { rooms: 1000, misses: 1000, networkMisses: 1000, texts: 10000, streams: 1000 }, dice: { random: Math.random, now: () => Date.now() + ahead } })
 let base = ''
 let close: () => void
 before(async () => {
@@ -344,7 +344,7 @@ void test('asking again gives the same seat, and a room nobody uses goes', async
 
 void test('one address opens so many games and tries so many wrong codes, and another is not held back', async () => {
   let late = 0
-  const small = createServer(judge, { perAddress: { rooms: 2, misses: 2, texts: 2, streams: 1 }, dice: { random: Math.random, now: () => Date.now() + late } })
+  const small = createServer(judge, { perAddress: { rooms: 2, misses: 2, networkMisses: 3, texts: 2, streams: 1 }, dice: { random: Math.random, now: () => Date.now() + late } })
   const server = small.app.listen(0, '127.0.0.1')
   await new Promise((done) => server.once('listening', done))
   const at = `http://127.0.0.1:${(server.address() as AddressInfo).port}/rooms`
@@ -365,6 +365,11 @@ void test('one address opens so many games and tries so many wrong codes, and an
   for (const wrong of ['/ZZZZ/join', '/YYYY/join']) assert.equal((await from('192.0.2.3', wrong, {})).error, 'gone')
   assert.equal((await from('192.0.2.3', `/${code}/join`, {})).error, 'guesses', 'a right guess after too many wrong ones tells nothing')
   assert.equal((await from('192.0.2.1', `/${code}/join`, {})).status, 201)
+  for (const wrong of ['/ZZZZ/join', '/YYYY/join']) assert.equal((await from('2001:db8:2:1::1', wrong, {})).error, 'gone')
+  assert.equal((await from('2001:db8:2:1::2', `/${code}/join`, {})).error, 'guesses', 'another address of the same home')
+  assert.equal((await from('2001:db8:2:2::1', `/${code}/join`, {})).status, 201, 'a neighbour is not held back')
+  assert.equal((await from('2001:db8:2:3::1', '/XXXX/join', {})).error, 'gone')
+  assert.equal((await from('2001:db8:2:4::1', `/${code}/join`, {})).error, 'guesses', 'the whole /48 has guessed enough')
   const watch = (address: string, stop: AbortController) => fetch(`${at}/${second}/stream`, { headers: { Origin: ORIGIN, Authorization: `Bearer ${key}`, 'CF-Connecting-IP': address }, signal: stop.signal })
   const line = new AbortController()
   assert.equal((await watch('2001:db8:1:1::1', line)).status, 200)

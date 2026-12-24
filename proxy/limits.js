@@ -14,7 +14,7 @@ function expandIpv6(address) {
 
 // One IPv6 subscriber usually holds a whole /64, so keying on the full
 // address would let a single visitor rotate through endless fresh budgets.
-function normalizeClientAddress(raw) {
+function normalizeClientAddress(raw, hextetsKept) {
   let address = String(raw).trim();
   if (address.startsWith('[') && address.includes(']')) {
     address = address.slice(1, address.indexOf(']'));
@@ -24,18 +24,23 @@ function normalizeClientAddress(raw) {
   const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(address);
   if (mapped) return mapped[1];
   const hextets = expandIpv6(address);
-  return hextets ? `${hextets.slice(0, 4).join(':')}::/64` : address;
+  return hextets ? `${hextets.slice(0, hextetsKept).join(':')}::/${hextetsKept * 16}` : address;
 }
 
-function clientUsageKey(req) {
+function clientKey(req, hextetsKept) {
   const cfIp = req.get('cf-connecting-ip');
-  if (cfIp) return `cf:${normalizeClientAddress(cfIp)}`;
+  if (cfIp) return `cf:${normalizeClientAddress(cfIp, hextetsKept)}`;
   const forwarded = (req.get('x-forwarded-for') || '').split(',')[0].trim();
-  if (forwarded) return `xff:${normalizeClientAddress(forwarded)}`;
+  if (forwarded) return `xff:${normalizeClientAddress(forwarded, hextetsKept)}`;
   const realIp = req.get('x-real-ip');
-  if (realIp) return `real:${normalizeClientAddress(realIp)}`;
+  if (realIp) return `real:${normalizeClientAddress(realIp, hextetsKept)}`;
   const socketIp = req.ip || req.socket?.remoteAddress;
-  return `socket:${socketIp ? normalizeClientAddress(socketIp) : 'unknown'}`;
+  return `socket:${socketIp ? normalizeClientAddress(socketIp, hextetsKept) : 'unknown'}`;
 }
 
-module.exports = { clientUsageKey };
+const clientUsageKey = (req) => clientKey(req, 4);
+
+// One customer may hold a whole /48, whose 65,536 /64s are enough to try every room code.
+const clientNetworkKey = (req) => clientKey(req, 3);
+
+module.exports = { clientUsageKey, clientNetworkKey };

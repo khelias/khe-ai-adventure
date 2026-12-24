@@ -5,3 +5,4 @@ export interface UsageRequest {
 }
 
 export function clientUsageKey(req: UsageRequest): string
+export function clientNetworkKey(req: UsageRequest): string
