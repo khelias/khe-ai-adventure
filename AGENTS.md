@@ -235,8 +235,8 @@ devDependencies, GitHub Actions minor and patch updates, digests and pins
 (`renovate.json`, the image scanner and `@khelias/ui` excepted), and
 every merge to `main` publishes images that the pin App deploys. An npm or
 Actions update is raised only once its release is three days old (seven days
-for Grype). Lock file maintenance is not held by that, so its weekly PR
-waits for a merge by hand. The way
+for Grype). Lock file
+maintenance is off (`renovate.json` says why). The way
 back from a bad one is to revert its commit on `main` and push, which
 publishes and pins the previous code; when that is too slow, the `sha-`
 rollback above.
