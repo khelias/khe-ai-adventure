@@ -23,7 +23,7 @@
     "preeval:check": "npm run proxy:install"
   },
   "dependencies": {
-    "@khelias/ui": "0.16.0",
+    "@khelias/ui": "0.18.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "uqr": "0.1.3"
