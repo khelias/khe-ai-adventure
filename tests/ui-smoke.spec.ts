@@ -185,6 +185,23 @@ test('a pawn moved to a side counts when the time runs out before Ready', async 
   await expect(tv.locator('.standing')).toHaveCount(2)
 })
 
+test('a language from a link is shown and not stored, and a press is remembered', async ({ browser }) => {
+  const page = await open(browser, PHONE, '/?lang=en')
+  const html = page.locator('html')
+  const stored = () => page.evaluate(() => localStorage.getItem('app_locale'))
+  await expect(html).toHaveAttribute('lang', 'en')
+  expect(await stored()).toBeNull()
+  await page.goto('/')
+  await expect(html).toHaveAttribute('lang', 'et')
+
+  await page.locator('[data-lang-option="en"]').click()
+  await expect(html).toHaveAttribute('lang', 'en')
+  await expect(page).toHaveURL(/\?lang=en$/)
+  expect(await stored()).toBe('en')
+  await page.goto('/')
+  await expect(html).toHaveAttribute('lang', 'en')
+})
+
 test('one phone goes round the table to the end', async ({ browser }) => {
   const page = await open(browser, PHONE, '/?lang=en')
   await press(page, 'One phone, passed round')
