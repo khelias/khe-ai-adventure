@@ -50,6 +50,7 @@ server and the product docs.
 ## More
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) - the parts, what a round does, security and deployment
+- [docs/](docs/README.md) - every document, with a line on each
 - [docs/building-with-ai.md](docs/building-with-ai.md) - what a game with an AI in it has to
   consider, with our own numbers and mistakes
 - [docs/predicaments.md](docs/predicaments.md) - how a trouble is written, and why
