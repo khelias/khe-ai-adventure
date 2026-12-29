@@ -3,6 +3,8 @@ import { roomHref } from '@khelias/ui/rooms'
 import type { Language } from '../../proxy/game/types'
 import { STRINGS } from '../strings'
 
+export const CODE_HREF = 'https://github.com/khelias/khe-ai-adventure'
+
 interface AppSiteHeaderProps {
   language: Language
   onLanguageChange: (next: Language) => void
@@ -19,6 +21,7 @@ export function AppSiteHeader({ language, onLanguageChange }: AppSiteHeaderProps
       rooms={{ current: 'adventure', locale: language }}
       context={{ title: strings.appTitle }}
       product={{ root: '/adventure/' }}
+      code={{ href: CODE_HREF }}
       locales={[
         { code: 'et', label: 'ET', attrs: { title: 'Eesti keel' } },
         { code: 'en', label: 'EN', attrs: { title: 'English' } },

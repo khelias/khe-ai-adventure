@@ -49,7 +49,7 @@ product docs; infrastructure is in `khe-homelab`.
   package's. The
   footer is `<SiteFooter>` from the same package
   ([estate ADR-014](https://github.com/khelias/khe-architecture/blob/main/decisions/014-shared-ui-packages.md) point 7):
-  `App.tsx` passes the Games room, GitHub, LinkedIn, Privacy and the hosting line, and
+  `App.tsx` passes the game's own code, the Games room, LinkedIn, Privacy and the hosting line, and
   `src/index.css` sets its `--khe-footer-*` values.
 - The look follows the KHE family layer
   ([estate ADR-035](https://github.com/khelias/khe-architecture/blob/main/decisions/035-family-shell-and-design-check-with-its-exceptions.md)):

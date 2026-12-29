@@ -137,7 +137,7 @@ h1 { font-size: var(--big); line-height: 1.08; font-weight: 700; letter-spacing:
 .app--home .words:not(.words--home) { padding-top: 32px; }
 .app--home .table { position: absolute; }
 .app--home .site-header { --khe-header-suffix: #e5ad5e; }
-.site-footer { width: 100%; padding: 1rem var(--side) calc(1.2rem + env(safe-area-inset-bottom)); --khe-footer-font: var(--sans); --khe-footer-border: var(--cream-veil); --khe-footer-text: #b9add6; --khe-footer-text-hover: var(--cream); --khe-footer-focus: var(--gold); }
+.site-footer { width: 100%; padding: 1rem var(--side) calc(1.2rem + env(safe-area-inset-bottom)); --khe-footer-font: var(--sans); --khe-footer-border: var(--cream-veil); --khe-footer-text: #b9add6; --khe-footer-text-hover: var(--cream); --khe-footer-focus: var(--gold); --khe-footer-code-bg: var(--cream-veil); }
 .words--home { position: absolute; left: 50%; top: 26%; width: min(86%, 24rem); transform: translateX(-50%); text-align: center; gap: 10px; }
 .words--home p { width: 74%; margin-inline: auto; }
 .home__pawns { position: absolute; left: 50%; top: 46%; height: 15%; display: flex; gap: 26px; transform: translateX(-50%); }

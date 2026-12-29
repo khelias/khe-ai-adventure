@@ -24,6 +24,12 @@ describe('AppSiteHeader', () => {
     assert.match(render('et'), /<header[^>]*data-khe-product="\/adventure\/"/)
   })
 
+  it('links the game\'s own code in the header and in the menu', () => {
+    for (const part of ['site-header__code', 'site-header__menu-code']) {
+      assert.match(render('et'), new RegExp(`<a class="${part}" href="https://github\\.com/khelias/khe-ai-adventure"[^>]*>.*?Kood GitHubis`))
+    }
+  })
+
   it('leads the mark to the khe.ee front page in the chosen language', () => {
     assert.match(render('en'), /<a class="site-header__brand[^"]*" href="https:\/\/khe\.ee\/\?lang=en" aria-label="KHE\.ee home page"/)
   })

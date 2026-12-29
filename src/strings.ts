@@ -96,7 +96,7 @@ interface Strings {
   refusals: Partial<Record<Refusal | 'gone' | 'offline' | 'busy' | 'guesses' | 'unchecked' | 'noCode', string>>
   homeAria: string
   languageLabel: string
-  footer: { label: string; privacy: string; hosting: string }
+  footer: { label: string; code: string; privacy: string; hosting: string }
 }
 
 const et: Strings = {
@@ -214,7 +214,7 @@ const et: Strings = {
   },
   homeAria: 'KHE.ee avaleht',
   languageLabel: 'Keel',
-  footer: { label: 'Lehe lingid', privacy: 'Privaatsus', hosting: 'Töötab koduserveris Eestis' },
+  footer: { label: 'Lehe lingid', code: 'Kood GitHubis', privacy: 'Privaatsus', hosting: 'Töötab koduserveris Eestis' },
 }
 
 const en: Strings = {
@@ -332,7 +332,7 @@ const en: Strings = {
   },
   homeAria: 'KHE.ee home page',
   languageLabel: 'Language',
-  footer: { label: 'Page links', privacy: 'Privacy', hosting: 'Runs on a home server in Estonia' },
+  footer: { label: 'Page links', code: 'Code on GitHub', privacy: 'Privacy', hosting: 'Runs on a home server in Estonia' },
 }
 
 export const STRINGS: Record<Language, Strings> = { et, en }

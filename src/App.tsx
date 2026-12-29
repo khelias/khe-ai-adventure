@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SiteFooter } from '@khelias/ui/react'
 import { ROOMS, roomHref } from '@khelias/ui/rooms'
 import type { Language } from '../proxy/game/types'
-import { AppSiteHeader } from './components/AppSiteHeader'
+import { AppSiteHeader, CODE_HREF } from './components/AppSiteHeader'
 import { hrefWithLanguage, keepUrlLanguage, loadInitialLanguage, persistLanguagePreference } from './i18n/language'
 import { useRoom, type Room } from './room/useRoom'
 import { Home } from './screens/Home'
@@ -115,9 +115,9 @@ export default function App() {
       <SiteFooter
         label={strings.footer.label}
         home={{ label: 'KHE.ee', href: roomHref('home', language) }}
+        code={{ label: strings.footer.code, href: CODE_HREF }}
         links={[
           { label: gamesRoom?.name[language] ?? 'KHE Games', href: roomHref('games', language) },
-          { label: 'GitHub', href: 'https://github.com/khelias/khe-ai-adventure', icon: 'github' },
           { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kaido-henrik-elias/', icon: 'linkedin' },
           { label: strings.footer.privacy, href: hrefWithLanguage('/privacy', language) },
         ]}
