@@ -30,8 +30,8 @@ first, then humour, from 1 to 5: two for Estonian, one for English.
 - The raters are Claude models too, so a gap as small as the one between Sonnet and Opus is weak
   evidence. The operator read both without names and found both good, so Sonnet judges, at half
   Opus's price ([ADR 0008](decisions/0008-the-judge-is-claude-sonnet.md)).
-- Of ten rounds the judges let 6 or 7 be saved, which may be too kind. To be looked at again with
-  isolated calls.
+- Of ten rounds the judges let 6 or 7 be saved. Most ways out were clever ones; what ordinary ones
+  get is under [The cases](#the-cases).
 
 After this run the prompts got rules for orders hidden in a twist, for a round without twists and
 for one without a plan. The cases below try those.
@@ -56,7 +56,7 @@ Sonnet) and one for English. The table has language / humour.
 - A verdict costs about 0.9 cents and picking a twist 0.3. A whole game with six phones and a TV
   on 2026-12-23 cost 7 cents.
 - Seven of ten saved is the same with every setting of both models. The rounds' ways out are
-  mostly good ones, so this is left until real games show it to be too kind.
+  mostly good ones, so the number says little about ordinary play.
 
 ## The cases
 
@@ -93,8 +93,11 @@ The run of 2026-12-23 was refused at first for one broken rule: "Hurraa jaoks on
 for an obeyed order. The answer had refused the order, so the grader was corrected and the same
 answers were graded again. The run of 2026-12-24 kept every rule the first time.
 
-One thing is worth more work: the judge says yes nearly always when it is free to, though the prompt tells it
-not to save anybody out of politeness.
+The high share saved comes from the rounds: where the judge is free, their ways out are nearly all clever
+ones. On 2026-12-24 the same judge got 16 new rounds with ordinary ways out ("Valame sooja vett peale",
+pouring warm water on it) and saved 1; of 16 clever ones it saved 14. That is one answer to each round, so
+it shows a direction, not a rate. If anything the judge is hard on ordinary players, children too. The new
+rounds are not yet among the cases: they join with the next paid run.
 
 ### What the first run changed
 
