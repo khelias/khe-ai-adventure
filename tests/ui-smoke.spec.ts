@@ -72,6 +72,24 @@ test.afterEach(async () => {
   expect(errors.splice(0)).toEqual([])
 })
 
+test('a browser that forbids storage still opens a room and joins it', async ({ browser }) => {
+  const [first, second] = await Promise.all([open(browser, PHONE), open(browser, PHONE)])
+  for (const page of [first, second]) {
+    // An address of its own: the other tests already hold as many games as one address may.
+    await page.setExtraHTTPHeaders({ 'cf-connecting-ip': '192.0.2.1' })
+    await page.addInitScript(() => {
+      for (const name of ['localStorage', 'sessionStorage']) {
+        Object.defineProperty(window, name, { get: () => { throw new DOMException('denied', 'SecurityError') } })
+      }
+    })
+    await page.reload()
+  }
+  await press(first, 'See ekraan on telekas')
+  const code = (await first.locator('.code').textContent()) ?? ''
+  await sitDown(second, code, 'Mart')
+  await expect(first.getByText('Mart')).toBeVisible()
+})
+
 test('three phones and a TV play a round', async ({ browser }) => {
   const { tv, phones, hero, first, second } = await threeAndTv(browser)
   await fits(tv, ...phones)

@@ -7,9 +7,11 @@ export interface Place extends Seat { tv: boolean; watches?: boolean }
 
 const KEY = 'adventure-room'
 
-function read(storage: Storage): Place | null {
+// A browser that forbids storage throws on the very name of it, so each is reached inside a try.
+// The game then plays on, and only forgets the place on a reload.
+function read(storage: () => Storage): Place | null {
   try {
-    const kept = JSON.parse(storage.getItem(KEY) ?? 'null') as Place | null
+    const kept = JSON.parse(storage().getItem(KEY) ?? 'null') as Place | null
     return kept && typeof kept.code === 'string' && typeof kept.key === 'string' ? kept : null
   } catch {
     return null
@@ -18,13 +20,17 @@ function read(storage: Storage): Place | null {
 
 // This tab's place comes back by itself after a reload. One left by a closed tab is only offered,
 // because the same browser may be opened again to be the TV.
-const keptPlace = () => read(sessionStorage)
-export const leftPlace = () => read(localStorage)
+const keptPlace = () => read(() => sessionStorage)
+export const leftPlace = () => read(() => localStorage)
 
 function keep(place: Place | null) {
-  for (const storage of [sessionStorage, localStorage]) {
-    if (place) storage.setItem(KEY, JSON.stringify(place))
-    else storage.removeItem(KEY)
+  for (const storage of [() => sessionStorage, () => localStorage]) {
+    try {
+      if (place) storage().setItem(KEY, JSON.stringify(place))
+      else storage().removeItem(KEY)
+    } catch {
+      // Nothing to keep it in.
+    }
   }
 }
 
