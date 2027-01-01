@@ -495,6 +495,48 @@ test('two players share a phone, and nobody sees the other write', async ({ brow
   await fits(a, b)
 })
 
+test('the back gesture leads from the code to the start, and from there out', async ({ browser }) => {
+  const page = await open(browser, PHONE)
+  const start = page.getByRole('button', { name: 'Igaühel oma telefon' })
+  const before = await page.evaluate(() => window.history.length)
+  for (const way of ['gesture', 'button', 'gesture']) {
+    await press(page, 'Mul on kood')
+    await expect(page.getByRole('textbox', { name: 'Mängu kood' })).toBeVisible()
+    if (way === 'gesture') await page.goBack()
+    else await press(page, 'Tagasi')
+    await expect(start).toBeVisible()
+    await expect.poll(() => page.evaluate(() => window.history.state === 'guard')).toBe(false)
+  }
+  expect(await page.evaluate(() => window.history.length)).toBe(before + 1)
+  // A reload begins at the start, and the way out from there is one step again.
+  await press(page, 'Mul on kood')
+  await page.reload()
+  await expect(start).toBeVisible()
+  await expect.poll(() => page.evaluate(() => window.history.state === 'guard')).toBe(false)
+})
+
+test('who goes back from a code that was sent is not taken into the room after it', async ({ browser }) => {
+  const host = await open(browser, PHONE)
+  await press(host, 'Igaühel oma telefon')
+  await write(host, 'Mart', 'Liitu')
+  const code = (await host.locator('.code').textContent()) ?? ''
+  const page = await open(browser, PHONE)
+  let answer = () => {}
+  const asked = new Promise<void>((done) => { answer = done })
+  await page.route('**/join', async (route) => { await asked; await route.continue() })
+  await press(page, 'Mul on kood')
+  await page.getByRole('textbox', { name: 'Mängu kood' }).fill(code)
+  await press(page, 'Liitu')
+  await page.goBack()
+  const start = page.getByRole('button', { name: 'Igaühel oma telefon' })
+  await expect(start).toBeEnabled()
+  const answered = page.waitForResponse('**/join')
+  answer()
+  await answered
+  await page.waitForTimeout(300)
+  await expect(start).toBeVisible()
+})
+
 test('leaving asks first, from the button and from the back gesture, and the way back is kept', async ({ browser }) => {
   const page = await open(browser, PHONE)
   await press(page, 'Igaühel oma telefon')

@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import type { Language, Mode } from '../../proxy/game/types'
 import { CODE_LENGTH } from '../limits'
 import { createRoom, joinRoom, type Outcome } from '../room/connection'
 import { leftPlace, type Place } from '../room/useRoom'
 import type { Strings } from '../strings'
 import { Pawn, Table } from '../table/Table'
+import { useBackGuard } from '../useBackGuard'
 import { Refused } from './parts'
 
 // The code in the TV's link is taken once, so leaving that game leads to the start.
@@ -29,10 +30,21 @@ export function Home({ language, strings, online, onEnter }: {
   const [outcome, setOutcome] = useState<Outcome | 'noCode'>(null)
   const [busy, setBusy] = useState(false)
   const [left] = useState(leftPlace)
+  // Counts up when the code is left: the answer to a code sent before that is not waited for.
+  const attempt = useRef(0)
+  const toStart = () => {
+    attempt.current += 1
+    setBusy(false)
+    setJoining(false)
+    setOutcome(null)
+  }
+  useBackGuard(joining, toStart)
 
   const enter = async (asking: ReturnType<typeof joinRoom>, tv: boolean) => {
     setBusy(true)
+    const mine = attempt.current
     const seat = await asking
+    if (mine !== attempt.current) return
     setBusy(false)
     if (seat === 'gone') setOutcome('noCode')
     else if (typeof seat === 'string') setOutcome(seat)
@@ -72,7 +84,7 @@ export function Home({ language, strings, online, onEnter }: {
           <Refused outcome={outcome} strings={strings} />
           <button type="submit" className="btn" disabled={busy || code.length !== CODE_LENGTH}>{strings.join}</button>
           <button type="button" className="btn btn--quiet" disabled={busy || code.length !== CODE_LENGTH} onClick={() => join(true)}>{strings.thisIsTv}</button>
-          <button type="button" className="link" onClick={() => { setJoining(false); setOutcome(null) }}>{strings.back}</button>
+          <button type="button" className="link" onClick={toStart}>{strings.back}</button>
         </form>
       </div>
     )
