@@ -71,12 +71,8 @@ product docs; infrastructure is in `khe-homelab`.
   tall, as every TV is: the place on the left, words on the right; `.app--tv` only makes the
   words large. A phone, a TV and a shared phone use the same phase components in
   `src/screens/Play.tsx`.
-- The analytics consent banner is khe-sites', loaded unstamped from the
-  games.khe.ee root (`/assets/analytics-consent.js` in `index.html`, kept
-  out of the bundle by `vite-ignore`), proxied to games.khe.ee by the dev
-  server and stubbed in the browser tests; `src/index.css` shows it on the
-  start screen only
-  ([estate ADR-019](https://github.com/khelias/khe-architecture/blob/main/decisions/019-consent-banner-from-the-origin-root.md)).
+- No page loads a statistics script: openings are counted in front of the site
+  ([estate ADR-061](https://github.com/khelias/khe-architecture/blob/main/decisions/061-one-statistics-tool-counts-every-public-site-at-the-edge.md)).
 
 ## Commands
 

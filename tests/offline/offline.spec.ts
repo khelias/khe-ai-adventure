@@ -41,12 +41,9 @@ async function deployNewWorker(page: Page, edit: (source: string) => string = (s
   return `adventure-shell-${next}`
 }
 
-test.beforeEach(async ({ context }) => {
+test.beforeEach(() => {
   rmSync(SERVED_DIR, { recursive: true, force: true })
   cpSync(BUILD_DIR, SERVED_DIR, { recursive: true })
-  await context.route('**/assets/analytics-consent.js', (route) =>
-    route.fulfill({ contentType: 'application/javascript', body: '' }),
-  )
 })
 
 test('the manifest, the icons and the product view are in place', async ({ page, request }) => {
@@ -121,12 +118,6 @@ test('going back over a language change keeps the chosen language in the address
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 
-test('a consent script that never answers does not hold the app back', async ({ page }) => {
-  await openControlled(page)
-  await page.route('**/assets/analytics-consent.js', () => undefined)
-  await page.reload({ waitUntil: 'commit' })
-  await expect(page.getByRole('heading', { name: TITLE })).toBeVisible()
-})
 
 test('the server stays out of the cache', async ({ page }) => {
   await openControlled(page)
