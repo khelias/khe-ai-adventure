@@ -50,13 +50,14 @@ async function write(page: Page, text: string, button: string) {
   await press(page, button)
 }
 
+// One address may hold only so many games at a time.
 let tables = 0
+const ownAddress = (page: Page) => page.setExtraHTTPHeaders({ 'cf-connecting-ip': `198.51.100.${++tables}` })
 
 // Three phones and a TV as far as the first round's trouble.
 async function threeAndTv(browser: Browser) {
   const [tv, ...phones] = await Promise.all([open(browser, TV), open(browser, PHONE), open(browser, PHONE), open(browser, { width: 375, height: 667 })])
-  // One address may hold only so many games at a time.
-  await tv.setExtraHTTPHeaders({ 'cf-connecting-ip': `198.51.100.${++tables}` })
+  await ownAddress(tv)
   await press(tv, 'See ekraan on telekas')
   const code = (await tv.locator('.code').textContent()) ?? ''
   expect(code).toMatch(/^[B-Z]{4}$/)
@@ -324,6 +325,133 @@ test('one phone goes round the table to the end', async ({ browser }) => {
   await fits(page)
   await press(page, 'New game')
   await expect(page.getByRole('heading', { name: "Who's playing?" })).toBeVisible()
+})
+
+// The server answers a name only when it is let go, so what is typed meanwhile is the next one.
+async function slowNames(page: Page) {
+  const sent: string[] = []
+  const answer: Record<string, () => void> = {}
+  const held = (name: string) => new Promise<void>((done) => { answer[name] = done })
+  let slow = true
+  await page.route('**/act', async (route) => {
+    const action = route.request().postDataJSON() as { type: string; name: string }
+    if (action.type === 'join') {
+      sent.push(action.name)
+      if (slow) await held(action.name)
+    }
+    await route.continue()
+  })
+  const letGo = () => {
+    slow = false
+    for (const done of Object.values(answer)) done()
+  }
+  return { sent, answer, letGo }
+}
+
+const PLAYERS = ['Mari', 'Kristjan', 'Liisbet']
+const seated = (page: Page) => page.locator('.players li > span')
+
+for (const how of ['Enter', 'the button']) {
+  test(`names typed one after another with ${how} stay whole when the server is slow`, async ({ browser }) => {
+    const page = await open(browser, PHONE)
+    await ownAddress(page)
+    await press(page, 'Üks telefon käib ringi')
+    const { sent, letGo } = await slowNames(page)
+    const field = page.getByRole('textbox', { name: 'Mängija nimi' })
+    for (const name of PLAYERS) {
+      await field.pressSequentially(name)
+      if (how === 'Enter') await field.press('Enter')
+      else await press(page, 'Lisa mängija')
+      await expect(field).toHaveValue('')
+    }
+    await field.pressSequentially('Ka')
+    await expect.poll(() => sent).toEqual(['Mari'])
+    letGo()
+    await expect(seated(page)).toHaveText(PLAYERS)
+    await field.pressSequentially('ti')
+    await expect(field).toHaveValue('Kati')
+    expect(sent).toEqual(PLAYERS)
+  })
+}
+
+test('names typed on an own phone while the first is on its way are kept', async ({ browser }) => {
+  const page = await open(browser, PHONE)
+  await ownAddress(page)
+  await press(page, 'Igaühel oma telefon')
+  const { sent, answer, letGo } = await slowNames(page)
+  await page.getByRole('textbox', { name: 'Sinu nimi' }).focus()
+  await page.keyboard.type('Mari')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('Kristjan')
+  await page.keyboard.press('Enter')
+  await expect.poll(() => sent).toEqual(['Mari'])
+  answer.Mari!()
+  await expect(seated(page)).toHaveText(['Mari'])
+  // The screen has changed under the one who types.
+  await page.keyboard.type('Liis')
+  letGo()
+  await expect(seated(page)).toHaveText(['Mari', 'Kristjan'])
+  await page.keyboard.type('bet')
+  await expect(page.getByRole('textbox', { name: 'Mängija nimi' })).toHaveValue('Liisbet')
+  await page.keyboard.press('Enter')
+  await expect(seated(page)).toHaveText(PLAYERS)
+  expect(sent).toEqual(PLAYERS)
+  // Nothing left to add, so the field is put away.
+  await expect(page.getByRole('textbox')).toHaveCount(0)
+})
+
+test('whoever leaves takes along the names that were not sent yet', async ({ browser }) => {
+  const page = await open(browser, PHONE)
+  await ownAddress(page)
+  await press(page, 'Üks telefon käib ringi')
+  const { sent, letGo } = await slowNames(page)
+  const field = page.getByRole('textbox', { name: 'Mängija nimi' })
+  for (const name of PLAYERS) {
+    await field.pressSequentially(name)
+    await field.press('Enter')
+  }
+  await press(page, 'Lahku mängust')
+  await page.getByRole('dialog').getByRole('button', { name: 'Lahku mängust' }).click()
+  await expect(page.getByRole('heading', { name: 'Päästeplaan' })).toBeVisible()
+  const answered = page.waitForResponse('**/act')
+  letGo()
+  await answered
+  await page.evaluate(() => new Promise((done) => setTimeout(done, 300)))
+  expect(sent).toEqual(['Mari'])
+})
+
+test('a refused name comes back to an empty field, and is told by name when another is being typed', async ({ browser }) => {
+  const page = await open(browser, PHONE)
+  await ownAddress(page)
+  await press(page, 'Üks telefon käib ringi')
+  const field = page.getByRole('textbox', { name: 'Mängija nimi' })
+  await write(page, 'Mari', 'Lisa mängija')
+  await expect(seated(page)).toHaveText(['Mari'])
+
+  await field.fill('mari')
+  await field.press('Enter')
+  await expect(page.getByRole('alert')).toHaveText('Sellise nimega mängija juba on.')
+  await expect(field).toHaveValue('mari')
+
+  // The next name takes the place of the one that came back.
+  await page.keyboard.type('Liisbet')
+  await expect(field).toHaveValue('Liisbet')
+  await expect(page.getByRole('alert')).toHaveText('mari: Sellise nimega mängija juba on.')
+  await field.fill('mari')
+
+  const { letGo } = await slowNames(page)
+  await field.press('Enter')
+  await field.pressSequentially('Kris')
+  await expect(page.getByRole('button', { name: 'Alusta mängu' })).toBeDisabled()
+  letGo()
+  await expect(page.getByRole('alert')).toHaveText('mari: Sellise nimega mängija juba on.')
+  await fits(page)
+  await field.pressSequentially('tjan')
+  await field.press('Enter')
+  await expect(seated(page)).toHaveText(['Mari', 'Kristjan'])
+  await expect(page.getByRole('alert')).toHaveText('mari: Sellise nimega mängija juba on.')
+  await field.pressSequentially('L')
+  await expect(page.getByRole('alert')).toHaveCount(0)
 })
 
 test('two players share a phone, and nobody sees the other write', async ({ browser }) => {

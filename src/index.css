@@ -103,6 +103,7 @@ h1 { font-size: var(--big); line-height: 1.08; font-weight: 700; letter-spacing:
 .link:active { opacity: 0.6; }
 .refused { color: var(--gold); font-size: 1.05rem; font-weight: 600; }
 .refused:empty { display: none; }
+.refused span { display: block; }
 
 .field, .say textarea {
   width: 100%;
