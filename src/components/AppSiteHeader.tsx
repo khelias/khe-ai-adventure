@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { wireRoomsMenu } from '@khelias/ui/back'
 import { SiteHeader } from '@khelias/ui/react'
 import { roomHref } from '@khelias/ui/rooms'
 import type { Language } from '../../proxy/game/types'
@@ -15,6 +17,8 @@ interface AppSiteHeaderProps {
 // the language show (estate ADR-035 point 11).
 export function AppSiteHeader({ language, onLanguageChange }: AppSiteHeaderProps) {
   const strings = STRINGS[language]
+  // The phone's "Back" closes the rooms menu. Here, since a room has no header.
+  useEffect(() => wireRoomsMenu(), [])
   return (
     <SiteHeader
       brand={{ href: roomHref('home', language), label: strings.homeAria }}

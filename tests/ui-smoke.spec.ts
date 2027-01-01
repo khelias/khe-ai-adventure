@@ -515,6 +515,48 @@ test('the back gesture leads from the code to the start, and from there out', as
   await expect.poll(() => page.evaluate(() => window.history.state === 'guard')).toBe(false)
 })
 
+test('back closes the rooms menu first, and the code screen after it', async ({ browser }) => {
+  const page = await open(browser, PHONE)
+  // The frame shows to those who come from khe.ee.
+  await page.evaluate(() => document.documentElement.removeAttribute('data-khe-view'))
+  const menu = page.locator('#khe-rooms')
+  const code = page.getByRole('textbox', { name: 'Mängu kood' })
+  // The browser tells of an open or a closed menu a moment after it shows.
+  const toggled = async (act: () => Promise<void>) => {
+    const told = page.evaluate(() => new Promise<void>((done) => { document.addEventListener('toggle', () => done(), { capture: true, once: true }) }))
+    await act()
+    await told
+  }
+  const openMenu = async () => {
+    await toggled(() => page.locator('.site-header__rooms').click())
+    await expect(menu).toBeVisible()
+  }
+  await press(page, 'Mul on kood')
+  await openMenu()
+  await page.goBack()
+  await expect(menu).toBeHidden()
+  await expect(code).toBeVisible()
+  await openMenu()
+  await toggled(() => page.keyboard.press('Escape'))
+  await expect(menu).toBeHidden()
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Igaühel oma telefon' })).toBeVisible()
+  // A menu closed on the code screen leaves no empty step there either.
+  await press(page, 'Mul on kood')
+  await openMenu()
+  await toggled(() => page.keyboard.press('Escape'))
+  await press(page, 'Tagasi')
+  await expect.poll(() => page.evaluate(() => JSON.stringify(window.history.state)?.includes('guard') ?? false)).toBe(false)
+  // The header is a new one after a room.
+  await press(page, 'Igaühel oma telefon')
+  await write(page, 'Mart', 'Liitu')
+  await page.goBack()
+  await page.getByRole('dialog').getByRole('button', { name: 'Lahku' }).click()
+  await openMenu()
+  await page.goBack()
+  await expect(menu).toBeHidden()
+})
+
 test('who goes back from a code that was sent is not taken into the room after it', async ({ browser }) => {
   const host = await open(browser, PHONE)
   await press(host, 'Igaühel oma telefon')
