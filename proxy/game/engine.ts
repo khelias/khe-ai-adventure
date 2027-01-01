@@ -58,6 +58,8 @@ export interface Game {
   best: { text: string; by: string; laugh: number } | null
   // Devices with an open connection.
   online: Set<string>
+  // Devices that chose to leave a game that is on.
+  left: Set<string>
   // The device that started the room.
   host: string | null
   nextId: number
@@ -68,7 +70,7 @@ export interface Dice { random: () => number; now: () => number }
 export function newGame(code: string, mode: Mode, language: Language, kids: boolean): Game {
   return {
     code, mode, language, kids, phase: 'lobby', until: null, players: [], order: [], round: null,
-    used: new Set(), lastJudges: [], best: null, online: new Set(), host: null, nextId: 1,
+    used: new Set(), lastJudges: [], best: null, online: new Set(), left: new Set(), host: null, nextId: 1,
   }
 }
 
@@ -121,11 +123,17 @@ function hasDone(game: Game, player: Player): boolean {
   return false
 }
 
-// Moves on when everyone who is still here has done their part.
+const isHere = (game: Game, p: Player) => game.online.has(p.device) && !game.left.has(p.device)
+
+// The rescuer is waited for even when away, since a phone may lock while they think and a round
+// without a plan is spoiled, but not when they chose to leave. The phase's clock bounds the wait.
+const isWaitedFor = (game: Game, p: Player) =>
+  !hasDone(game, p) && (isHere(game, p) || (p.id === game.round?.rescuer && !game.left.has(p.device)))
+
+// Moves on when nobody is waited for any more, if there is anybody here to go on.
 function settle(game: Game, dice: Dice) {
   if (game.mode !== 'phones' || (game.phase !== 'write' && game.phase !== 'answer')) return
-  const here = game.players.filter((p) => game.online.has(p.device))
-  if (here.length > 0 && here.every((p) => hasDone(game, p))) close(game, dice)
+  if (game.players.some((p) => isHere(game, p)) && !game.players.some((p) => isWaitedFor(game, p))) close(game, dice)
 }
 
 // Ends the phase with what there is.
@@ -156,8 +164,10 @@ export function tick(game: Game, dice: Dice): boolean {
 }
 
 export function setOnline(game: Game, device: string, online: boolean, dice: Dice) {
-  if (online) game.online.add(device)
-  else game.online.delete(device)
+  if (online) {
+    game.online.add(device)
+    game.left.delete(device)
+  } else game.online.delete(device)
   settle(game, dice)
 }
 
@@ -179,7 +189,7 @@ function mayGoOn(game: Game, device: string): boolean {
   if (phase === 'bet') return round.bets.size === game.players.length - 1
   if (phase !== 'trouble' && phase !== 'reveal') return false
   const rescuer = game.players.find((p) => p.id === round.rescuer)
-  return !rescuer || rescuer.device === device || !game.online.has(rescuer.device)
+  return !rescuer || rescuer.device === device || !isHere(game, rescuer)
 }
 
 // The text an action would put on somebody's screen, for the screening call before it is applied.
@@ -194,6 +204,8 @@ export function act(game: Game, device: string, action: Action, dice: Dice): Ref
   const plays = game.players.some((p) => p.device === device)
   const { round } = game
   const lobby = game.phase === 'lobby'
+  // Whoever does something has not left, whatever another tab on the same seat said.
+  if (action.type !== 'leave') game.left.delete(device)
 
   switch (action.type) {
     case 'join': {
@@ -218,10 +230,16 @@ export function act(game: Game, device: string, action: Action, dice: Dice): Ref
       return null
     }
     case 'leave': {
-      if (!lobby) return 'started'
+      // The place stays in a game that is on; the table only stops waiting for its player.
+      if (!lobby) {
+        if (!owns(action.player)) return 'started'
+        game.left.add(device)
+        settle(game, dice)
+        return null
+      }
       // Anyone at the table may clear the place of somebody who has gone home; who started the
       // room, any place.
-      const left = game.players.some((p) => p.id === action.player && !game.online.has(p.device))
+      const left = game.players.some((p) => p.id === action.player && !isHere(game, p))
       if (!owns(action.player) && !(plays && left) && device !== game.host) return 'notYours'
       game.players = game.players.filter((p) => p.id !== action.player)
       return null
@@ -345,7 +363,7 @@ export function viewFor(game: Game, device: string, dice: Dice): RoomView {
     left: game.until === null ? null : Math.max(0, game.until - dice.now()),
     lasts: lasts(game),
     players: game.players.map((p) => ({
-      id: p.id, name: p.name, color: p.color, score: p.score, done: hasDone(game, p), away: !game.online.has(p.device),
+      id: p.id, name: p.name, color: p.color, score: p.score, done: hasDone(game, p), away: !isHere(game, p), waitedFor: isWaitedFor(game, p),
     })),
     round: round && {
       number: round.number,

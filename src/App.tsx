@@ -58,9 +58,9 @@ function InRoom({ room, tv, strings, onEnter, onLeave }: {
       </div>
     )
   }
-  // In the lobby the places are given up too; in a game the others play on around them.
+  // In the lobby the places are given up; in a game the others play on around them.
   const getUp = () => {
-    if (view?.phase === 'lobby') for (const { id } of view.mine) void room.send({ type: 'leave', player: id })
+    for (const { id } of view?.mine ?? []) void room.send({ type: 'leave', player: id })
     onLeave()
   }
   const outside = view && !tv && view.phase !== 'lobby' && view.mine.length === 0

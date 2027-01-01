@@ -24,8 +24,8 @@ What is interesting inside:
 
 - The server holds the room and shows each device only what that player may know. A secret is
   left out, not hidden.
-- The rules are plain code that knows no network and no AI, and a player who walks away never
-  holds the others up.
+- The rules are plain code that knows no network and no AI, and a player who walks away
+  holds the others up no longer than the phase's clock.
 - The page sends names, short texts and taps, never a prompt.
 - The pictures are a small stage set drawn with Blender from code, put together in the browser.
 

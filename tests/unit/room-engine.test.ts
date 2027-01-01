@@ -188,10 +188,95 @@ void test('a player who vanishes never holds the table', () => {
   setOnline(game, deviceOf(game, c), false, d)
   assert.equal(game.phase, 'picking', 'and not for the one who left')
   putTwist(game, { by: a, text: 'v' }, d)
-  setOnline(game, deviceOf(game, hero), false, d)
+  say(game, hero, 'tee', d); bet(game, a, true, d)
+  setOnline(game, deviceOf(game, b), false, d)
+  assert.equal(game.phase, 'reveal', 'nor for a bet')
+})
+
+void test('a rescuer whose phone locks while thinking has the whole clock for the plan and the way out', () => {
+  const { game, d } = table(3)
+  start(game, d)
+  next(game, d)
+  const hero = rescuer(game), [a, b] = rest(game) as [string, string]
+  const phone = deviceOf(game, hero)
+  say(game, a, 'v', d); say(game, b, 'v', d)
+  d.at += 55_000
+  setOnline(game, phone, false, d)
+  assert.equal(game.phase, 'write', 'the plan is waited for')
+  const waitedFor = () => viewFor(game, 'tv', d).players.filter((p) => p.waitedFor).map((p) => p.id)
+  assert.deepEqual(waitedFor(), [hero], 'and every screen may know it')
+  setOnline(game, phone, true, d)
+  assert.equal(say(game, hero, 'plaan', d), null)
+  assert.equal(game.phase, 'picking')
+  putTwist(game, { by: a, text: 'v' }, d)
+
+  setOnline(game, phone, false, d)
   bet(game, a, true, d); bet(game, b, true, d)
-  assert.equal(game.phase, 'reveal', 'nor for a rescuer who left')
-  assert.equal(game.round!.wayOut, '')
+  assert.equal(game.phase, 'answer', 'the way out is waited for')
+  setOnline(game, phone, true, d)
+  assert.equal(say(game, hero, 'tee', d), null)
+  assert.equal(game.phase, 'reveal')
+  assert.deepEqual([game.round!.plan, game.round!.wayOut], ['plaan', 'tee'])
+})
+
+void test('a rescuer who has left for good holds a phase no longer than its clock', () => {
+  const { game, d } = table(3)
+  start(game, d)
+  next(game, d)
+  const [a, b] = rest(game) as [string, string]
+  setOnline(game, deviceOf(game, rescuer(game)), false, d)
+  const runsOut = (phase: Phase) => {
+    assert.equal(game.phase, phase)
+    d.at = game.until! + GRACE
+    assert.equal(tick(game, d), true)
+  }
+  say(game, a, 'v', d); say(game, b, 'v', d)
+  runsOut('write')
+  putTwist(game, { by: a, text: 'v' }, d)
+  bet(game, a, true, d); bet(game, b, true, d)
+  runsOut('answer')
+  assert.equal(game.phase, 'reveal')
+  assert.deepEqual([game.round!.plan, game.round!.wayOut], ['', ''])
+})
+
+void test('a rescuer who chose to leave the game is not waited for, unless they come back', () => {
+  const { game, d } = table(3)
+  start(game, d)
+  next(game, d)
+  const hero = rescuer(game), [a, b] = rest(game) as [string, string]
+  const phone = deviceOf(game, hero)
+  const leave = (device: string) => act(game, device, { type: 'leave', player: hero }, d)
+  assert.equal(leave(deviceOf(game, a)), 'started', 'nobody leaves for another')
+  say(game, a, 'v', d); say(game, b, 'v', d)
+  assert.equal(leave(phone), null)
+  assert.equal(game.players.length, 3, 'the place stays')
+  assert.equal(game.phase, 'picking', 'at once')
+  setOnline(game, phone, false, d)
+  putTwist(game, { by: a, text: 'v' }, d)
+  setOnline(game, phone, true, d)
+  bet(game, a, true, d)
+  leave(phone)
+  act(game, phone, { type: 'change', player: hero, round: 1, phase: 'answer' }, d)
+  setOnline(game, phone, false, d)
+  bet(game, b, true, d)
+  assert.equal(game.phase, 'answer', 'another tab on the same seat plays on')
+  assert.equal(leave(phone), null)
+  assert.equal(game.phase, 'reveal')
+})
+
+void test('a rescuer who has sent the plan and gone is not waited for, and a table with nobody at it does not close early', () => {
+  const { game, d } = table(3)
+  start(game, d)
+  next(game, d)
+  const hero = rescuer(game), [a, b] = rest(game) as [string, string]
+  say(game, hero, 'plaan', d)
+  setOnline(game, deviceOf(game, hero), false, d)
+  say(game, a, 'v', d)
+  setOnline(game, deviceOf(game, a), false, d)
+  setOnline(game, deviceOf(game, b), false, d)
+  assert.equal(game.phase, 'write', 'nobody is here to go on')
+  setOnline(game, deviceOf(game, a), true, d)
+  assert.equal(game.phase, 'picking')
 })
 
 void test('the rescuer sets the pace until they are gone, and a verdict anyone may leave', () => {

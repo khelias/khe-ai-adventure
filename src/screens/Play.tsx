@@ -3,6 +3,7 @@ import type { Action, PlayerView, RoomView, RoundView } from '../../proxy/game/t
 import type { Outcome } from '../room/connection'
 import type { Room } from '../room/useRoom'
 import { useTimeUp } from '../room/useTimeUp'
+import { useWakeLock } from '../room/useWakeLock'
 import type { Strings } from '../strings'
 import { Pawn, Table, type Standing } from '../table/Table'
 import { Refused, Say, Timer } from './parts'
@@ -49,7 +50,7 @@ function Waiting({ strings, who }: { strings: Strings; who: PlayerView[] }) {
   return (
     <ul className="waiting" aria-label={strings.waiting}>
       {who.map((p) => (
-        <li key={p.id} className={p.done || p.away ? 'is-done' : ''}>
+        <li key={p.id} className={p.waitedFor ? '' : 'is-done'}>
           <Pawn color={p.color} />
           <span>{p.name}</span>
           {p.away ? <small>{strings.away}</small> : null}
@@ -149,8 +150,10 @@ function Bet({ room, view, round, strings, name, player }: TurnProps) {
   )
 }
 
-const Turn = (props: TurnProps) =>
-  props.view.phase === 'answer' && props.player.id !== props.hero.id ? <Bet {...props} /> : <Write {...props} />
+function Turn(props: TurnProps) {
+  useWakeLock()
+  return props.view.phase === 'answer' && props.player.id !== props.hero.id ? <Bet {...props} /> : <Write {...props} />
+}
 
 // The players on this device, one after another; with several of them it goes from hand to hand.
 function Hands(props: Props) {
@@ -216,6 +219,7 @@ function TvWriting({ view, round, strings, room, hero, name }: Props) {
 // One phone going round: whose twist the table laughed at most.
 function TableTwist({ room, round, strings, others }: Props) {
   const [by, setBy] = useState<string | null>(null)
+  useWakeLock()
   return (
     <div className="screen">
       <Table />

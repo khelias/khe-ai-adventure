@@ -53,6 +53,8 @@ export interface PlayerView {
   // Has done what this phase asks of them. What they wrote is not shown.
   done: boolean
   away: boolean
+  // While the table writes and bets: the phase does not end early without them.
+  waitedFor: boolean
 }
 
 export interface RoundView {

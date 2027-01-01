@@ -50,9 +50,13 @@ async function write(page: Page, text: string, button: string) {
   await press(page, button)
 }
 
+let tables = 0
+
 // Three phones and a TV as far as the first round's trouble.
 async function threeAndTv(browser: Browser) {
   const [tv, ...phones] = await Promise.all([open(browser, TV), open(browser, PHONE), open(browser, PHONE), open(browser, { width: 375, height: 667 })])
+  // One address may hold only so many games at a time.
+  await tv.setExtraHTTPHeaders({ 'cf-connecting-ip': `198.51.100.${++tables}` })
   await press(tv, 'See ekraan on telekas')
   const code = (await tv.locator('.code').textContent()) ?? ''
   expect(code).toMatch(/^[B-Z]{4}$/)
@@ -185,6 +189,62 @@ test('what is typed when the time runs out is sent', async ({ browser }) => {
   await write(first, 'a', 'Saada salaja')
   await write(second, 'b', 'Saada salaja')
   await expect(first.getByText('Poolik plaan')).toBeVisible()
+})
+
+test('the screen stays on while a player writes or bets, and may go dark again after', async ({ browser }) => {
+  const { hero, first, second } = await threeAndTv(browser)
+  for (const page of [hero, first]) {
+    await page.evaluate(() => {
+      const held = new Set<object>()
+      Object.assign(window, { held })
+      Object.defineProperty(navigator, 'wakeLock', { value: {
+        request: () => {
+          const lock = { release: () => { held.delete(lock); return Promise.resolve() } }
+          held.add(lock)
+          return Promise.resolve(lock)
+        },
+      } })
+    })
+  }
+  // A phone low on battery refuses it, and the game goes on.
+  await second.evaluate(() => void Object.defineProperty(navigator, 'wakeLock', { value: { request: () => Promise.reject(new DOMException('low battery', 'NotAllowedError')) } }))
+  const held = (page: Page) => expect.poll(() => page.evaluate(() => (window as unknown as { held: Set<object> }).held.size))
+  await held(hero).toBe(0)
+  await press(hero, 'Hakkan mõtlema')
+  await held(hero).toBe(1)
+  await held(first).toBe(1)
+  await hero.evaluate(() => {
+    const show = (state: string) => {
+      Object.defineProperty(document, 'visibilityState', { value: state, configurable: true })
+      document.dispatchEvent(new Event('visibilitychange'))
+    }
+    ;(window as unknown as { held: Set<object> }).held.clear()
+    show('hidden')
+    show('visible')
+  })
+  await held(hero).toBe(1)
+  await write(first, 'a', 'Saada salaja')
+  await held(first).toBe(0)
+  await write(second, 'b', 'Saada salaja')
+  await write(hero, 'plaan', 'Plaan on valmis')
+  await held(first).toBe(1)
+  await held(hero).toBe(1)
+  await press(first, 'Pääseb')
+  await press(first, 'Valmis')
+  await held(first).toBe(0)
+  await write(hero, 'Tere.', 'Saada')
+  await held(hero).toBe(0)
+})
+
+test('a rescuer who leaves in the middle of a round does not hold the others until the clock', async ({ browser }) => {
+  const { hero, first, second } = await threeAndTv(browser)
+  await press(hero, 'Hakkan mõtlema')
+  await write(first, 'a', 'Saada salaja')
+  await write(second, 'b', 'Saada salaja')
+  await press(hero, 'Lahku mängust')
+  await hero.getByRole('dialog').getByRole('button', { name: 'Lahku mängust' }).click()
+  await expect(hero.getByRole('heading', { name: 'Päästeplaan' })).toBeVisible()
+  await expect(first.getByRole('heading', { name: /pääseb/ })).toBeVisible()
 })
 
 test('a pawn moved to a side counts when the time runs out before Ready', async ({ browser }) => {

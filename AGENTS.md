@@ -157,8 +157,10 @@ sticky hover; a tappable's touch feedback is its `:active` rule.
 4. **What a player wrote is in no log line and no error message**, and a name goes to the AI only
    to be screened. khe-homelab's alert matches `proxy: error` and its dashboard `room opened:` and
    `judge ok: what=verdict`.
-5. **A phase never waits for somebody who has gone.** With a phone each every phase has a clock,
-   and a judge that does not answer is replaced by the written one (`rooms.ts`).
+5. **A phase never waits for somebody who has gone**, except for the plan and way out of a
+   rescuer who did not choose to leave, and those no longer than its clock. With a phone each
+   every phase has a clock, and a judge that does not answer is replaced by the written one
+   (`rooms.ts`).
 6. **A request may come twice.** A tap names its round and phase, a seat is asked for with the
    browser's own `ask`.
 7. **Origin check:** `Origin` or `Referer` must match `games.khe.ee` or a localhost dev origin,

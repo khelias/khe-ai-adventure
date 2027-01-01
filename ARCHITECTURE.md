@@ -37,8 +37,10 @@ and all of them when the server restarts; the phones then say that the game is o
 | reveal / bet | the bets are shown at once | pawns are moved in the open |
 | judging, verdict | the judge decides, points are given | the same |
 
-With a phone each every phase has a clock, so nobody who leaves holds the table. What is typed
-when it runs out is sent, and the phase waits while a text sent in time is being screened.
+With a phone each every phase has a clock, so nobody who leaves holds the table. A phase ends
+sooner when everyone still here is done, but the rescuer, whose phone may have locked while they
+think, has the whole clock for the plan and the way out unless they chose to leave the game. What is
+typed when it runs out is sent, and the phase waits while a text sent in time is being screened.
 
 ## The judge
 
